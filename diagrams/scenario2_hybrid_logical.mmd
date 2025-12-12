@@ -1,0 +1,154 @@
+graph TB
+    subgraph LOGICAL["🏗️ NIVEAU LOGIQUE (L) - SCÉNARIO 2 HYBRIDE"]
+        direction TB
+        
+        subgraph PRESENTATION["🖥️ COUCHE PRÉSENTATION"]
+            UI1["Web UI PLM<br/>(React 19 + Tailwind 4)"]
+            UI2["Mobile App<br/>(React Native)"]
+            UI3["Desktop Tools<br/>(Electron)"]
+            API_GW["API Gateway<br/>(Kong + OAuth2)"]
+            
+            UI1 --> API_GW
+            UI2 --> API_GW
+            UI3 --> API_GW
+        end
+
+        subgraph APPLICATION["⚙️ COUCHE APPLICATION (Microservices)"]
+            SVC1["Requirements Service<br/>(Java Spring Boot)"]
+            SVC2["Design Service<br/>(Node.js + TypeScript)"]
+            SVC3["Test Service<br/>(Python FastAPI)"]
+            SVC4["Document Service<br/>(Go)"]
+            SVC5["Change Service<br/>(Rust)"]
+            SVC6["Quality Service<br/>(Java Spring Boot)"]
+            
+            SVC1 --> SVC2
+            SVC2 --> SVC3
+            SVC3 --> SVC4
+            SVC5 --> SVC1
+            SVC5 --> SVC2
+            SVC5 --> SVC3
+            SVC6 --> SVC4
+        end
+
+        subgraph INTEGRATION["🔗 COUCHE INTÉGRATION"]
+            KAFKA["Event Streaming<br/>(Kafka Multi-DC)"]
+            GRPC["gRPC Service Mesh<br/>(Istio)"]
+            GRAPHQL["GraphQL Federation<br/>(Apollo)"]
+            
+            APPLICATION --> KAFKA
+            APPLICATION --> GRPC
+            APPLICATION --> GRAPHQL
+        end
+
+        subgraph CLOUD_PLM["☁️ PLM CLOUD DISTRIBUÉ"]
+            PLM_EU["PLM Europe<br/>(PostgreSQL Primary)"]
+            PLM_CN["PLM Chine<br/>(PostgreSQL Primary)"]
+            PLM_US["PLM USA<br/>(PostgreSQL Primary)"]
+            SYNC_MASTER["Multi-Master Sync<br/>(Galera Cluster)<br/>Latence <5 sec"]
+            
+            PLM_EU <--> SYNC_MASTER
+            PLM_CN <--> SYNC_MASTER
+            PLM_US <--> SYNC_MASTER
+        end
+
+        subgraph EDGE_COMPUTING["📡 EDGE COMPUTING"]
+            EDGE_EU["Edge Europe<br/>(Redis + RocksDB)"]
+            EDGE_CN["Edge Chine<br/>(Redis + RocksDB)"]
+            EDGE_US["Edge USA<br/>(Redis + RocksDB)"]
+            EDGE_SYNC["Edge Sync<br/>(CockroachDB)<br/>Latence <1 sec"]
+            
+            EDGE_EU --> EDGE_SYNC
+            EDGE_CN --> EDGE_SYNC
+            EDGE_US --> EDGE_SYNC
+        end
+
+        subgraph BLOCKCHAIN["🔗 BLOCKCHAIN PRIVÉE"]
+            BC_EU["Hyperledger Fabric<br/>Node Europe"]
+            BC_CN["Hyperledger Fabric<br/>Node Chine"]
+            BC_US["Hyperledger Fabric<br/>Node USA"]
+            BC_ORDERER["Orderer Service<br/>(Raft Consensus)"]
+            BC_CHAINCODE["Smart Contracts<br/>(Go Chaincode)"]
+            
+            BC_EU --> BC_ORDERER
+            BC_CN --> BC_ORDERER
+            BC_US --> BC_ORDERER
+            BC_ORDERER --> BC_CHAINCODE
+        end
+
+        subgraph AI_FEDERATED["🤖 IA FÉDÉRÉE"]
+            AI_EU["TensorFlow Federated<br/>Europe"]
+            AI_CN["TensorFlow Federated<br/>Chine"]
+            AI_US["TensorFlow Federated<br/>USA"]
+            AI_AGG["Federated Averaging<br/>(FedAvg Algorithm)"]
+            AI_MODEL["Global Model<br/>(GPT-4 + Claude Fine-tuned)"]
+            
+            AI_EU --> AI_AGG
+            AI_CN --> AI_AGG
+            AI_US --> AI_AGG
+            AI_AGG --> AI_MODEL
+        end
+
+        subgraph DIGITAL_TWIN["🚗 DIGITAL TWIN"]
+            DT_ENGINE["Digital Twin Engine<br/>(Azure Digital Twins)"]
+            DT_SIM["Simulation Engine<br/>(MATLAB/Simulink)"]
+            DT_VIZ["Visualization<br/>(Unity 3D)"]
+            DT_SYNC["Real-Time Sync<br/>(WebSocket + MQTT)<br/>Latence <1 sec"]
+            
+            DT_ENGINE --> DT_SIM
+            DT_ENGINE --> DT_VIZ
+            DT_ENGINE <--> DT_SYNC
+        end
+
+        subgraph DATA_STORAGE["💾 COUCHE DONNÉES"]
+            DB_CLOUD["PostgreSQL Cluster<br/>(Multi-Master)"]
+            DB_EDGE["CockroachDB<br/>(Geo-Distributed)"]
+            DB_CACHE["Redis Cluster<br/>(In-Memory)"]
+            DB_SEARCH["Elasticsearch<br/>(Full-Text Search)"]
+            DB_BLOB["IPFS<br/>(Distributed Storage)"]
+            
+            DB_CLOUD <--> DB_EDGE
+            DB_EDGE --> DB_CACHE
+            DB_CLOUD --> DB_SEARCH
+            APPLICATION --> DB_BLOB
+        end
+    end
+
+    %% Flux de données
+    API_GW --> APPLICATION
+    INTEGRATION --> CLOUD_PLM
+    INTEGRATION --> EDGE_COMPUTING
+    INTEGRATION --> BLOCKCHAIN
+    INTEGRATION --> AI_FEDERATED
+    INTEGRATION --> DIGITAL_TWIN
+    
+    CLOUD_PLM --> DATA_STORAGE
+    EDGE_COMPUTING --> DATA_STORAGE
+    BLOCKCHAIN --> DATA_STORAGE
+    AI_FEDERATED --> DATA_STORAGE
+    DIGITAL_TWIN --> DATA_STORAGE
+
+    %% Flux bidirectionnels
+    EDGE_SYNC <--> SYNC_MASTER
+    BC_CHAINCODE <--> SYNC_MASTER
+    AI_MODEL <--> SYNC_MASTER
+    DT_SYNC <--> SYNC_MASTER
+
+    classDef presentationClass fill:#e8f5e9,stroke:#4caf50,stroke-width:2px
+    classDef applicationClass fill:#e3f2fd,stroke:#2196f3,stroke-width:2px
+    classDef integrationClass fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+    classDef cloudClass fill:#f3e5f5,stroke:#9c27b0,stroke-width:3px
+    classDef edgeClass fill:#e0f2f1,stroke:#009688,stroke-width:3px
+    classDef blockchainClass fill:#fce4ec,stroke:#e91e63,stroke-width:3px
+    classDef aiClass fill:#fff9c4,stroke:#fbc02d,stroke-width:3px
+    classDef twinClass fill:#e1f5fe,stroke:#03a9f4,stroke-width:3px
+    classDef dataClass fill:#ffebee,stroke:#f44336,stroke-width:2px
+    
+    class UI1,UI2,UI3,API_GW presentationClass
+    class SVC1,SVC2,SVC3,SVC4,SVC5,SVC6 applicationClass
+    class KAFKA,GRPC,GRAPHQL integrationClass
+    class PLM_EU,PLM_CN,PLM_US,SYNC_MASTER cloudClass
+    class EDGE_EU,EDGE_CN,EDGE_US,EDGE_SYNC edgeClass
+    class BC_EU,BC_CN,BC_US,BC_ORDERER,BC_CHAINCODE blockchainClass
+    class AI_EU,AI_CN,AI_US,AI_AGG,AI_MODEL aiClass
+    class DT_ENGINE,DT_SIM,DT_VIZ,DT_SYNC twinClass
+    class DB_CLOUD,DB_EDGE,DB_CACHE,DB_SEARCH,DB_BLOB dataClass

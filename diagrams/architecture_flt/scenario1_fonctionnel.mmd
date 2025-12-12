@@ -1,0 +1,192 @@
+%%{init: {'theme':'dark', 'themeVariables': {'fontSize':'18px', 'fontFamily':'Arial'}}}%%
+graph TDB
+    subgraph "NIVEAU FONCTIONNEL - Scénario 1 Centralisé"
+        subgraph "VÉHICULE COMPLET"
+            V[Véhicule Électrique Autonome]
+            
+            subgraph "SYSTÈMES PRINCIPAUX"
+                S1[Système Propulsion]
+                S2[Système ADAS/Autonomie]
+                S3[Système Châssis & Sécurité]
+                S4[Système Carrosserie & Confort]
+                S5[Système Infotainment & Connectivité]
+            end
+            
+            subgraph "SOUS-SYSTÈMES CRITIQUES"
+                subgraph "Propulsion - ISO 26262 ASIL-D"
+                    SS1[Batterie HV 800V]
+                    SS2[Moteur Électrique 350kW]
+                    SS3[Onduleur & Convertisseur]
+                    SS4[BMS - Battery Management]
+                    SS5[Système Refroidissement]
+                end
+                
+                subgraph "ADAS - ISO 26262 ASIL-C/D"
+                    SS6[Caméras Multi-vues 360°]
+                    SS7[LiDAR Solid-State]
+                    SS8[Radar 77GHz]
+                    SS9[ECU Fusion Capteurs]
+                    SS10[Planification Trajectoire]
+                end
+                
+                subgraph "Châssis - ASIL-C"
+                    SS11[Freinage Régénératif]
+                    SS12[Direction Électrique]
+                    SS13[Suspension Adaptative]
+                    SS14[Contrôle Stabilité ESP]
+                end
+                
+                subgraph "Carrosserie - ASIL-B"
+                    SS15[Éclairage LED Adaptatif]
+                    SS16[Airbags & Prétensionneurs]
+                    SS17[Capteurs Stationnement]
+                end
+                
+                subgraph "Connectivité - UNECE R155"
+                    SS18[Modem 5G V2X]
+                    SS19[Gateway Cybersécurité]
+                    SS20[OTA Update Manager]
+                end
+            end
+            
+            subgraph "PIÈCES CRITIQUES - Exemples SST"
+                subgraph "Exemple 1: Cellule Batterie"
+                    P1[Cellule Li-ion 21700]
+                    P1_REQ[REQ-BAT-001: Capacité 4800mAh]
+                    P1_NORM[ISO 26262 ASIL-D + GB/T 31467]
+                    P1_TEST[TEST-BAT-001: Cycle thermique]
+                    P1_IMPACT[Impact: Chimie → Sécurité → Certification]
+                end
+                
+                subgraph "Exemple 2: ECU Fusion"
+                    P2[SoC NVIDIA Orin 254 TOPS]
+                    P2_REQ[REQ-ADAS-015: Latence <50ms]
+                    P2_NORM[ISO 26262 ASIL-D + UNECE R155]
+                    P2_TEST[TEST-ADAS-015: Scénarios edge cases]
+                    P2_IMPACT[Impact: Perf → Algo → Homologation]
+                end
+                
+                subgraph "Exemple 3: Étrier Frein"
+                    P3[Étrier Aluminium Forgé]
+                    P3_REQ[REQ-BRAKE-003: Force 12kN]
+                    P3_NORM[ISO 26262 ASIL-C + FMVSS 135]
+                    P3_TEST[TEST-BRAKE-003: Endurance 1M cycles]
+                    P3_IMPACT[Impact: Matériau → Usinage → Validation]
+                end
+            end
+        end
+        
+        subgraph "ANALYSE D'IMPACT - Single Source of Truth"
+            AI[Moteur Analyse d'Impact]
+            AI_NORM[Vérification Normes Applicables]
+            AI_REG[Conformité Réglementaire]
+            AI_TECH[Faisabilité Technique]
+            AI_COST[Impact Coût & Délai]
+            AI_SUPPLY[Chaîne Approvisionnement]
+            
+            AI_RESULT[Rapport Impact Automatique]
+        end
+        
+        subgraph "TRAÇABILITÉ BIDIRECTIONNELLE"
+            TRACE[Matrice Traçabilité Complète]
+            TRACE_REQ[Requirements ↔ Design]
+            TRACE_TEST[Requirements ↔ Tests]
+            TRACE_NORM[Requirements ↔ Normes]
+            TRACE_PART[Requirements ↔ Pièces]
+        end
+    end
+    
+    %% Relations Véhicule → Systèmes
+    V --> S1
+    V --> S2
+    V --> S3
+    V --> S4
+    V --> S5
+    
+    %% Relations Systèmes → Sous-systèmes
+    S1 --> SS1
+    S1 --> SS2
+    S1 --> SS3
+    S1 --> SS4
+    S1 --> SS5
+    
+    S2 --> SS6
+    S2 --> SS7
+    S2 --> SS8
+    S2 --> SS9
+    S2 --> SS10
+    
+    S3 --> SS11
+    S3 --> SS12
+    S3 --> SS13
+    S3 --> SS14
+    
+    S4 --> SS15
+    S4 --> SS16
+    S4 --> SS17
+    
+    S5 --> SS18
+    S5 --> SS19
+    S5 --> SS20
+    
+    %% Relations Sous-systèmes → Pièces (Exemples)
+    SS1 --> P1
+    P1 --> P1_REQ
+    P1_REQ --> P1_NORM
+    P1_NORM --> P1_TEST
+    P1_TEST --> P1_IMPACT
+    
+    SS9 --> P2
+    P2 --> P2_REQ
+    P2_REQ --> P2_NORM
+    P2_NORM --> P2_TEST
+    P2_TEST --> P2_IMPACT
+    
+    SS11 --> P3
+    P3 --> P3_REQ
+    P3_REQ --> P3_NORM
+    P3_NORM --> P3_TEST
+    P3_TEST --> P3_IMPACT
+    
+    %% Relations Analyse d'Impact
+    P1_REQ --> AI
+    P2_REQ --> AI
+    P3_REQ --> AI
+    
+    AI --> AI_NORM
+    AI --> AI_REG
+    AI --> AI_TECH
+    AI --> AI_COST
+    AI --> AI_SUPPLY
+    
+    AI_NORM --> AI_RESULT
+    AI_REG --> AI_RESULT
+    AI_TECH --> AI_RESULT
+    AI_COST --> AI_RESULT
+    AI_SUPPLY --> AI_RESULT
+    
+    %% Relations Traçabilité
+    P1_REQ --> TRACE
+    P2_REQ --> TRACE
+    P3_REQ --> TRACE
+    
+    TRACE --> TRACE_REQ
+    TRACE --> TRACE_TEST
+    TRACE --> TRACE_NORM
+    TRACE --> TRACE_PART
+    
+    style V fill:#2272FF,stroke:#4DA3FF,stroke-width:4px,color:#FFF
+    style S1 fill:#1A2233,stroke:#2272FF,stroke-width:2px,color:#FFF
+    style S2 fill:#1A2233,stroke:#2272FF,stroke-width:2px,color:#FFF
+    style S3 fill:#1A2233,stroke:#2272FF,stroke-width:2px,color:#FFF
+    style S4 fill:#1A2233,stroke:#2272FF,stroke-width:2px,color:#FFF
+    style S5 fill:#1A2233,stroke:#2272FF,stroke-width:2px,color:#FFF
+    
+    style P1 fill:#FF6B35,stroke:#FF8C5A,stroke-width:2px,color:#FFF
+    style P2 fill:#FF6B35,stroke:#FF8C5A,stroke-width:2px,color:#FFF
+    style P3 fill:#FF6B35,stroke:#FF8C5A,stroke-width:2px,color:#FFF
+    
+    style AI fill:#4DA3FF,stroke:#2272FF,stroke-width:3px,color:#FFF
+    style AI_RESULT fill:#00D084,stroke:#00A86B,stroke-width:2px,color:#FFF
+    
+    style TRACE fill:#9B59B6,stroke:#8E44AD,stroke-width:3px,color:#FFF

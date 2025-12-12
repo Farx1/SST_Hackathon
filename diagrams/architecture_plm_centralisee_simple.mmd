@@ -1,0 +1,91 @@
+graph TB
+    %% Architecture PLM Centralisée Simplifiée
+    
+    U1["👤 Ingénieurs Système"]
+    U2["👤 Ingénieurs Software"]
+    U3["👤 Ingénieurs Hardware"]
+    U4["👤 Ingénieurs Test"]
+    
+    PLM["🏢 PLM CENTRAL Windchill<br/>Single Source of Truth"]
+    PLM1["📋 Requirements 12K+"]
+    PLM2["🎨 Design CAO 3D"]
+    PLM3["📦 BOM 8 500+ pièces"]
+    PLM4["🔄 Change Management"]
+    PLM5["📄 Documents"]
+    PLM6["✅ Quality NCR CAPA"]
+    
+    CDC1["⚡ Debezium CDC"]
+    CDC2["⚡ Kafka Bus < 5 sec"]
+    
+    T1["🛠️ Codebeamer ALM"]
+    T2["🛠️ Jira Agile"]
+    T3["🛠️ GitLab Code"]
+    T4["🛠️ TestRail Tests"]
+    T5["🛠️ Vector CANoe"]
+    T6["🛠️ ANSYS FEA"]
+    
+    N1["📜 ISO 26262 ASIL-D"]
+    N2["📜 UNECE R155/R156"]
+    N3["📜 GB/T Chine"]
+    N4["📜 FMVSS USA"]
+    
+    U1 --> PLM
+    U2 --> PLM
+    U3 --> PLM
+    U4 --> PLM
+    
+    PLM --> PLM1
+    PLM --> PLM2
+    PLM --> PLM3
+    PLM --> PLM4
+    PLM --> PLM5
+    PLM --> PLM6
+    
+    PLM1 --> CDC1
+    PLM2 --> CDC1
+    PLM3 --> CDC1
+    PLM4 --> CDC1
+    PLM5 --> CDC1
+    PLM6 --> CDC1
+    
+    CDC1 --> CDC2
+    
+    CDC2 --> T1
+    CDC2 --> T2
+    CDC2 --> T3
+    CDC2 --> T4
+    CDC2 --> T5
+    CDC2 --> T6
+    
+    PLM1 -.-> N1
+    PLM1 -.-> N2
+    PLM1 -.-> N3
+    PLM1 -.-> N4
+    
+    style U1 fill:#bbdefb,stroke:#1976d2,stroke-width:2px
+    style U2 fill:#bbdefb,stroke:#1976d2,stroke-width:2px
+    style U3 fill:#bbdefb,stroke:#1976d2,stroke-width:2px
+    style U4 fill:#bbdefb,stroke:#1976d2,stroke-width:2px
+    
+    style PLM fill:#c8e6c9,stroke:#388e3c,stroke-width:4px
+    style PLM1 fill:#a5d6a7,stroke:#388e3c,stroke-width:2px
+    style PLM2 fill:#a5d6a7,stroke:#388e3c,stroke-width:2px
+    style PLM3 fill:#a5d6a7,stroke:#388e3c,stroke-width:2px
+    style PLM4 fill:#a5d6a7,stroke:#388e3c,stroke-width:2px
+    style PLM5 fill:#a5d6a7,stroke:#388e3c,stroke-width:2px
+    style PLM6 fill:#a5d6a7,stroke:#388e3c,stroke-width:2px
+    
+    style CDC1 fill:#fff59d,stroke:#f9a825,stroke-width:2px
+    style CDC2 fill:#fff59d,stroke:#f9a825,stroke-width:2px
+    
+    style T1 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style T2 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style T3 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style T4 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style T5 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style T6 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    
+    style N1 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px
+    style N2 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px
+    style N3 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px
+    style N4 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px

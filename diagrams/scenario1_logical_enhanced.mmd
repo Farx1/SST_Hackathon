@@ -1,0 +1,142 @@
+graph TB
+    %% Titre
+    Title["🔧 SCÉNARIO 1 - ARCHITECTURE LOGIQUE (Niveau L)<br/>PLM Centralisé avec CDC et Synchronisation Temps Réel<br/>Composants Logiques et Flux de Données"]
+    
+    %% Source unique de vérité
+    subgraph SST["🏛️ SINGLE SOURCE OF TRUTH"]
+        direction TB
+        PLM["PLM Windchill<br/>Master Repository"]
+        
+        subgraph PLM_Modules["Modules PLM"]
+            direction LR
+            PLM_Req["Requirements<br/>Module<br/>12 000+ req"]
+            PLM_BOM["BOM<br/>Module<br/>8 500+ parts"]
+            PLM_Doc["Documentation<br/>Module<br/>3 000+ docs"]
+            PLM_Test["Test<br/>Module<br/>25 000+ tests"]
+        end
+        
+        PLM --> PLM_Modules
+    end
+    
+    %% Couche CDC (Change Data Capture)
+    subgraph CDC_Layer["📡 CHANGE DATA CAPTURE"]
+        direction LR
+        Debezium["Debezium<br/>Connector<br/>Log-based CDC"]
+        Kafka["Apache Kafka<br/>Message Broker<br/>3-5 partitions"]
+        Schema_Registry["Schema Registry<br/>Avro/JSON<br/>Validation"]
+        
+        Debezium -->|Capture| Kafka
+        Kafka --> Schema_Registry
+    end
+    
+    %% Outils métiers synchronisés
+    subgraph Tools["⚙️ OUTILS MÉTIERS SYNCHRONISÉS"]
+        direction TB
+        
+        subgraph SYS_Tools["🔷 SYS Tools (MiL)"]
+            Codebeamer_SYS["Codebeamer<br/>Requirements<br/>SYS/SW/HW"]
+        end
+        
+        subgraph SW_Tools["💻 SW Tools (SiL)"]
+            Jira["Jira<br/>User Stories<br/>Agile"]
+            GitLab["GitLab<br/>Code Repository<br/>CI/CD"]
+        end
+        
+        subgraph HW_Tools["⚡ HW Tools (HiL)"]
+            TestRail["TestRail<br/>Test Cases<br/>Execution"]
+            Vector["Vector CANoe<br/>Simulations<br/>HIL Bench"]
+            ANSYS["ANSYS<br/>Thermal/Meca<br/>Analysis"]
+        end
+    end
+    
+    %% Couche IA
+    subgraph AI_Layer["🤖 COUCHE IA"]
+        direction LR
+        AI_Gen["IA Générative<br/>GPT-4/Claude<br/>4 cas d'usage"]
+        AI_Agent["IA Agentique<br/>AutoGPT/LangChain<br/>3 cas d'usage"]
+    end
+    
+    %% Couche Compliance
+    subgraph Compliance_Layer["⚖️ COUCHE COMPLIANCE"]
+        direction LR
+        ISO_Checker["ISO 26262<br/>Compliance<br/>Checker"]
+        UNECE_Checker["UNECE R155/R156<br/>Compliance<br/>Checker"]
+        GBT_Checker["GB/T 31467<br/>Compliance<br/>Checker"]
+    end
+    
+    %% Dashboard & Monitoring
+    subgraph Monitoring["📊 MONITORING & DASHBOARDS"]
+        direction LR
+        Grafana["Grafana<br/>Metrics<br/>Visualization"]
+        Prometheus["Prometheus<br/>Time Series<br/>Database"]
+        Alerts["Alerting<br/>System<br/>Email/Slack"]
+    end
+    
+    %% Flux de données principaux
+    PLM_Req -->|Change Event| Debezium
+    PLM_BOM -->|Change Event| Debezium
+    PLM_Test -->|Change Event| Debezium
+    
+    Schema_Registry -->|Validated Event<br/><5 sec| Codebeamer_SYS
+    Schema_Registry -->|Validated Event<br/><5 sec| Jira
+    Schema_Registry -->|Validated Event<br/><5 sec| GitLab
+    Schema_Registry -->|Validated Event<br/><5 sec| TestRail
+    Schema_Registry -->|Validated Event<br/><5 sec| Vector
+    Schema_Registry -->|Validated Event<br/><5 sec| ANSYS
+    
+    %% Feedback loops
+    Codebeamer_SYS -.->|Feedback| PLM_Req
+    Jira -.->|Issues| PLM_Req
+    GitLab -.->|Commits| PLM_Doc
+    TestRail -.->|Results| PLM_Test
+    Vector -.->|Sim Results| PLM_Test
+    ANSYS -.->|Analysis Results| PLM_BOM
+    
+    %% IA Integration
+    PLM_Req -->|Trigger| AI_Gen
+    AI_Gen -->|Generated Content| PLM_Test
+    AI_Gen -->|Generated Content| PLM_Doc
+    
+    PLM_Req -->|Monitor| AI_Agent
+    AI_Agent -.->|Alerts| Alerts
+    
+    %% Compliance Integration
+    PLM_Req -->|Verify| ISO_Checker
+    PLM_Req -->|Verify| UNECE_Checker
+    PLM_Req -->|Verify| GBT_Checker
+    
+    ISO_Checker -.->|Non-compliance| Alerts
+    UNECE_Checker -.->|Non-compliance| Alerts
+    GBT_Checker -.->|Non-compliance| Alerts
+    
+    %% Monitoring
+    Kafka -->|Metrics| Prometheus
+    PLM -->|Metrics| Prometheus
+    Prometheus --> Grafana
+    Prometheus --> Alerts
+    
+    %% Annotations
+    Latency_Note["⚡ LATENCE<br/>PLM → Outils: <5 sec<br/>Feedback: <10 sec"]
+    Trace_Note["🔗 TRAÇABILITÉ<br/>100% bidirectionnelle<br/>Automatique"]
+    Scale_Note["📈 SCALABILITÉ<br/>12K req, 8.5K parts<br/>25K tests, 6 outils"]
+    
+    %% Styles
+    classDef plmStyle fill:#E1BEE7,stroke:#7B1FA2,stroke-width:3px,color:#000
+    classDef cdcStyle fill:#FFECB3,stroke:#FF6F00,stroke-width:2px,color:#000
+    classDef sysToolStyle fill:#E8F5E9,stroke:#388E3C,stroke-width:2px,color:#000
+    classDef swToolStyle fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#000
+    classDef hwToolStyle fill:#BBDEFB,stroke:#1976D2,stroke-width:2px,color:#000
+    classDef aiStyle fill:#E1F5FE,stroke:#0277BD,stroke-width:2px,color:#000
+    classDef complianceStyle fill:#FCE4EC,stroke:#C2185B,stroke-width:2px,color:#000
+    classDef monitorStyle fill:#F5F5F5,stroke:#757575,stroke-width:2px,color:#000
+    classDef noteStyle fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#000
+    
+    class PLM,PLM_Req,PLM_BOM,PLM_Doc,PLM_Test plmStyle
+    class Debezium,Kafka,Schema_Registry cdcStyle
+    class Codebeamer_SYS sysToolStyle
+    class Jira,GitLab swToolStyle
+    class TestRail,Vector,ANSYS hwToolStyle
+    class AI_Gen,AI_Agent aiStyle
+    class ISO_Checker,UNECE_Checker,GBT_Checker complianceStyle
+    class Grafana,Prometheus,Alerts monitorStyle
+    class Latency_Note,Trace_Note,Scale_Note noteStyle

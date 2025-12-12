@@ -1,0 +1,162 @@
+graph TB
+    subgraph TECHNICAL["🔧 NIVEAU TECHNIQUE (T) - SCÉNARIO 2 HYBRIDE"]
+        direction TB
+        
+        subgraph REGION_EU["🇪🇺 RÉGION EUROPE (RGPD)"]
+            LB_EU["Load Balancer<br/>(HAProxy Active/Passive)"]
+            K8S_EU["Kubernetes Cluster<br/>(3 Master + 6 Worker Nodes)"]
+            DB_EU["PostgreSQL 15<br/>(Primary + 2 Replicas)"]
+            REDIS_EU["Redis 7 Cluster<br/>(3 Master + 3 Replicas)"]
+            EDGE_EU["Edge Node<br/>(RocksDB + MQTT)"]
+            BC_EU["Hyperledger Fabric<br/>(Peer + Orderer)"]
+            AI_EU["TensorFlow Federated<br/>(GPU Tesla V100)"]
+            
+            LB_EU --> K8S_EU
+            K8S_EU --> DB_EU
+            K8S_EU --> REDIS_EU
+            K8S_EU --> EDGE_EU
+            K8S_EU --> BC_EU
+            K8S_EU --> AI_EU
+        end
+
+        subgraph REGION_CN["🇨🇳 RÉGION CHINE (Souveraineté)"]
+            LB_CN["Load Balancer<br/>(HAProxy Active/Passive)"]
+            K8S_CN["Kubernetes Cluster<br/>(3 Master + 6 Worker Nodes)"]
+            DB_CN["PostgreSQL 15<br/>(Primary + 2 Replicas)"]
+            REDIS_CN["Redis 7 Cluster<br/>(3 Master + 3 Replicas)"]
+            EDGE_CN["Edge Node<br/>(RocksDB + MQTT)"]
+            BC_CN["Hyperledger Fabric<br/>(Peer + Orderer)"]
+            AI_CN["TensorFlow Federated<br/>(GPU Tesla V100)"]
+            
+            LB_CN --> K8S_CN
+            K8S_CN --> DB_CN
+            K8S_CN --> REDIS_CN
+            K8S_CN --> EDGE_CN
+            K8S_CN --> BC_CN
+            K8S_CN --> AI_CN
+        end
+
+        subgraph REGION_US["🇺🇸 RÉGION USA (ITAR)"]
+            LB_US["Load Balancer<br/>(HAProxy Active/Passive)"]
+            K8S_US["Kubernetes Cluster<br/>(3 Master + 6 Worker Nodes)"]
+            DB_US["PostgreSQL 15<br/>(Primary + 2 Replicas)"]
+            REDIS_US["Redis 7 Cluster<br/>(3 Master + 3 Replicas)"]
+            EDGE_US["Edge Node<br/>(RocksDB + MQTT)"]
+            BC_US["Hyperledger Fabric<br/>(Peer + Orderer)"]
+            AI_US["TensorFlow Federated<br/>(GPU Tesla V100)"]
+            
+            LB_US --> K8S_US
+            K8S_US --> DB_US
+            K8S_US --> REDIS_US
+            K8S_US --> EDGE_US
+            K8S_US --> BC_US
+            K8S_US --> AI_US
+        end
+
+        subgraph NETWORK["🌐 RÉSEAU GLOBAL"]
+            CDN["CloudFlare CDN<br/>(Edge Caching)"]
+            VPN["VPN Site-to-Site<br/>(WireGuard)"]
+            SD_WAN["SD-WAN<br/>(Cisco Viptela)"]
+            DNS["DNS Global<br/>(Route53 Geo-Routing)"]
+            
+            CDN --> VPN
+            VPN --> SD_WAN
+            SD_WAN --> DNS
+        end
+
+        subgraph SYNC_LAYER["🔄 SYNCHRONISATION"]
+            GALERA["Galera Cluster<br/>(Multi-Master DB Sync)"]
+            KAFKA_MULTI["Kafka Multi-DC<br/>(MirrorMaker 2.0)"]
+            COCKROACH["CockroachDB<br/>(Geo-Distributed SQL)"]
+            
+            GALERA <--> DB_EU
+            GALERA <--> DB_CN
+            GALERA <--> DB_US
+            
+            KAFKA_MULTI <--> K8S_EU
+            KAFKA_MULTI <--> K8S_CN
+            KAFKA_MULTI <--> K8S_US
+            
+            COCKROACH <--> EDGE_EU
+            COCKROACH <--> EDGE_CN
+            COCKROACH <--> EDGE_US
+        end
+
+        subgraph SECURITY["🔒 SÉCURITÉ"]
+            IAM["Keycloak IAM<br/>(SSO + MFA)"]
+            VAULT["HashiCorp Vault<br/>(Secrets Management)"]
+            FW["Firewall<br/>(Palo Alto PA-5220)"]
+            WAF["WAF CloudFlare<br/>(OWASP Top 10)"]
+            IDS["Suricata IDS/IPS<br/>(Threat Detection)"]
+            SIEM["Splunk SIEM<br/>(Log Correlation)"]
+            
+            IAM --> VAULT
+            FW --> WAF
+            WAF --> IDS
+            IDS --> SIEM
+        end
+
+        subgraph MONITORING["📊 MONITORING & OBSERVABILITY"]
+            PROM["Prometheus<br/>(Metrics)"]
+            GRAF["Grafana<br/>(Dashboards)"]
+            JAEGER["Jaeger<br/>(Distributed Tracing)"]
+            ELK["ELK Stack<br/>(Logs)"]
+            ALERT["AlertManager<br/>(Alerting)"]
+            
+            PROM --> GRAF
+            PROM --> ALERT
+            JAEGER --> GRAF
+            ELK --> GRAF
+        end
+
+        subgraph BACKUP["💾 BACKUP & DR"]
+            BACKUP_EU["Backup Europe<br/>(Veeam + S3)"]
+            BACKUP_CN["Backup Chine<br/>(Veeam + S3)"]
+            BACKUP_US["Backup USA<br/>(Veeam + S3)"]
+            DR["Disaster Recovery<br/>(RTO 4h, RPO 1h)"]
+            
+            DB_EU --> BACKUP_EU
+            DB_CN --> BACKUP_CN
+            DB_US --> BACKUP_US
+            BACKUP_EU --> DR
+            BACKUP_CN --> DR
+            BACKUP_US --> DR
+        end
+
+        subgraph INFRA_SPECS["📐 SPÉCIFICATIONS INFRASTRUCTURE"]
+            SPECS["<b>Cloud Provider</b>: AWS + Azure Hybrid<br/><b>Compute</b>: 45 vCPU (3 régions × 15 vCPU)<br/><b>RAM</b>: 180 GB (3 régions × 60 GB)<br/><b>Storage</b>: 15 TB SSD (3 régions × 5 TB)<br/><b>Network</b>: 10 Gbps inter-region<br/><b>GPU</b>: 3× Tesla V100 (IA Fédérée)<br/><b>Latence</b>: <1 sec (Edge), <5 sec (Cloud)<br/><b>Disponibilité</b>: 99.95% (SLA)"]
+        end
+    end
+
+    %% Flux réseau
+    NETWORK --> REGION_EU
+    NETWORK --> REGION_CN
+    NETWORK --> REGION_US
+
+    %% Flux sécurité
+    SECURITY --> REGION_EU
+    SECURITY --> REGION_CN
+    SECURITY --> REGION_US
+
+    %% Flux monitoring
+    REGION_EU --> MONITORING
+    REGION_CN --> MONITORING
+    REGION_US --> MONITORING
+
+    classDef euClass fill:#e8f5e9,stroke:#4caf50,stroke-width:3px
+    classDef cnClass fill:#fff3e0,stroke:#ff9800,stroke-width:3px
+    classDef usClass fill:#e3f2fd,stroke:#2196f3,stroke-width:3px
+    classDef networkClass fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
+    classDef syncClass fill:#e0f2f1,stroke:#009688,stroke-width:3px
+    classDef securityClass fill:#fce4ec,stroke:#e91e63,stroke-width:2px
+    classDef monitoringClass fill:#fff9c4,stroke:#fbc02d,stroke-width:2px
+    classDef backupClass fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px
+    
+    class LB_EU,K8S_EU,DB_EU,REDIS_EU,EDGE_EU,BC_EU,AI_EU euClass
+    class LB_CN,K8S_CN,DB_CN,REDIS_CN,EDGE_CN,BC_CN,AI_CN cnClass
+    class LB_US,K8S_US,DB_US,REDIS_US,EDGE_US,BC_US,AI_US usClass
+    class CDN,VPN,SD_WAN,DNS networkClass
+    class GALERA,KAFKA_MULTI,COCKROACH syncClass
+    class IAM,VAULT,FW,WAF,IDS,SIEM securityClass
+    class PROM,GRAF,JAEGER,ELK,ALERT monitoringClass
+    class BACKUP_EU,BACKUP_CN,BACKUP_US,DR backupClass

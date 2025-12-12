@@ -1,0 +1,174 @@
+graph TB
+    %% Customers
+    Customers["👥 Customers"]
+    
+    %% SYS Layer - Zone verte claire
+    subgraph SYS_Zone["🔷 SYS ENGINEERS - Model in the Loop (MiL)"]
+        direction LR
+        SYS1["SYS.1<br/>SYS Req. Elicitation<br/>📦 Windchill"]
+        SYS2["SYS.2<br/>SYS Req. Analysis<br/>📦 Windchill"]
+        SYS3["SYS.3<br/>SYS Req. Archi. Design<br/>📦 Windchill"]
+        SYS4["SYS.4<br/>SYS Integration Test<br/>📦 Codebeamer"]
+        SYS5["SYS.5<br/>SYS Qualification Test<br/>📦 Codebeamer"]
+        
+        SYS1 --> SYS2
+        SYS2 --> SYS3
+        SYS3 --> SYS4
+        SYS4 --> SYS5
+        SYS5 -.->|Feedback 60-90s| SYS1
+    end
+    
+    %% SW Layer - Zone verte foncée
+    subgraph SW_Zone["💻 SW ENGINEERS - SW in the Loop (SiL)"]
+        direction LR
+        SW1["SWE.1<br/>SW Req. Analysis<br/>📦 Codebeamer"]
+        SW2["SWE.2<br/>SW Archi. Design<br/>📦 Teamcenter"]
+        SW3["SWE.3<br/>SW Detailed Design<br/>📦 Jira + GitLab"]
+        SW4["SWE.4<br/>SW Unit Verification<br/>📦 GitLab CI/CD"]
+        SW5["SWE.5<br/>SW Integration Test<br/>📦 TestRail"]
+        SW6["SWE.6<br/>SW Qualification Test<br/>📦 TestRail"]
+        
+        SW1 --> SW2
+        SW2 --> SW3
+        SW3 --> SW4
+        SW4 --> SW5
+        SW5 --> SW6
+        SW6 -.->|Feedback 60-90s| SW1
+    end
+    
+    %% HW Layer - Zone bleue
+    subgraph HW_Zone["⚡ HW ENGINEERS - HW in the Loop (HiL)"]
+        direction LR
+        HW1["HWE.1<br/>HW Req. Analysis<br/>📦 Teamcenter"]
+        HW2["HWE.2<br/>HW Archi. Design<br/>📦 Teamcenter"]
+        HW3["HWE.3<br/>HW Detailed Design<br/>📦 Teamcenter"]
+        HW4["HWE.4<br/>HW Unit Verification<br/>📦 TestRail"]
+        HW5["HWE.5<br/>HW Integration Test<br/>📦 TestRail"]
+        HW6["HWE.6<br/>HW Qualif. Test<br/>📦 TestRail"]
+        
+        HW1 --> HW2
+        HW2 --> HW3
+        HW3 --> HW4
+        HW4 --> HW5
+        HW5 --> HW6
+        HW6 -.->|Feedback 60-90s| HW1
+    end
+    
+    %% Configuration Management - Zone blanche/grise
+    subgraph Config_Zone["⚙️ CONFIGURATION MANAGEMENT"]
+        direction TB
+        SUP9["SUP.9<br/>Defect Mgt.<br/>📦 Jira"]
+        SUP8["SUP.8<br/>Configuration Mgt.<br/>📦 Multi-tools"]
+        SUP10["SUP.10<br/>CR Mgt. ?<br/>📦 Jira Workflow"]
+    end
+    
+    %% Project Management - Zone rouge/orange
+    MAN3["📊 MAN.3<br/>Project Management<br/>📦 MS Project + Jira"]
+    
+    %% ESB Layer - Couche d'intégration
+    subgraph ESB_Layer["🔄 ENTERPRISE SERVICE BUS (ESB)"]
+        direction LR
+        MuleSoft["MuleSoft ESB<br/>Message Routing<br/>60-90 sec latency"]
+        Denodo["Denodo<br/>Data Virtualization<br/>Query Federation"]
+        MDM["MDM<br/>Master Data Mgt<br/>Golden Records"]
+    end
+    
+    %% 5 Repositories
+    Repo1["📦 Windchill<br/>SYS Requirements"]
+    Repo2["📦 Codebeamer<br/>SYS/SW Requirements"]
+    Repo3["📦 Teamcenter<br/>SW/HW Design"]
+    Repo4["📦 Jira + GitLab<br/>SW Dev + Issues"]
+    Repo5["📦 TestRail<br/>Test Management"]
+    
+    %% Flux verticaux descendants (cascade)
+    Customers -->|Requirements| SYS1
+    SYS3 -->|Decompose<br/>via ESB 60-90s| SW1
+    SYS3 -->|Decompose<br/>via ESB 60-90s| HW1
+    
+    %% Flux verticaux montants (feedback)
+    SW6 -.->|Integration<br/>via ESB 60-90s| SYS4
+    HW6 -.->|Integration<br/>via ESB 60-90s| SYS4
+    
+    %% Flux horizontaux inter-couches (dépendances)
+    SW3 -.->|HW Interface Specs<br/>via ESB| HW2
+    HW3 -.->|SW Driver Specs<br/>via ESB| SW2
+    
+    %% Connexions Configuration Management
+    SW3 --> SUP9
+    SW4 --> SUP9
+    HW3 --> SUP9
+    HW4 --> SUP9
+    
+    SUP9 --> SUP8
+    SUP8 --> SUP10
+    SUP10 -.->|Change Requests<br/>via ESB| SYS2
+    SUP10 -.->|Change Requests<br/>via ESB| SW1
+    SUP10 -.->|Change Requests<br/>via ESB| HW1
+    
+    %% Connexions Project Management
+    MAN3 -->|Planning & Tracking| SYS_Zone
+    MAN3 -->|Planning & Tracking| SW_Zone
+    MAN3 -->|Planning & Tracking| HW_Zone
+    MAN3 -->|Oversight| Config_Zone
+    
+    %% Connexions ESB aux zones
+    MuleSoft -.->|Sync 60-90s| SYS_Zone
+    MuleSoft -.->|Sync 60-90s| SW_Zone
+    MuleSoft -.->|Sync 60-90s| HW_Zone
+    MuleSoft -.->|Sync 60-90s| Config_Zone
+    
+    Denodo -.->|Query| Repo1
+    Denodo -.->|Query| Repo2
+    Denodo -.->|Query| Repo3
+    Denodo -.->|Query| Repo4
+    Denodo -.->|Query| Repo5
+    
+    MDM -.->|Master Data| Repo1
+    MDM -.->|Master Data| Repo2
+    MDM -.->|Master Data| Repo3
+    
+    %% Repositories mappings
+    Repo1 -.-> SYS1
+    Repo1 -.-> SYS2
+    Repo1 -.-> SYS3
+    
+    Repo2 -.-> SYS4
+    Repo2 -.-> SYS5
+    Repo2 -.-> SW1
+    
+    Repo3 -.-> SW2
+    Repo3 -.-> HW1
+    Repo3 -.-> HW2
+    Repo3 -.-> HW3
+    
+    Repo4 -.-> SW3
+    Repo4 -.-> SW4
+    Repo4 -.-> SUP9
+    
+    Repo5 -.-> SW5
+    Repo5 -.-> SW6
+    Repo5 -.-> HW4
+    Repo5 -.-> HW5
+    Repo5 -.-> HW6
+    
+    %% Annotations
+    Challenge["⚠️ DÉFIS ARCHITECTURE FÉDÉRÉE:<br/>• 5 repositories distincts<br/>• Latence sync 60-90 sec<br/>• Traçabilité partielle manuelle<br/>• Risque incohérences entre outils<br/>• Complexité intégration ESB"]
+    
+    %% Styles
+    classDef sysStyle fill:#E8F5E9,stroke:#388E3C,stroke-width:2px,color:#000
+    classDef swStyle fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#000
+    classDef hwStyle fill:#BBDEFB,stroke:#1976D2,stroke-width:2px,color:#000
+    classDef configStyle fill:#F5F5F5,stroke:#757575,stroke-width:2px,color:#000
+    classDef mgmtStyle fill:#FFCCBC,stroke:#D84315,stroke-width:3px,color:#000
+    classDef esbStyle fill:#FFE0B2,stroke:#EF6C00,stroke-width:2px,color:#000,stroke-dasharray: 5 5
+    classDef repoStyle fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#000
+    classDef challengeStyle fill:#FFEBEE,stroke:#C62828,stroke-width:2px,color:#000
+    
+    class SYS1,SYS2,SYS3,SYS4,SYS5 sysStyle
+    class SW1,SW2,SW3,SW4,SW5,SW6 swStyle
+    class HW1,HW2,HW3,HW4,HW5,HW6 hwStyle
+    class SUP9,SUP8,SUP10 configStyle
+    class MAN3 mgmtStyle
+    class MuleSoft,Denodo,MDM esbStyle
+    class Repo1,Repo2,Repo3,Repo4,Repo5 repoStyle
+    class Challenge challengeStyle

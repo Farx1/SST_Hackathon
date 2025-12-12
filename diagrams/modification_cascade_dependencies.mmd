@@ -1,0 +1,145 @@
+graph TB
+    %% Titre et contexte
+    Title["🔄 MODIFICATION EN CASCADE : REQ-BAT-001<br/>Capacité Batterie 4850 mAh → 5000 mAh<br/>(Exemple d'interconnectivité SYS/SW/HW avec dépendances)"]
+    
+    %% Niveau CUSTOMERS
+    Customer["👥 CUSTOMERS<br/>Demande +3% autonomie"]
+    
+    %% Niveau SYS - Déclenchement
+    subgraph SYS_Layer["🔷 NIVEAU SYSTÈME (SYS Engineers - MiL)"]
+        direction TB
+        SYS_Req["📋 SYS.1 - Req. Elicitation<br/>REQ-SYS-001: Autonomie 500 km → 515 km"]
+        SYS_Analysis["🔍 SYS.2 - Analysis<br/>Impact: Batterie, BMS, Thermique"]
+        SYS_Design["📐 SYS.3 - Archi. Design<br/>Décompose en SW + HW"]
+        SYS_IntTest["🧪 SYS.4 - Integration Test<br/>⏳ ATTEND SW.6 + HW.6"]
+        SYS_QualTest["✅ SYS.5 - Qualification Test<br/>Validation finale 515 km"]
+        
+        SYS_Req --> SYS_Analysis
+        SYS_Analysis --> SYS_Design
+        SYS_Design --> SYS_IntTest
+        SYS_IntTest --> SYS_QualTest
+    end
+    
+    %% Niveau SW - Dépendant de SYS
+    subgraph SW_Layer["💻 NIVEAU SOFTWARE (SW Engineers - SiL)"]
+        direction TB
+        SW_Req["📋 SWE.1 - Req. Analysis<br/>REQ-SW-BMS-042: Gestion 5000 mAh"]
+        SW_Archi["📐 SWE.2 - Archi. Design<br/>Algo BMS SOC/SOH"]
+        SW_Detail["⚙️ SWE.3 - Detailed Design<br/>Code BMS + CAN messages"]
+        SW_Unit["🧪 SWE.4 - Unit Verification<br/>Tests unitaires BMS"]
+        SW_Int["🔗 SWE.5 - Integration Test<br/>⏳ ATTEND HW.4 (ECU dispo)"]
+        SW_Qual["✅ SWE.6 - Qualification Test<br/>Validation BMS 5000 mAh"]
+        
+        SW_Req --> SW_Archi
+        SW_Archi --> SW_Detail
+        SW_Detail --> SW_Unit
+        SW_Unit --> SW_Int
+        SW_Int --> SW_Qual
+    end
+    
+    %% Niveau HW - Dépendant de SYS et SW
+    subgraph HW_Layer["⚡ NIVEAU HARDWARE (HW Engineers - HiL)"]
+        direction TB
+        HW_Req["📋 HWE.1 - Req. Analysis<br/>REQ-HW-CELL-021: Cellule 5000 mAh NMC 811"]
+        HW_Archi["📐 HWE.2 - Archi. Design<br/>Pack 96S1P, 400V, 480 kWh"]
+        HW_Detail["⚙️ HWE.3 - Detailed Design<br/>CAD, Thermique, Mécanique"]
+        HW_Unit["🧪 HWE.4 - Unit Verification<br/>Tests cellule isolée"]
+        HW_Int["🔗 HWE.5 - Integration Test<br/>⏳ ATTEND SW.5 (BMS intégré)"]
+        HW_Qual["✅ HWE.6 - Qualification Test<br/>Validation pack complet"]
+        
+        HW_Req --> HW_Archi
+        HW_Archi --> HW_Detail
+        HW_Detail --> HW_Unit
+        HW_Unit --> HW_Int
+        HW_Int --> HW_Qual
+    end
+    
+    %% Configuration Management
+    subgraph Config_Mgt["⚙️ CONFIGURATION MANAGEMENT"]
+        direction LR
+        SUP9["SUP.9<br/>Defect Mgt.<br/>🐛 15 défauts détectés"]
+        SUP8["SUP.8<br/>Configuration Mgt.<br/>📦 Version 2.1.0"]
+        SUP10["SUP.10<br/>CR Mgt.<br/>📝 CR-2025-042"]
+    end
+    
+    %% Project Management
+    MAN3["📊 MAN.3 - Project Management<br/>Orchestration 18 mois<br/>Jalons: M6, M12, M18"]
+    
+    %% PLM/ALM Solutions
+    PLM["🔧 PLM Centralisé<br/>Windchill SST<br/>Sync <5 sec"]
+    ALM["🔄 ALM Fédéré<br/>Multi-repo<br/>Sync 60-90 sec"]
+    
+    %% Flux principaux
+    Customer -->|Besoin| SYS_Req
+    
+    %% Décomposition SYS → SW/HW
+    SYS_Design -->|"Décompose REQ-SYS-001<br/>en REQ-SW-BMS-042"| SW_Req
+    SYS_Design -->|"Décompose REQ-SYS-001<br/>en REQ-HW-CELL-021"| HW_Req
+    
+    %% Dépendances inter-couches (CRITIQUES)
+    SW_Archi -.->|"Interface CAN<br/>BMS ↔ ECU"| HW_Archi
+    HW_Detail -.->|"Specs Driver<br/>Batterie"| SW_Detail
+    
+    %% Dépendances temporelles (ATTEND)
+    SW_Int -.->|"⏳ ATTEND<br/>HW.4 validé"| HW_Unit
+    HW_Int -.->|"⏳ ATTEND<br/>SW.5 validé"| SW_Int
+    
+    %% Remontée vers SYS Integration
+    SW_Qual -->|"✅ SW OK"| SYS_IntTest
+    HW_Qual -->|"✅ HW OK"| SYS_IntTest
+    
+    %% Feedback loops (défauts)
+    SW_Unit -.->|"🐛 Défaut SW"| SUP9
+    HW_Unit -.->|"🐛 Défaut HW"| SUP9
+    SYS_IntTest -.->|"🐛 Défaut Intégration"| SUP9
+    
+    %% Configuration flow
+    SUP9 --> SUP8
+    SUP8 --> SUP10
+    SUP10 -.->|"CR propagé"| SYS_Analysis
+    SUP10 -.->|"CR propagé"| SW_Req
+    SUP10 -.->|"CR propagé"| HW_Req
+    
+    %% Project Management oversight
+    MAN3 -.->|"Planning"| SYS_Layer
+    MAN3 -.->|"Planning"| SW_Layer
+    MAN3 -.->|"Planning"| HW_Layer
+    MAN3 -.->|"Oversight"| Config_Mgt
+    
+    %% PLM/ALM sync
+    PLM -->|"Sync temps réel"| SYS_Layer
+    PLM -->|"Sync temps réel"| SW_Layer
+    PLM -->|"Sync temps réel"| HW_Layer
+    PLM -->|"Sync temps réel"| Config_Mgt
+    
+    ALM -.->|"Sync différé"| SYS_Layer
+    ALM -.->|"Sync différé"| SW_Layer
+    ALM -.->|"Sync différé"| HW_Layer
+    
+    %% Annotations
+    Note1["⚠️ POINTS CRITIQUES:<br/>1. SW.5 bloqué si HW.4 non validé<br/>2. HW.5 bloqué si SW.5 non validé<br/>3. SYS.4 bloqué si SW.6 OU HW.6 non validés<br/>4. Tout défaut SUP.9 génère CR SUP.10"]
+    
+    %% Styles
+    classDef customerStyle fill:#FFF9C4,stroke:#F57F17,stroke-width:3px,color:#000
+    classDef sysStyle fill:#E8F5E9,stroke:#388E3C,stroke-width:2px,color:#000
+    classDef swStyle fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#000
+    classDef hwStyle fill:#BBDEFB,stroke:#1976D2,stroke-width:2px,color:#000
+    classDef configStyle fill:#F5F5F5,stroke:#757575,stroke-width:2px,color:#000
+    classDef mgmtStyle fill:#FFCCBC,stroke:#D84315,stroke-width:3px,color:#000
+    classDef plmStyle fill:#E1BEE7,stroke:#7B1FA2,stroke-width:3px,color:#000
+    classDef almStyle fill:#FFE0B2,stroke:#EF6C00,stroke-width:2px,color:#000
+    classDef noteStyle fill:#FFEBEE,stroke:#C62828,stroke-width:2px,color:#000
+    classDef waitStyle fill:#FFF3E0,stroke:#EF6C00,stroke-width:3px,color:#000,stroke-dasharray: 5 5
+    
+    class Customer customerStyle
+    class SYS_Req,SYS_Analysis,SYS_Design,SYS_QualTest sysStyle
+    class SYS_IntTest waitStyle
+    class SW_Req,SW_Archi,SW_Detail,SW_Unit,SW_Qual swStyle
+    class SW_Int waitStyle
+    class HW_Req,HW_Archi,HW_Detail,HW_Unit,HW_Qual hwStyle
+    class HW_Int waitStyle
+    class SUP9,SUP8,SUP10 configStyle
+    class MAN3 mgmtStyle
+    class PLM plmStyle
+    class ALM almStyle
+    class Note1 noteStyle

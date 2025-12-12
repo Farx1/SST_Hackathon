@@ -1,0 +1,95 @@
+graph TB
+    %% Acteur
+    Actor["👤 ACTEUR<br/>Ingénieur Système<br/>Sarah Martin"]
+    
+    %% Outil PLM
+    PLM["🔧 OUTIL<br/>PLM Windchill<br/>Module Requirements"]
+    
+    %% Objet modifié
+    Requirement["📋 OBJET<br/>Requirement REQ-BAT-001<br/>Cellule Batterie Li-ion 21700<br/>Capacité: 4850 mAh → 5000 mAh"]
+    
+    %% Processus SST - Zone verte
+    subgraph SST["🔄 PROCESSUS SST"]
+        direction TB
+        Step1["1. Modification<br/>Requirement"]
+        Step2["2. Analyse Impact<br/>Automatique"]
+        Step3["3. Synchronisation<br/>CDC Kafka"]
+        Step4["4. Propagation<br/>Outils Métiers"]
+        
+        Step1 --> Step2
+        Step2 --> Step3
+        Step3 --> Step4
+    end
+    
+    %% Analyse d'impact - Zone jaune
+    subgraph Impact["📊 ANALYSE D'IMPACT"]
+        direction TB
+        FitOK["FIT: Dimensions OK<br/>Pas de changement"]
+        FormChange["FORM: Chimie NMC 811<br/>Densité énergétique +3%"]
+        FunctionChange["FUNCTION: Tests à refaire<br/>GB/T 31467, ISO 26262"]
+    end
+    
+    %% Normes impactées - Zone rose
+    subgraph Normes["⚖️ NORMES IMPACTÉES"]
+        direction TB
+        ISO["ISO 26262 ASIL-D<br/>Tests sécurité"]
+        GBT["GB/T 31467<br/>Tests cyclage"]
+        UNECE["UNECE R100<br/>Homologation"]
+    end
+    
+    %% Outils métiers impactés - Zone bleue
+    subgraph Tools["⚙️ OUTILS MÉTIERS IMPACTÉS"]
+        direction TB
+        
+        subgraph SYS_Loop["Model in the Loop (MiL)"]
+            Codebeamer_SYS["Codebeamer<br/>Requirements SYS/SW/HW"]
+        end
+        
+        subgraph SW_Loop["SW in the Loop (SiL)"]
+            Jira["Jira<br/>User Stories"]
+            GitLab["GitLab<br/>Code BMS"]
+        end
+        
+        subgraph HW_Loop["HW in the Loop (HiL)"]
+            TestRail["TestRail<br/>Test Cases"]
+            Vector["Vector CANoe<br/>Simulations"]
+            ANSYS["ANSYS<br/>Analyses thermiques"]
+        end
+    end
+    
+    %% Connexions principales
+    Actor -->|Modifie via| PLM
+    PLM -->|Déclenche| Step1
+    Step1 -->|Analyse| Requirement
+    
+    Step2 -->|Génère| Impact
+    Impact -->|Identifie| Normes
+    
+    Step4 -->|Sync| Codebeamer_SYS
+    Step4 -->|Sync| Jira
+    Step4 -->|Sync| GitLab
+    Step4 -->|Sync| TestRail
+    Step4 -->|Sync| Vector
+    Step4 -->|Sync| ANSYS
+    
+    %% Retours de boucle
+    Codebeamer_SYS -.->|Feedback| Step2
+    TestRail -.->|Feedback| Step2
+    ANSYS -.->|Feedback| Step2
+    
+    %% Styles
+    classDef actorStyle fill:#E3F2FD,stroke:#1976D2,stroke-width:3px,color:#000
+    classDef toolStyle fill:#F3E5F5,stroke:#7B1FA2,stroke-width:3px,color:#000
+    classDef objectStyle fill:#FFF3E0,stroke:#F57C00,stroke-width:3px,color:#000
+    classDef sstStyle fill:#E8F5E9,stroke:#388E3C,stroke-width:2px,color:#000
+    classDef impactStyle fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#000
+    classDef normStyle fill:#FCE4EC,stroke:#C2185B,stroke-width:2px,color:#000
+    classDef toolsStyle fill:#E1F5FE,stroke:#0277BD,stroke-width:2px,color:#000
+    
+    class Actor actorStyle
+    class PLM toolStyle
+    class Requirement objectStyle
+    class Step1,Step2,Step3,Step4 sstStyle
+    class FitOK,FormChange,FunctionChange impactStyle
+    class ISO,GBT,UNECE normStyle
+    class Codebeamer_SYS,Jira,GitLab,TestRail,Vector,ANSYS toolsStyle

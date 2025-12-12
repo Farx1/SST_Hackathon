@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparaison Scénarios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #05060A;
+            color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            padding-top: 60px;
+            padding-left: 80px;
+            padding-right: 80px;
+            padding-bottom: 40px;
+        }
+        .header { text-align: center; margin-bottom: 35px; }
+        .title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 40px;
+            color: #F5F7FA;
+            margin-bottom: 10px;
+        }
+        .subtitle { font-size: 17px; color: #9AA4BC; }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .comparison-table thead {
+            background: #1A2233;
+        }
+        .comparison-table th {
+            padding-top: 16px;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 16px;
+            text-align: left;
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #F5F7FA;
+            border-bottom: 2px solid #2272FF;
+        }
+        .comparison-table th:first-child {
+            width: 25%;
+        }
+        .comparison-table th:nth-child(2) {
+            color: #2272FF;
+        }
+        .comparison-table th:nth-child(3) {
+            color: #FF6B35;
+        }
+        .comparison-table tbody tr {
+            border-bottom: 1px solid #1A2233;
+        }
+        .comparison-table tbody tr:hover {
+            background: #0B0E14;
+        }
+        .comparison-table td {
+            padding-top: 14px;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 14px;
+            font-size: 15px;
+        }
+        .comparison-table td:first-child {
+            font-weight: 600;
+            color: #9AA4BC;
+        }
+        .comparison-table td:nth-child(2) {
+            color: #F5F7FA;
+        }
+        .comparison-table td:nth-child(3) {
+            color: #F5F7FA;
+        }
+        .winner {
+            font-weight: 700;
+            color: #4DA3FF !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <h1 class="title">Comparaison des Deux Scénarios</h1>
+            <p class="subtitle">Analyse multicritère pour guider la décision</p>
+        </div>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Critère</th>
+                    <th>Scénario 1 : Centralisé</th>
+                    <th>Scénario 2 : Fédéré</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ROI (3-5 ans)</td>
+                    <td class="winner">4-8x (Volvo, BMW)</td>
+                    <td>2-4x</td>
+                </tr>
+                <tr>
+                    <td>CAPEX Initial</td>
+                    <td>15-25M€</td>
+                    <td class="winner">8-15M€</td>
+                </tr>
+                <tr>
+                    <td>Durée Déploiement</td>
+                    <td>12-18 mois</td>
+                    <td class="winner">6-9 mois</td>
+                </tr>
+                <tr>
+                    <td>Payback</td>
+                    <td class="winner">18 mois</td>
+                    <td>24-30 mois</td>
+                </tr>
+                <tr>
+                    <td>Traçabilité ISO 26262</td>
+                    <td class="winner">100% automatique</td>
+                    <td>Partielle (dépend connecteurs)</td>
+                </tr>
+                <tr>
+                    <td>Réduction Rework</td>
+                    <td class="winner">-25-35%</td>
+                    <td>-15-20%</td>
+                </tr>
+                <tr>
+                    <td>Niveau de Risque</td>
+                    <td>Élevé (changement radical)</td>
+                    <td class="winner">Modéré (outils conservés)</td>
+                </tr>
+                <tr>
+                    <td>Adoption Équipes</td>
+                    <td>Difficile (formation intensive)</td>
+                    <td class="winner">Facilitée (outils familiers)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

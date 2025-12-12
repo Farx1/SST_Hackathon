@@ -1,0 +1,150 @@
+graph TB
+    %% Titre
+    Title["📐 SCÉNARIO 2 - ARCHITECTURE FONCTIONNELLE (Niveau F)<br/>ALM Fédéré Multi-Repository + ESB MuleSoft<br/>5 Repositories avec Synchronisation Différée"]
+    
+    %% Acteurs externes
+    subgraph Actors["👥 ACTEURS"]
+        direction LR
+        SYS_Eng["SYS Engineers<br/>(MiL)"]
+        SW_Eng["SW Engineers<br/>(SiL)"]
+        HW_Eng["HW Engineers<br/>(HiL)"]
+        Test_Eng["Test Engineers"]
+        PM["Project Managers"]
+    end
+    
+    %% Fonctions métier principales
+    subgraph Business_Functions["🎯 FONCTIONS MÉTIER"]
+        direction TB
+        
+        subgraph Req_Mgt["📋 Requirements Management"]
+            F1["F1: Élicitation<br/>Requirements<br/>📦 Windchill"]
+            F2["F2: Analyse<br/>& Décomposition<br/>📦 Codebeamer"]
+            F3["F3: Traçabilité<br/>Partielle Manuelle<br/>📦 Multi-tools"]
+        end
+        
+        subgraph Design_Mgt["📐 Design Management"]
+            F4["F4: Architecture<br/>SYS/SW/HW<br/>📦 Teamcenter"]
+            F5["F5: Detailed<br/>Design<br/>📦 Jira+GitLab"]
+            F6["F6: BOM<br/>Management<br/>📦 Teamcenter"]
+        end
+        
+        subgraph Test_Mgt["🧪 Test Management"]
+            F7["F7: Test Case<br/>Generation<br/>📦 TestRail"]
+            F8["F8: Test<br/>Execution<br/>📦 TestRail"]
+            F9["F9: Results<br/>Analysis<br/>📦 TestRail"]
+        end
+        
+        subgraph Config_Mgt["⚙️ Configuration Management"]
+            F10["F10: Version<br/>Control<br/>📦 Git multi-repo"]
+            F11["F11: Change<br/>Requests<br/>📦 Jira"]
+            F12["F12: Defect<br/>Tracking<br/>📦 Jira"]
+        end
+        
+        subgraph Compliance["⚖️ Compliance Management"]
+            F13["F13: Normes<br/>ISO 26262<br/>📦 Manual checks"]
+            F14["F14: Normes<br/>UNECE/GB/T<br/>📦 Manual checks"]
+            F15["F15: Audit<br/>Trail<br/>📦 Scattered logs"]
+        end
+    end
+    
+    %% Fonctions support IA (limitées)
+    subgraph AI_Functions["🤖 FONCTIONS IA (Limitées)"]
+        direction LR
+        AI1["AI1: Analyse<br/>Impact Manuel<br/>⏱️ 15-30 sec"]
+        AI2["AI2: Génération<br/>Tests Semi-Auto<br/>⏱️ Partiel"]
+    end
+    
+    %% Couche ESB
+    subgraph ESB["🔄 ENTERPRISE SERVICE BUS"]
+        direction LR
+        ESB_Route["MuleSoft<br/>Message Routing<br/>⏱️ 60-90 sec"]
+        ESB_Transform["Data<br/>Transformation<br/>⏱️ +10-20 sec"]
+        ESB_Queue["Message<br/>Queue<br/>⏱️ Async"]
+    end
+    
+    %% Flux fonctionnels principaux
+    SYS_Eng -->|Crée| F1
+    F1 -->|via ESB 60-90s| F2
+    F2 -->|via ESB 60-90s| F3
+    F2 -->|Décompose<br/>via ESB| F4
+    
+    F4 -->|SYS → SW<br/>via ESB| SW_Eng
+    F4 -->|SYS → HW<br/>via ESB| HW_Eng
+    
+    SW_Eng -->|Design SW<br/>via ESB| F5
+    HW_Eng -->|Design HW<br/>via ESB| F5
+    F5 -->|via ESB| F6
+    
+    Test_Eng -->|Définit<br/>via ESB| F7
+    F7 -->|via ESB| F8
+    F8 -->|via ESB| F9
+    
+    %% Boucles de feedback (lentes)
+    F9 -.->|Défauts<br/>⏱️ 60-90s| F12
+    F12 -.->|CR<br/>⏱️ 60-90s| F11
+    F11 -.->|Modifs<br/>⏱️ 60-90s| F2
+    
+    F5 -.->|Versions<br/>⏱️ Manual| F10
+    F6 -.->|Versions<br/>⏱️ Manual| F10
+    
+    %% Compliance (manuel)
+    F2 -->|Vérifie<br/>Manual| F13
+    F2 -->|Vérifie<br/>Manual| F14
+    F13 -.->|Manual logs| F15
+    F14 -.->|Manual logs| F15
+    
+    %% IA limitée
+    F2 -->|Déclenche<br/>⏱️ 15-30s| AI1
+    AI1 -.->|Résultats<br/>partiels| F3
+    
+    F7 -->|Déclenche<br/>⏱️ Semi-auto| AI2
+    AI2 -.->|Tests<br/>partiels| F8
+    
+    %% ESB routing
+    F1 --> ESB_Route
+    F2 --> ESB_Route
+    F4 --> ESB_Route
+    F5 --> ESB_Route
+    F7 --> ESB_Route
+    
+    ESB_Route --> ESB_Transform
+    ESB_Transform --> ESB_Queue
+    
+    %% Project Management
+    PM -->|Pilote<br/>Multi-tools| F10
+    PM -->|Pilote<br/>Multi-tools| F11
+    PM -->|Pilote<br/>Multi-tools| F12
+    
+    %% Annotations boucles
+    MiL_Note["🔄 MiL: F1→F2→F4<br/>Validation modèle<br/>⏱️ Latence 60-90s"]
+    SiL_Note["🔄 SiL: F4→F5(SW)→F8<br/>Validation software<br/>⏱️ Latence 60-90s"]
+    HiL_Note["🔄 HiL: F4→F5(HW)→F8<br/>Validation hardware<br/>⏱️ Latence 60-90s"]
+    
+    %% Métriques
+    Metrics["📊 MÉTRIQUES CLÉS<br/>• Latence sync: 60-90 sec<br/>• Traçabilité: 60-70% manuelle<br/>• Détection défauts: 60-70%<br/>• Overhead intégration: +15-20%"]
+    
+    %% Défis
+    Challenges["⚠️ DÉFIS<br/>• 5 repositories à synchroniser<br/>• Traçabilité partielle<br/>• Risque incohérences<br/>• Complexité ESB"]
+    
+    %% Styles
+    classDef actorStyle fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#000
+    classDef reqStyle fill:#E8F5E9,stroke:#388E3C,stroke-width:2px,color:#000
+    classDef designStyle fill:#FFF3E0,stroke:#F57C00,stroke-width:2px,color:#000
+    classDef testStyle fill:#F3E5F5,stroke:#7B1FA2,stroke-width:2px,color:#000
+    classDef configStyle fill:#F5F5F5,stroke:#757575,stroke-width:2px,color:#000
+    classDef complianceStyle fill:#FCE4EC,stroke:#C2185B,stroke-width:2px,color:#000
+    classDef aiStyle fill:#E1F5FE,stroke:#0277BD,stroke-width:2px,color:#000
+    classDef esbStyle fill:#FFE0B2,stroke:#EF6C00,stroke-width:2px,color:#000,stroke-dasharray: 5 5
+    classDef noteStyle fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#000
+    classDef metricsStyle fill:#FFCDD2,stroke:#C62828,stroke-width:3px,color:#000
+    
+    class SYS_Eng,SW_Eng,HW_Eng,Test_Eng,PM actorStyle
+    class F1,F2,F3 reqStyle
+    class F4,F5,F6 designStyle
+    class F7,F8,F9 testStyle
+    class F10,F11,F12 configStyle
+    class F13,F14,F15 complianceStyle
+    class AI1,AI2 aiStyle
+    class ESB_Route,ESB_Transform,ESB_Queue esbStyle
+    class MiL_Note,SiL_Note,HiL_Note noteStyle
+    class Metrics,Challenges metricsStyle

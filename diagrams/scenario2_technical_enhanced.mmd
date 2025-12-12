@@ -1,0 +1,139 @@
+graph TB
+    %% Titre
+    Title["⚙️ SCÉNARIO 2 - ARCHITECTURE TECHNIQUE (Niveau T)<br/>Infrastructure ALM Fédérée Multi-Repository + ESB<br/>Déploiement Distribué, Technologies et Configurations"]
+    
+    %% Infrastructure Cloud & On-Premise
+    subgraph Infrastructure["☁️ INFRASTRUCTURE HYBRIDE (Cloud + On-Premise)"]
+        direction TB
+        
+        subgraph Repo_Infra["📦 5 REPOSITORIES INFRASTRUCTURE"]
+            direction TB
+            
+            Windchill_Infra["Windchill 12.1<br/>On-Premise<br/>4 vCPU, 16 GB RAM<br/>Oracle 19c"]
+            
+            Codebeamer_Infra["Codebeamer 23.04<br/>Cloud (AWS)<br/>4 vCPU, 16 GB RAM<br/>PostgreSQL 15"]
+            
+            Teamcenter_Infra["Teamcenter 14.2<br/>On-Premise<br/>8 vCPU, 32 GB RAM<br/>Oracle 19c"]
+            
+            Jira_GitLab_Infra["Jira Cloud + GitLab<br/>Atlassian SaaS + GitLab SaaS<br/>API v3 + v4"]
+            
+            TestRail_Infra["TestRail Cloud<br/>Gurock SaaS<br/>API v2"]
+        end
+        
+        subgraph ESB_Infra["🔄 ESB INFRASTRUCTURE"]
+            direction TB
+            
+            MuleSoft_Runtime["MuleSoft Runtime<br/>Anypoint Platform<br/>6 workers<br/>4 vCPU, 16 GB each"]
+            
+            MuleSoft_API["API Gateway<br/>Rate Limiting<br/>2 vCPU, 8 GB"]
+            
+            Message_Queue["ActiveMQ<br/>Message Queue<br/>3 brokers<br/>2 vCPU, 8 GB each"]
+        end
+        
+        subgraph Data_Infra["📊 DATA INTEGRATION INFRASTRUCTURE"]
+            direction TB
+            
+            Denodo_VM["Denodo 9.0<br/>Data Virtualization<br/>8 vCPU, 32 GB RAM<br/>Query Cache 50 GB"]
+            
+            Informatica_MDM["Informatica MDM<br/>Master Data Hub<br/>8 vCPU, 32 GB RAM<br/>PostgreSQL 15"]
+        end
+        
+        subgraph Tools_Infra["⚙️ TOOLS INFRASTRUCTURE"]
+            direction TB
+            
+            Vector_OnPrem["Vector CANoe 18<br/>On-Premise<br/>Windows Server 2022<br/>Manual integration"]
+            
+            ANSYS_HPC["ANSYS 2024 R1<br/>HPC Cluster<br/>64 cores, 256 GB<br/>Manual integration"]
+        end
+        
+        subgraph AI_Infra["🤖 AI INFRASTRUCTURE (Limitée)"]
+            direction LR
+            
+            OpenAI_Limited["OpenAI API<br/>GPT-4<br/>Rate: 2K TPM<br/>Limited usage"]
+        end
+        
+        subgraph Monitor_Infra["📊 MONITORING INFRASTRUCTURE"]
+            direction LR
+            
+            Anypoint_Monitor["MuleSoft Anypoint<br/>Monitoring<br/>ESB Metrics"]
+            
+            Manual_Tools["Excel + PowerBI<br/>Manual Reports<br/>Weekly sync"]
+        end
+    end
+    
+    %% Réseau et Sécurité
+    subgraph Network["🔒 RÉSEAU & SÉCURITÉ"]
+        direction LR
+        VPN_Multi["Multi-Site VPN<br/>IPSec<br/>5 sites"]
+        Firewall_Multi["Multi-Firewall<br/>Per repository<br/>Complex rules"]
+        LoadBalancer_ESB["ESB Load Balancer<br/>NGINX<br/>SSL Termination"]
+    end
+    
+    %% Flux techniques
+    Windchill_Infra -->|"REST API<br/>HTTPS:443<br/>⏱️ 60-90s"| MuleSoft_Runtime
+    Codebeamer_Infra -->|"REST API<br/>HTTPS:443<br/>⏱️ 60-90s"| MuleSoft_Runtime
+    Teamcenter_Infra -->|"REST API<br/>HTTPS:443<br/>⏱️ 60-90s"| MuleSoft_Runtime
+    Jira_GitLab_Infra -->|"REST API<br/>HTTPS:443<br/>⏱️ 60-90s"| MuleSoft_Runtime
+    TestRail_Infra -->|"REST API<br/>HTTPS:443<br/>⏱️ 60-90s"| MuleSoft_Runtime
+    
+    MuleSoft_Runtime --> MuleSoft_API
+    MuleSoft_API --> Message_Queue
+    
+    Message_Queue -.->|"Async<br/>⏱️ +30-60s"| Codebeamer_Infra
+    Message_Queue -.->|"Async<br/>⏱️ +30-60s"| Jira_GitLab_Infra
+    Message_Queue -.->|"Async<br/>⏱️ +30-60s"| TestRail_Infra
+    
+    %% Data virtualization
+    Denodo_VM -.->|"JDBC/ODBC"| Windchill_Infra
+    Denodo_VM -.->|"JDBC/ODBC"| Codebeamer_Infra
+    Denodo_VM -.->|"JDBC/ODBC"| Teamcenter_Infra
+    Denodo_VM -.->|"REST API"| Jira_GitLab_Infra
+    Denodo_VM -.->|"REST API"| TestRail_Infra
+    
+    %% MDM
+    Informatica_MDM -.->|"ETL Batch<br/>Daily"| Windchill_Infra
+    Informatica_MDM -.->|"ETL Batch<br/>Daily"| Codebeamer_Infra
+    Informatica_MDM -.->|"ETL Batch<br/>Daily"| Teamcenter_Infra
+    
+    %% IA Integration (limitée)
+    MuleSoft_Runtime -->|"HTTPS API<br/>Manual trigger"| OpenAI_Limited
+    
+    %% Monitoring
+    MuleSoft_Runtime -->|"Metrics"| Anypoint_Monitor
+    Message_Queue -->|"JMX Metrics"| Anypoint_Monitor
+    Anypoint_Monitor -.->|"Manual export"| Manual_Tools
+    
+    %% Sécurité
+    VPN_Multi --> Firewall_Multi
+    Firewall_Multi --> LoadBalancer_ESB
+    LoadBalancer_ESB --> MuleSoft_API
+    
+    %% Annotations techniques
+    Tech_Specs["📋 SPÉCIFICATIONS TECHNIQUES<br/>• Latence ESB: 60-90 sec<br/>• Throughput: 1K msg/sec<br/>• Disponibilité: 99.5% SLA<br/>• Backup: Weekly full<br/>• DR: RTO 24h, RPO 8h<br/>• Encryption: TLS 1.2 + AES-256"]
+    
+    Deployment["🚀 DÉPLOIEMENT<br/>• Hybrid Cloud + On-Prem<br/>• Manual deployments<br/>• 5 separate CI/CD pipelines<br/>• Complex integration testing<br/>• Quarterly releases"]
+    
+    Costs["💰 COÛTS INFRASTRUCTURE<br/>• Cloud: 12K€/mois<br/>• On-Premise: 80K€/an<br/>• Licenses: 120K€/an<br/>• ESB Support: 40K€/an<br/>• Total: 384K€/an<br/>⚠️ +67% vs Centralisé"]
+    
+    Challenges["⚠️ DÉFIS TECHNIQUES<br/>• 5 infrastructures à maintenir<br/>• Complexité réseau VPN multi-site<br/>• Sync async avec risque perte<br/>• Monitoring fragmenté<br/>• Coûts opérationnels élevés<br/>• Scalabilité limitée"]
+    
+    %% Styles
+    classDef repoStyle fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#000
+    classDef esbStyle fill:#FFE0B2,stroke:#EF6C00,stroke-width:2px,color:#000
+    classDef dataStyle fill:#E1BEE7,stroke:#7B1FA2,stroke-width:2px,color:#000
+    classDef toolStyle fill:#BBDEFB,stroke:#1976D2,stroke-width:2px,color:#000
+    classDef aiStyle fill:#E1F5FE,stroke:#0277BD,stroke-width:2px,color:#000
+    classDef monitorStyle fill:#F5F5F5,stroke:#757575,stroke-width:2px,color:#000
+    classDef securityStyle fill:#FFCDD2,stroke:#C62828,stroke-width:2px,color:#000
+    classDef noteStyle fill:#E8F5E9,stroke:#388E3C,stroke-width:2px,color:#000
+    classDef challengeStyle fill:#FFEBEE,stroke:#B71C1C,stroke-width:3px,color:#000
+    
+    class Windchill_Infra,Codebeamer_Infra,Teamcenter_Infra,Jira_GitLab_Infra,TestRail_Infra repoStyle
+    class MuleSoft_Runtime,MuleSoft_API,Message_Queue esbStyle
+    class Denodo_VM,Informatica_MDM dataStyle
+    class Vector_OnPrem,ANSYS_HPC toolStyle
+    class OpenAI_Limited aiStyle
+    class Anypoint_Monitor,Manual_Tools monitorStyle
+    class VPN_Multi,Firewall_Multi,LoadBalancer_ESB securityStyle
+    class Tech_Specs,Deployment,Costs noteStyle
+    class Challenges challengeStyle

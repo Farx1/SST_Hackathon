@@ -1,0 +1,89 @@
+graph TB
+    subgraph "Référentiels Locaux"
+        SYS_REPO[("SYS Repository<br/>CATIA Magic")]
+        SW_REPO[("SW Repository<br/>Codebeamer")]
+        HW_REPO[("HW Repository<br/>Altium 365")]
+    end
+
+    subgraph "Enterprise Service Bus (ESB)"
+        ESB_KAFKA["Apache Kafka<br/>Message Broker"]
+        EVENT_PROC["Event Processing<br/>Engine (Flink)"]
+    end
+
+    subgraph "Couche de Virtualisation"
+        DATA_VIRT["Data Virtualization<br/>(Denodo / Dremio)"]
+        CACHE["Cache Distribué<br/>(Redis)"]
+    end
+
+    subgraph "Master Data Management"
+        MDM_HUB["MDM Hub<br/>(Composants Maîtres)"]
+        METADATA_STORE[("Metadata Store<br/>Liens de Traçabilité")]
+    end
+
+    subgraph "Services IA Agentique"
+        AI_AGENT_SYS["Agent IA<br/>SYS"]
+        AI_AGENT_SW["Agent IA<br/>SW"]
+        AI_AGENT_HW["Agent IA<br/>HW"]
+        AI_ORCHESTRATOR["Orchestrateur<br/>Agentique"]
+        RECONCILIATION["Service de<br/>Réconciliation"]
+    end
+
+    subgraph "Interfaces Utilisateurs"
+        UNIFIED_PORTAL["Portail Unifié<br/>(Vue Agrégée)"]
+        ANALYTICS["Dashboards<br/>Analytics"]
+    end
+
+    SYS_REPO -->|Événements| ESB_KAFKA
+    SW_REPO -->|Événements| ESB_KAFKA
+    HW_REPO -->|Événements| ESB_KAFKA
+
+    ESB_KAFKA --> EVENT_PROC
+    EVENT_PROC -->|Notifications| SYS_REPO
+    EVENT_PROC -->|Notifications| SW_REPO
+    EVENT_PROC -->|Notifications| HW_REPO
+
+    SYS_REPO <-->|Requêtes| DATA_VIRT
+    SW_REPO <-->|Requêtes| DATA_VIRT
+    HW_REPO <-->|Requêtes| DATA_VIRT
+    DATA_VIRT <--> CACHE
+
+    SYS_REPO <--> METADATA_STORE
+    SW_REPO <--> METADATA_STORE
+    HW_REPO <--> METADATA_STORE
+
+    MDM_HUB <-->|Sync| SYS_REPO
+    MDM_HUB <-->|Sync| SW_REPO
+    MDM_HUB <-->|Sync| HW_REPO
+
+    ESB_KAFKA --> AI_AGENT_SYS
+    ESB_KAFKA --> AI_AGENT_SW
+    ESB_KAFKA --> AI_AGENT_HW
+
+    AI_AGENT_SYS <--> SYS_REPO
+    AI_AGENT_SW <--> SW_REPO
+    AI_AGENT_HW <--> HW_REPO
+
+    AI_AGENT_SYS --> AI_ORCHESTRATOR
+    AI_AGENT_SW --> AI_ORCHESTRATOR
+    AI_AGENT_HW --> AI_ORCHESTRATOR
+
+    AI_ORCHESTRATOR -->|Workflows| ESB_KAFKA
+
+    RECONCILIATION -->|Vérifications| SYS_REPO
+    RECONCILIATION -->|Vérifications| SW_REPO
+    RECONCILIATION -->|Vérifications| HW_REPO
+    RECONCILIATION -->|Vérifications| METADATA_STORE
+
+    DATA_VIRT --> UNIFIED_PORTAL
+    METADATA_STORE --> UNIFIED_PORTAL
+    MDM_HUB --> UNIFIED_PORTAL
+    AI_ORCHESTRATOR --> ANALYTICS
+
+    style SYS_REPO fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    style SW_REPO fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    style HW_REPO fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    style ESB_KAFKA fill:#9C27B0,stroke:#6A1B9A,stroke-width:3px,color:#fff
+    style DATA_VIRT fill:#FF9800,stroke:#E65100,stroke-width:2px,color:#fff
+    style AI_ORCHESTRATOR fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    style MDM_HUB fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    style METADATA_STORE fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff

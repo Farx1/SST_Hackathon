@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enseignements Clés</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #05060A;
+            color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            padding-top: 60px; /* Ne pas réduire: cohérence du titre */
+            padding-left: 80px;
+            padding-right: 80px;
+            padding-bottom: 30px; /* réduit pour gagner de la hauteur */
+        }
+        .header { text-align: center; margin-bottom: 20px; }
+        .title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 40px;
+            color: #F5F7FA;
+            margin-bottom: 10px;
+        }
+        .subtitle { font-size: 17px; color: #9AA4BC; }
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px; /* réduit pour compacter l'ensemble */
+        }
+        .lesson-card {
+            background: #0B0E14;
+            border: 2px solid #1A2233;
+            border-radius: 12px;
+            padding-top: 16px;  /* réduit */
+            padding-left: 30px;
+            padding-right: 30px;
+            padding-bottom: 16px; /* réduit */
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+        .lesson-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2272FF 0%, #4DA3FF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            color: #F5F7FA;
+        }
+        .lesson-content { flex: 1; }
+        .lesson-title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: #2272FF;
+            margin-bottom: 12px;
+        }
+        .lesson-points {
+            font-size: 15px;
+            color: #9AA4BC;
+            line-height: 1.55; /* réduit pour compacter le texte sans réduire la taille */
+        }
+        .lesson-points li { margin-bottom: 6px; }
+        .highlight { font-weight: 600; color: #F5F7FA; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <h1 class="title">Enseignements Clés des Cas Industriels</h1>
+            <p class="subtitle">3 conclusions majeures pour guider notre recommandation</p>
+        </div>
+        
+        <div class="lessons-grid">
+            <div class="lesson-card">
+                <div class="lesson-number">1</div>
+                <div class="lesson-content">
+                    <div class="lesson-title">L'Intégration Outille la Réussite</div>
+                    <ul class="lesson-points">
+                        <li><span class="highlight">Volvo, BMW, Renault-Nissan</span> : tous ont choisi des plateformes intégrées (PLM + ALM)</li>
+                        <li><span class="highlight">Tesla</span> : plateforme propriétaire ultra-intégrée, -40% time-to-market</li>
+                        <li><span class="highlight">Conclusion</span> : la fragmentation des outils est le principal frein à la performance</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <div class="lesson-number">2</div>
+                <div class="lesson-content">
+                    <div class="lesson-title">Le ROI est Mesurable et Rapide</div>
+                    <ul class="lesson-points">
+                        <li><span class="highlight">Volvo</span> : ROI 4-6x sur 3 ans, payback 18 mois</li>
+                        <li><span class="highlight">STRATTEC</span> : payback 11 mois (étude Forrester TEI)</li>
+                        <li><span class="highlight">Conclusion</span> : l'investissement se rentabilise en moins de 2 ans avec des gains x4-x8</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <div class="lesson-number">3</div>
+                <div class="lesson-content">
+                    <div class="lesson-title">La Traçabilité ISO 26262 est Non-Négociable</div>
+                    <ul class="lesson-points">
+                        <li><span class="highlight">Tous les constructeurs</span> : traçabilité bidirectionnelle automatique requirements ↔ tests</li>
+                        <li><span class="highlight">Renault-Nissan</span> : 100% conformité ISO 26262 grâce à Siemens Teamcenter</li>
+                        <li><span class="highlight">Conclusion</span> : la conformité réglementaire exige une plateforme intégrée avec audit trail complet</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,228 @@
+%%{init: {'theme':'dark', 'themeVariables': {'fontSize':'18px', 'fontFamily':'Arial'}}}%%
+graph TB
+    subgraph "NIVEAU LOGIQUE - Scénario 1 Centralisé - PLM Unique"
+        subgraph "PLM CENTRAL - Single Source of Truth"
+            PLM[PTC Windchill PLM]
+            
+            subgraph "Modules PLM Core"
+                PLM_REQ[Requirements Management]
+                PLM_DESIGN[Product Design Management]
+                PLM_BOM[Bill of Materials - eBOM/mBOM]
+                PLM_CHANGE[Change & Configuration Management]
+                PLM_DOC[Document Management]
+                PLM_QUAL[Quality & Compliance]
+            end
+            
+            subgraph "Données Véhicule dans PLM"
+                DATA_VEH[Véhicule: Modèle EV-2025]
+                DATA_SYS[20 Systèmes Principaux]
+                DATA_SS[150+ Sous-systèmes]
+                DATA_PART[8500+ Pièces]
+                DATA_REQ[12000+ Requirements]
+                DATA_TEST[25000+ Test Cases]
+            end
+        end
+        
+        subgraph "SYNCHRONISATION TEMPS-RÉEL - Change Data Capture"
+            CDC[Debezium CDC Engine]
+            CDC_LOG[PostgreSQL WAL Capture]
+            CDC_STREAM[Kafka Streams]
+            CDC_TRANS[Transform & Enrich]
+            CDC_ROUTE[Intelligent Routing]
+        end
+        
+        subgraph "OUTILS MÉTIERS - Lecture Seule + Write-Back"
+            subgraph "ALM - Application Lifecycle"
+                ALM1[Codebeamer ALM]
+                ALM1_REQ[Requirements Mirror]
+                ALM1_TEST[Test Management]
+                ALM1_TRACE[Traceability Matrix]
+            end
+            
+            subgraph "DevOps & CI/CD"
+                DEVOPS1[Jira Software]
+                DEVOPS2[GitLab]
+                DEVOPS3[Jenkins CI/CD]
+                DEVOPS4[SonarQube Quality]
+            end
+            
+            subgraph "Test & Validation"
+                TEST1[TestRail Test Management]
+                TEST2[Vector CANoe HIL]
+                TEST3[dSPACE SCALEXIO]
+                TEST4[Rapports Conformité]
+            end
+            
+            subgraph "Simulation & CAE"
+                SIM1[ANSYS Multiphysics]
+                SIM2[MATLAB/Simulink]
+                SIM3[CarMaker Vehicle Dynamics]
+                SIM4[Résultats Validation]
+            end
+        end
+        
+        subgraph "APIs BIDIRECTIONNELLES"
+            API[API Gateway Kong]
+            API_REST[RESTful APIs]
+            API_GRAPH[GraphQL Endpoint]
+            API_WEBHOOK[Webhooks Events]
+            API_AUTH[OAuth 2.0 + JWT]
+        end
+        
+        subgraph "ANALYSE D'IMPACT AUTOMATIQUE"
+            IMPACT[Impact Analysis Engine]
+            
+            subgraph "Moteurs d'Analyse"
+                IMP_NORM[Normative Impact Analyzer]
+                IMP_NORM_DB[(Base Normes: ISO 26262, UNECE, GB/T)]
+                
+                IMP_REG[Regulatory Impact Analyzer]
+                IMP_REG_DB[(Base Réglementations: EU, CN, US, JP)]
+                
+                IMP_TECH[Technical Feasibility Analyzer]
+                IMP_TECH_DB[(Base Contraintes: Matériaux, Procédés)]
+                
+                IMP_COST[Cost & Schedule Impact]
+                IMP_COST_DB[(Base Coûts: Fournisseurs, Lead Times)]
+            end
+            
+            IMPACT_REPORT[Rapport Impact Multi-dimensionnel]
+        end
+        
+        subgraph "WORKFLOW MODIFICATION - Exemple Concret"
+            subgraph "Cas: Changement Chimie Batterie"
+                WF1[Ingénieur propose: LFP → NMC 811]
+                WF2[PLM déclenche Analyse Impact]
+                WF3[Impact Normes: GB/T 31467 OK, ISO 26262 ASIL-D OK]
+                WF4[Impact Réglementaire: UNECE R100 validation requise]
+                WF5[Impact Technique: Densité +35%, Refroidissement à revoir]
+                WF6[Impact Coût: +2500€/véhicule, Lead time +6 mois]
+                WF7[Rapport consolidé → Comité Décision]
+                WF8[Décision: Approuvé avec conditions]
+                WF9[PLM propage changements: BOM, Requirements, Tests]
+                WF10[CDC synchronise tous outils en <5 sec]
+            end
+        end
+        
+        subgraph "TRAÇABILITÉ & AUDIT TRAIL"
+            TRACE[Traceability Engine]
+            TRACE_MATRIX[Matrice Complète N-to-N]
+            AUDIT[Audit Trail Complet]
+            AUDIT_WHO[Qui a modifié]
+            AUDIT_WHEN[Quand]
+            AUDIT_WHAT[Quoi]
+            AUDIT_WHY[Pourquoi - Justification]
+        end
+    end
+    
+    %% Relations PLM Core
+    PLM --> PLM_REQ
+    PLM --> PLM_DESIGN
+    PLM --> PLM_BOM
+    PLM --> PLM_CHANGE
+    PLM --> PLM_DOC
+    PLM --> PLM_QUAL
+    
+    PLM_REQ --> DATA_REQ
+    PLM_DESIGN --> DATA_SYS
+    PLM_DESIGN --> DATA_SS
+    PLM_BOM --> DATA_PART
+    PLM_CHANGE --> DATA_VEH
+    PLM_QUAL --> DATA_TEST
+    
+    %% Relations CDC
+    PLM --> CDC
+    CDC --> CDC_LOG
+    CDC_LOG --> CDC_STREAM
+    CDC_STREAM --> CDC_TRANS
+    CDC_TRANS --> CDC_ROUTE
+    
+    %% Relations Outils Métiers
+    CDC_ROUTE --> ALM1
+    CDC_ROUTE --> DEVOPS1
+    CDC_ROUTE --> TEST1
+    CDC_ROUTE --> SIM1
+    
+    ALM1 --> ALM1_REQ
+    ALM1 --> ALM1_TEST
+    ALM1 --> ALM1_TRACE
+    
+    DEVOPS1 --> DEVOPS2
+    DEVOPS2 --> DEVOPS3
+    DEVOPS3 --> DEVOPS4
+    
+    TEST1 --> TEST2
+    TEST2 --> TEST3
+    TEST3 --> TEST4
+    
+    SIM1 --> SIM2
+    SIM2 --> SIM3
+    SIM3 --> SIM4
+    
+    %% Relations APIs
+    ALM1 --> API
+    DEVOPS1 --> API
+    TEST1 --> API
+    SIM1 --> API
+    
+    API --> API_REST
+    API --> API_GRAPH
+    API --> API_WEBHOOK
+    API --> API_AUTH
+    
+    API_REST --> PLM
+    API_GRAPH --> PLM
+    
+    %% Relations Analyse d'Impact
+    PLM_CHANGE --> IMPACT
+    
+    IMPACT --> IMP_NORM
+    IMP_NORM --> IMP_NORM_DB
+    
+    IMPACT --> IMP_REG
+    IMP_REG --> IMP_REG_DB
+    
+    IMPACT --> IMP_TECH
+    IMP_TECH --> IMP_TECH_DB
+    
+    IMPACT --> IMP_COST
+    IMP_COST --> IMP_COST_DB
+    
+    IMP_NORM --> IMPACT_REPORT
+    IMP_REG --> IMPACT_REPORT
+    IMP_TECH --> IMPACT_REPORT
+    IMP_COST --> IMPACT_REPORT
+    
+    %% Relations Workflow Exemple
+    WF1 --> WF2
+    WF2 --> IMPACT
+    IMPACT --> WF3
+    IMPACT --> WF4
+    IMPACT --> WF5
+    IMPACT --> WF6
+    WF3 --> WF7
+    WF4 --> WF7
+    WF5 --> WF7
+    WF6 --> WF7
+    WF7 --> WF8
+    WF8 --> WF9
+    WF9 --> PLM_CHANGE
+    PLM_CHANGE --> WF10
+    WF10 --> CDC
+    
+    %% Relations Traçabilité
+    PLM --> TRACE
+    TRACE --> TRACE_MATRIX
+    PLM --> AUDIT
+    AUDIT --> AUDIT_WHO
+    AUDIT --> AUDIT_WHEN
+    AUDIT --> AUDIT_WHAT
+    AUDIT --> AUDIT_WHY
+    
+    style PLM fill:#2272FF,stroke:#4DA3FF,stroke-width:4px,color:#FFF
+    style CDC fill:#00D084,stroke:#00A86B,stroke-width:3px,color:#FFF
+    style IMPACT fill:#FF6B35,stroke:#FF8C5A,stroke-width:3px,color:#FFF
+    style IMPACT_REPORT fill:#9B59B6,stroke:#8E44AD,stroke-width:2px,color:#FFF
+    style WF8 fill:#00D084,stroke:#00A86B,stroke-width:2px,color:#FFF
+    style TRACE fill:#4DA3FF,stroke:#2272FF,stroke-width:2px,color:#FFF
+    style AUDIT fill:#9B59B6,stroke:#8E44AD,stroke-width:2px,color:#FFF

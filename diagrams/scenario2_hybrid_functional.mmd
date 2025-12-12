@@ -1,0 +1,127 @@
+graph TB
+    subgraph FUNCTIONAL["🎯 NIVEAU FONCTIONNEL (F) - SCÉNARIO 2 HYBRIDE"]
+        direction TB
+        
+        subgraph REQ_MGT["📋 Requirements Management"]
+            REQ1["Création/Modification<br/>Requirements SYS/SW/HW"]
+            REQ2["Décomposition Auto IA<br/>SYS → SW/HW (-70%)"]
+            REQ3["Traçabilité 100%<br/>Blockchain Immutable"]
+            REQ4["Versioning Distribué<br/>Multi-Master Sync"]
+            REQ5["Baseline Automatique<br/>Smart Contracts"]
+        end
+
+        subgraph DESIGN_MGT["🎨 Design & BOM Management"]
+            DES1["CAO 3D Distribué<br/>(CATIA/NX/Creo)"]
+            DES2["BOM Multi-Niveaux<br/>EBOM/MBOM"]
+            DES3["Traçabilité Req ↔ BOM<br/>Blockchain"]
+            DES4["Digital Twin Temps Réel<br/>Sync <1 sec"]
+            DES5["Comparaison BOM<br/>Edge Computing"]
+        end
+
+        subgraph TEST_MGT["🧪 Test Management"]
+            TEST1["Génération Auto Tests<br/>IA Fédérée (-60%)"]
+            TEST2["Exécution Distribuée<br/>Edge Nodes"]
+            TEST3["Traçabilité Req ↔ Tests<br/>Blockchain"]
+            TEST4["Résultats Temps Réel<br/>Digital Twin"]
+            TEST5["Coverage Analysis<br/>IA Agentique"]
+        end
+
+        subgraph DOC_MGT["📄 Document Management"]
+            DOC1["Génération Auto Docs<br/>IA Générative (-80%)"]
+            DOC2["Stockage Distribué<br/>IPFS Blockchain"]
+            DOC3["Traçabilité Req ↔ Docs<br/>Smart Contracts"]
+            DOC4["Workflow Approbation<br/>Multi-Signature"]
+            DOC5["Recherche Fédérée<br/>Privacy-Preserving"]
+        end
+
+        subgraph CHANGE_MGT["🔄 Change Management"]
+            CHG1["Création ECR<br/>Multi-Region"]
+            CHG2["Analyse Impact F³<br/>IA + Digital Twin"]
+            CHG3["Workflow Approbation<br/>Blockchain Voting"]
+            CHG4["Traçabilité ECR ↔ Artefacts<br/>Immutable Ledger"]
+            CHG5["Notification Temps Réel<br/>Edge Push"]
+        end
+
+        subgraph QUALITY_MGT["✅ Quality Management"]
+            QUA1["Rapports Conformité<br/>IA Agent Auto"]
+            QUA2["Audits Distribués<br/>Multi-Region"]
+            QUA3["Traçabilité Req ↔ Normes<br/>Blockchain"]
+            QUA4["Surveillance Réglementaire<br/>IA 24/7 Fédérée"]
+            QUA5["Défauts Management<br/>Edge Detection"]
+        end
+
+        subgraph AI_FEDERATED["🤖 IA Fédérée (7 Cas d'Usage)"]
+            AI1["IA Gen 1: Décomposition Req<br/>Privacy-Preserving"]
+            AI2["IA Gen 2: Génération Tests<br/>Federated Learning"]
+            AI3["IA Gen 3: Documentation<br/>Local Training"]
+            AI4["IA Gen 4: Détection Incohérences<br/>95-98% Précision"]
+            AI5["IA Agent 1: Surveillance Réglementaire<br/>Multi-Region 24/7"]
+            AI6["IA Agent 2: Orchestration MiL/SiL/HiL<br/>Edge Coordination"]
+            AI7["IA Agent 3: Rapports Conformité<br/>Blockchain Audit"]
+        end
+
+        subgraph DIGITAL_TWIN["🚗 Digital Twin Temps Réel"]
+            DT1["Twin Requirements<br/>Sync <1 sec"]
+            DT2["Twin Design/BOM<br/>Sync <1 sec"]
+            DT3["Twin Code SW<br/>Sync <1 sec"]
+            DT4["Twin Tests/Résultats<br/>Sync <1 sec"]
+            DT5["Simulation Complète<br/>MiL/SiL/HiL"]
+        end
+
+        subgraph BLOCKCHAIN_AUDIT["🔗 Blockchain Audit Trail"]
+            BC1["Traçabilité Immuable<br/>Tous Artefacts"]
+            BC2["Smart Contracts<br/>Workflows Auto"]
+            BC3["Multi-Signature<br/>Approbations"]
+            BC4["Audit Log<br/>ISO 26262/ASPICE"]
+            BC5["Consensus BFT<br/>Byzantine Fault Tolerant"]
+        end
+    end
+
+    %% Flux fonctionnels
+    REQ_MGT --> DESIGN_MGT
+    REQ_MGT --> TEST_MGT
+    DESIGN_MGT --> TEST_MGT
+    TEST_MGT --> DOC_MGT
+    CHANGE_MGT --> REQ_MGT
+    CHANGE_MGT --> DESIGN_MGT
+    CHANGE_MGT --> TEST_MGT
+    QUALITY_MGT --> DOC_MGT
+
+    %% Flux IA
+    AI_FEDERATED --> REQ_MGT
+    AI_FEDERATED --> TEST_MGT
+    AI_FEDERATED --> DOC_MGT
+    AI_FEDERATED --> QUALITY_MGT
+
+    %% Flux Digital Twin
+    DIGITAL_TWIN --> REQ_MGT
+    DIGITAL_TWIN --> DESIGN_MGT
+    DIGITAL_TWIN --> TEST_MGT
+
+    %% Flux Blockchain
+    BLOCKCHAIN_AUDIT --> REQ_MGT
+    BLOCKCHAIN_AUDIT --> DESIGN_MGT
+    BLOCKCHAIN_AUDIT --> TEST_MGT
+    BLOCKCHAIN_AUDIT --> DOC_MGT
+    BLOCKCHAIN_AUDIT --> CHANGE_MGT
+    BLOCKCHAIN_AUDIT --> QUALITY_MGT
+
+    classDef reqClass fill:#e8f5e9,stroke:#4caf50,stroke-width:2px
+    classDef designClass fill:#e3f2fd,stroke:#2196f3,stroke-width:2px
+    classDef testClass fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+    classDef docClass fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
+    classDef changeClass fill:#e0f2f1,stroke:#009688,stroke-width:2px
+    classDef qualityClass fill:#fce4ec,stroke:#e91e63,stroke-width:2px
+    classDef aiClass fill:#fff9c4,stroke:#fbc02d,stroke-width:3px
+    classDef twinClass fill:#e1f5fe,stroke:#03a9f4,stroke-width:3px
+    classDef blockchainClass fill:#ffebee,stroke:#f44336,stroke-width:3px
+    
+    class REQ1,REQ2,REQ3,REQ4,REQ5 reqClass
+    class DES1,DES2,DES3,DES4,DES5 designClass
+    class TEST1,TEST2,TEST3,TEST4,TEST5 testClass
+    class DOC1,DOC2,DOC3,DOC4,DOC5 docClass
+    class CHG1,CHG2,CHG3,CHG4,CHG5 changeClass
+    class QUA1,QUA2,QUA3,QUA4,QUA5 qualityClass
+    class AI1,AI2,AI3,AI4,AI5,AI6,AI7 aiClass
+    class DT1,DT2,DT3,DT4,DT5 twinClass
+    class BC1,BC2,BC3,BC4,BC5 blockchainClass

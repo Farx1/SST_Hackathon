@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Conformité</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #05060A;
+            color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            padding-top: 60px;
+            padding-left: 80px;
+            padding-right: 80px;
+            padding-bottom: 40px;
+        }
+        .header { text-align: center; margin-bottom: 40px; }
+        .title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 40px;
+            color: #F5F7FA;
+            margin-bottom: 10px;
+        }
+        .subtitle { font-size: 17px; color: #9AA4BC; }
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        .big-number-box {
+            background: linear-gradient(135deg, #1A0A05 0%, #0B0E14 100%);
+            border: 3px solid #FF6B35;
+            border-radius: 12px;
+            padding-top: 35px;
+            padding-left: 35px;
+            padding-right: 35px;
+            padding-bottom: 35px;
+            text-align: center;
+        }
+        .big-number {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 72px;
+            color: #FF6B35;
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+        .big-label {
+            font-size: 20px;
+            font-weight: 600;
+            color: #F5F7FA;
+            margin-bottom: 12px;
+        }
+        .big-desc {
+            font-size: 15px;
+            color: #9AA4BC;
+            line-height: 1.5;
+        }
+        .risks-box {
+            background: #0B0E14;
+            border: 2px solid #1A2233;
+            border-radius: 12px;
+            padding-top: 25px;
+            padding-left: 25px;
+            padding-right: 25px;
+            padding-bottom: 25px;
+        }
+        .risks-title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 600;
+            font-size: 22px;
+            color: #2272FF;
+            margin-bottom: 18px;
+        }
+        .risk-item {
+            background: #1A0505;
+            border-left: 4px solid #FF4444;
+            padding-top: 12px;
+            padding-left: 15px;
+            padding-right: 15px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+        }
+        .risk-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: #F5F7FA;
+            margin-bottom: 6px;
+        }
+        .risk-desc {
+            font-size: 14px;
+            color: #9AA4BC;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <h1 class="title">L'Impact Financier de la Conformité</h1>
+            <p class="subtitle">Des coûts massifs et des risques critiques pour chaque marché</p>
+        </div>
+        
+        <div class="content">
+            <div class="big-number-box">
+                <div class="big-number">500K-2M€</div>
+                <div class="big-label">Par Marché Additionnel</div>
+                <div class="big-desc">
+                    Coût de mise en conformité pour chaque région (Europe, Chine, USA, Japon). Inclut : adaptation requirements, tests spécifiques, documentation réglementaire, audits de certification.
+                </div>
+            </div>
+            
+            <div class="risks-box">
+                <div class="risks-title">Risques de Non-Conformité</div>
+                
+                <div class="risk-item">
+                    <div class="risk-title">Retard Certification : 3-6 mois</div>
+                    <div class="risk-desc">
+                        Manque de traçabilité bidirectionnelle requirements ↔ tests. Audit trail fragmenté entre outils. Coût : 5-10M€ + perte de parts de marché.
+                    </div>
+                </div>
+                
+                <div class="risk-item">
+                    <div class="risk-title">Rappel Produit : 10-50M€</div>
+                    <div class="risk-desc">
+                        Défaut sécurité non détecté (freinage, direction, batterie). Coût moyen rappel : 500€/véhicule × 20K-100K unités. Impact réputation : -15-25% ventes.
+                    </div>
+                </div>
+                
+                <div class="risk-item">
+                    <div class="risk-title">Amendes Réglementaires : 1-5M€</div>
+                    <div class="risk-desc">
+                        Non-respect UNECE R155/R156, GDPR, GB/T. Sanctions par autorités (NHTSA, MIIT, Commission Européenne). Interdiction vente possible.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,354 @@
+%%{init: {'theme':'dark', 'themeVariables': {'fontSize':'18px', 'fontFamily':'Arial'}}}
+%%
+graph TB
+    subgraph "NIVEAU LOGIQUE - Scénario 2 Fédéré - Référentiels Distribués"
+        subgraph "RÉFÉRENTIELS MÉTIERS CONSERVÉS"
+            subgraph "PLM - Product Lifecycle"
+                PLM1[Windchill PLM]
+                PLM1_DATA[Données: Mécanique, Électrique, BOM]
+                PLM1_USER[Utilisateurs: 150 ingénieurs produit]
+            end
+            
+            subgraph "ALM - Application Lifecycle"
+                ALM1[Codebeamer ALM]
+                ALM1_DATA[Données: Requirements SW, Tests, Traçabilité]
+                ALM1_USER[Utilisateurs: 80 développeurs SW]
+            end
+            
+            subgraph "PDM - Product Data Management"
+                PDM1[Siemens Teamcenter]
+                PDM1_DATA[Données: CAO, Simulations, Documentation]
+                PDM1_USER[Utilisateurs: 100 concepteurs CAO]
+            end
+            
+            subgraph "DevOps"
+                DEV1[Jira + GitLab]
+                DEV1_DATA[Données: Tickets, Code, CI/CD]
+                DEV1_USER[Utilisateurs: 120 développeurs]
+            end
+            
+            subgraph "Test Management"
+                TEST1[TestRail]
+                TEST1_DATA[Données: Test Cases, Résultats, Rapports]
+                TEST1_USER[Utilisateurs: 50 testeurs]
+            end
+        end
+        
+        subgraph "COUCHE D'INTÉGRATION ESB"
+            subgraph "Enterprise Service Bus"
+                ESB[MuleSoft Anypoint Platform]
+                ESB_RUNTIME[Mule Runtime 4.5]
+                ESB_API[API Manager]
+                ESB_DESIGN[Design Center]
+            end
+            
+            subgraph "Connecteurs Bidirectionnels"
+                CONN_PLM[Connector Windchill]
+                CONN_ALM[Connector Codebeamer]
+                CONN_PDM[Connector Teamcenter]
+                CONN_DEV[Connector Jira/GitLab]
+                CONN_TEST[Connector TestRail]
+            end
+            
+            subgraph "Transformation & Mapping"
+                TRANS[DataWeave Transformations]
+                MAP_REQ[Mapping Requirements]
+                MAP_BOM[Mapping BOM]
+                MAP_TEST[Mapping Tests]
+                MAP_DOC[Mapping Documents]
+            end
+            
+            subgraph "Orchestration Workflows"
+                ORCH[Workflow Engine]
+                ORCH_SYNC[Synchronisation Bidirectionnelle]
+                ORCH_CONFLICT[Résolution Conflits]
+                ORCH_RETRY[Retry Logic]
+            end
+        end
+        
+        subgraph "DATA VIRTUALIZATION"
+            subgraph "Denodo Platform"
+                DENODO[Denodo 9.0]
+                DENODO_VIEW[Vues Virtuelles Unifiées]
+                DENODO_CACHE[Cache Intelligent]
+                DENODO_QUERY[Query Optimizer]
+            end
+            
+            subgraph "Vues Métiers"
+                VIEW_REQ[Vue: Requirements Consolidés]
+                VIEW_BOM[Vue: BOM Multi-Sources]
+                VIEW_TEST[Vue: Tests Agrégés]
+                VIEW_TRACE[Vue: Traçabilité Virtuelle]
+            end
+        end
+        
+        subgraph "MASTER DATA MANAGEMENT"
+            subgraph "Informatica MDM"
+                MDM[Informatica MDM 10.5]
+                MDM_GOLDEN[Golden Records]
+                MDM_MATCH[Matching & Deduplication]
+                MDM_GOVERN[Data Governance]
+            end
+            
+            subgraph "Données Maîtres"
+                MASTER_PART[Master: Pièces]
+                MASTER_REQ[Master: Requirements]
+                MASTER_SUPP[Master: Fournisseurs]
+                MASTER_NORM[Master: Normes]
+            end
+        end
+        
+        subgraph "ANALYSE D'IMPACT - Workflow Distribué"
+            IMPACT[Impact Analysis Orchestrator]
+            
+            subgraph "Collecte Multi-Sources"
+                IMP_COLL1[Collecte depuis Windchill]
+                IMP_COLL2[Collecte depuis Codebeamer]
+                IMP_COLL3[Collecte depuis Teamcenter]
+                IMP_COLL4[Collecte depuis Jira]
+                IMP_COLL5[Collecte depuis TestRail]
+            end
+            
+            subgraph "Moteurs d'Analyse"
+                IMP_NORM[Normative Impact Analyzer]
+                IMP_NORM_DB[(Base Normes Externe)]
+                
+                IMP_REG[Regulatory Impact Analyzer]
+                IMP_REG_DB[(Base Réglementations Externe)]
+                
+                IMP_TECH[Technical Feasibility Analyzer]
+                IMP_TECH_DB[(Base Contraintes Externe)]
+                
+                IMP_COST[Cost & Schedule Impact]
+                IMP_COST_DB[(Base Coûts Externe)]
+            end
+            
+            IMPACT_REPORT[Rapport Impact Consolidé]
+            IMPACT_LAT[Latence: 15-30 sec - Agrégation Multi-Sources]
+        end
+        
+        subgraph "WORKFLOW MODIFICATION - Exemple Concret Fédéré"
+            subgraph "Cas: Changement Chimie Batterie - Workflow Complexe"
+                WF1[Ingénieur modifie dans Windchill PLM]
+                WF2[ESB détecte changement via polling 30 sec]
+                WF3[Collecte données liées: Codebeamer REQ + Teamcenter CAO]
+                WF4[Agrégation données - Latence 10 sec]
+                WF5[Analyse Impact Multi-Sources - Latence 15 sec]
+                WF6[Impact Normes: GB/T 31467 OK, ISO 26262 ASIL-D OK]
+                WF7[Impact Réglementaire: UNECE R100 validation requise]
+                WF8[Impact Technique: Densité +35%, Refroidissement à revoir]
+                WF9[Impact Coût: +2500€/véhicule, Lead time +6 mois]
+                WF10[Rapport consolidé → Comité Décision]
+                WF11[Décision: Approuvé avec conditions]
+                WF12[ESB propage changements vers 5 systèmes]
+                WF13[Synchronisation Windchill → Codebeamer: 8 sec]
+                WF14[Synchronisation Windchill → Teamcenter: 12 sec]
+                WF15[Synchronisation Windchill → Jira: 5 sec]
+                WF16[Synchronisation Windchill → TestRail: 10 sec]
+                WF17[Latence totale: 60-90 sec vs 3-5 sec centralisé]
+                WF18[Risque: Conflit si modification simultanée]
+            end
+        end
+        
+        subgraph "TRAÇABILITÉ & AUDIT TRAIL - Distribué"
+            TRACE[Traceability Aggregator]
+            TRACE_MATRIX[Matrice Virtuelle N-to-N]
+            TRACE_PARTIAL[Traçabilité Partielle - Dépend Connecteurs]
+            
+            AUDIT[Audit Trail Distribué]
+            AUDIT_PLM[Audit Windchill]
+            AUDIT_ALM[Audit Codebeamer]
+            AUDIT_PDM[Audit Teamcenter]
+            AUDIT_AGGR[Agrégation Audits - Complexe]
+        end
+        
+        subgraph "LIMITATIONS vs CENTRALISÉ"
+            LIM1[✗ Latence x10-20 Synchronisation]
+            LIM2[✗ Risque Conflits Concurrence]
+            LIM3[✗ Traçabilité Partielle]
+            LIM4[✗ Complexité Maintenance 5 Connecteurs]
+            LIM5[✗ Coût Licences ESB + MDM + Denodo]
+            LIM6[✓ Adoption Facilitée - Outils Conservés]
+        end
+    end
+    
+    %% Relations Référentiels
+    PLM1 --> PLM1_DATA
+    PLM1 --> PLM1_USER
+    
+    ALM1 --> ALM1_DATA
+    ALM1 --> ALM1_USER
+    
+    PDM1 --> PDM1_DATA
+    PDM1 --> PDM1_USER
+    
+    DEV1 --> DEV1_DATA
+    DEV1 --> DEV1_USER
+    
+    TEST1 --> TEST1_DATA
+    TEST1 --> TEST1_USER
+    
+    %% Relations ESB
+    ESB --> ESB_RUNTIME
+    ESB --> ESB_API
+    ESB --> ESB_DESIGN
+    
+    ESB --> CONN_PLM
+    ESB --> CONN_ALM
+    ESB --> CONN_PDM
+    ESB --> CONN_DEV
+    ESB --> CONN_TEST
+    
+    CONN_PLM --> PLM1
+    CONN_ALM --> ALM1
+    CONN_PDM --> PDM1
+    CONN_DEV --> DEV1
+    CONN_TEST --> TEST1
+    
+    CONN_PLM --> TRANS
+    CONN_ALM --> TRANS
+    CONN_PDM --> TRANS
+    CONN_DEV --> TRANS
+    CONN_TEST --> TRANS
+    
+    TRANS --> MAP_REQ
+    TRANS --> MAP_BOM
+    TRANS --> MAP_TEST
+    TRANS --> MAP_DOC
+    
+    TRANS --> ORCH
+    ORCH --> ORCH_SYNC
+    ORCH --> ORCH_CONFLICT
+    ORCH --> ORCH_RETRY
+    
+    %% Relations Data Virtualization
+    PLM1 --> DENODO
+    ALM1 --> DENODO
+    PDM1 --> DENODO
+    DEV1 --> DENODO
+    TEST1 --> DENODO
+    
+    DENODO --> DENODO_VIEW
+    DENODO --> DENODO_CACHE
+    DENODO --> DENODO_QUERY
+    
+    DENODO_VIEW --> VIEW_REQ
+    DENODO_VIEW --> VIEW_BOM
+    DENODO_VIEW --> VIEW_TEST
+    DENODO_VIEW --> VIEW_TRACE
+    
+    %% Relations MDM
+    PLM1_DATA --> MDM
+    ALM1_DATA --> MDM
+    PDM1_DATA --> MDM
+    
+    MDM --> MDM_GOLDEN
+    MDM --> MDM_MATCH
+    MDM --> MDM_GOVERN
+    
+    MDM_GOLDEN --> MASTER_PART
+    MDM_GOLDEN --> MASTER_REQ
+    MDM_GOLDEN --> MASTER_SUPP
+    MDM_GOLDEN --> MASTER_NORM
+    
+    %% Relations Analyse d'Impact
+    ORCH --> IMPACT
+    
+    IMPACT --> IMP_COLL1
+    IMPACT --> IMP_COLL2
+    IMPACT --> IMP_COLL3
+    IMPACT --> IMP_COLL4
+    IMPACT --> IMP_COLL5
+    
+    IMP_COLL1 --> PLM1
+    IMP_COLL2 --> ALM1
+    IMP_COLL3 --> PDM1
+    IMP_COLL4 --> DEV1
+    IMP_COLL5 --> TEST1
+    
+    IMP_COLL1 --> IMP_NORM
+    IMP_COLL2 --> IMP_NORM
+    IMP_NORM --> IMP_NORM_DB
+    
+    IMP_COLL1 --> IMP_REG
+    IMP_REG --> IMP_REG_DB
+    
+    IMP_COLL3 --> IMP_TECH
+    IMP_TECH --> IMP_TECH_DB
+    
+    IMP_COLL1 --> IMP_COST
+    IMP_COST --> IMP_COST_DB
+    
+    IMP_NORM --> IMPACT_REPORT
+    IMP_REG --> IMPACT_REPORT
+    IMP_TECH --> IMPACT_REPORT
+    IMP_COST --> IMPACT_REPORT
+    IMPACT_REPORT --> IMPACT_LAT
+    
+    %% Relations Workflow Exemple
+    WF1 --> PLM1
+    PLM1 --> WF2
+    WF2 --> ESB
+    ESB --> WF3
+    WF3 --> WF4
+    WF4 --> WF5
+    WF5 --> IMPACT
+    IMPACT --> WF6
+    IMPACT --> WF7
+    IMPACT --> WF8
+    IMPACT --> WF9
+    WF6 --> WF10
+    WF7 --> WF10
+    WF8 --> WF10
+    WF9 --> WF10
+    WF10 --> WF11
+    WF11 --> WF12
+    WF12 --> ORCH
+    ORCH --> WF13
+    ORCH --> WF14
+    ORCH --> WF15
+    ORCH --> WF16
+    WF13 --> WF17
+    WF14 --> WF17
+    WF15 --> WF17
+    WF16 --> WF17
+    WF17 --> WF18
+    
+    %% Relations Traçabilité
+    VIEW_TRACE --> TRACE
+    TRACE --> TRACE_MATRIX
+    TRACE --> TRACE_PARTIAL
+    
+    PLM1 --> AUDIT_PLM
+    ALM1 --> AUDIT_ALM
+    PDM1 --> AUDIT_PDM
+    
+    AUDIT_PLM --> AUDIT_AGGR
+    AUDIT_ALM --> AUDIT_AGGR
+    AUDIT_PDM --> AUDIT_AGGR
+    AUDIT_AGGR --> AUDIT
+    
+    %% Relations Limitations
+    WF17 --> LIM1
+    WF18 --> LIM2
+    TRACE_PARTIAL --> LIM3
+    CONN_PLM --> LIM4
+    CONN_ALM --> LIM4
+    CONN_PDM --> LIM4
+    CONN_DEV --> LIM4
+    CONN_TEST --> LIM4
+    ESB --> LIM5
+    MDM --> LIM5
+    DENODO --> LIM5
+    PLM1_USER --> LIM6
+    ALM1_USER --> LIM6
+    
+    style ESB fill:#FF6B35,stroke:#FF8C5A,stroke-width:4px,color:#FFF
+    style DENODO fill:#9B59B6,stroke:#8E44AD,stroke-width:3px,color:#FFF
+    style MDM fill:#4DA3FF,stroke:#2272FF,stroke-width:3px,color:#FFF
+    style IMPACT fill:#FF8C5A,stroke:#FF6B35,stroke-width:3px,color:#FFF
+    style IMPACT_LAT fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style WF17 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style WF18 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style TRACE_PARTIAL fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style LIM6 fill:#00D084,stroke:#00A86B,stroke-width:2px,color:#FFF

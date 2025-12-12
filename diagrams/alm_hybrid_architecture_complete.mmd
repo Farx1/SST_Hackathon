@@ -1,0 +1,182 @@
+graph TB
+    subgraph CUSTOMERS["👥 CUSTOMERS"]
+        CUST["Clients OEM/Tier1"]
+    end
+
+    subgraph SYS_LAYER["🎯 SYSTÈME (SYS Engineers) - Model in Loop (MiL)"]
+        SYS1["SYS.1<br/>Req. Elicitation"]
+        SYS2["SYS.2<br/>Req. Analysis"]
+        SYS3["SYS.3<br/>Archi. Design"]
+        SYS4["SYS.4<br/>Integration Test"]
+        SYS5["SYS.5<br/>Qualification Test"]
+        
+        SYS1 --> SYS2
+        SYS2 --> SYS3
+        SYS3 --> SYS4
+        SYS4 --> SYS5
+        SYS5 -.feedback.-> SYS2
+    end
+
+    subgraph SW_LAYER["💻 SOFTWARE (SW Engineers) - Software in Loop (SiL)"]
+        SW1["SW.1<br/>Req. Analysis"]
+        SW2["SW.2<br/>Archi. Design"]
+        SW3["SW.3<br/>Detailed Design"]
+        SW4["SW.4<br/>Unit Verification"]
+        SW5["SW.5<br/>Integration Test"]
+        SW6["SW.6<br/>Qualification Test"]
+        
+        SW1 --> SW2
+        SW2 --> SW3
+        SW3 --> SW4
+        SW4 --> SW5
+        SW5 --> SW6
+        SW6 -.feedback.-> SW1
+    end
+
+    subgraph HW_LAYER["⚙️ HARDWARE (HW Engineers) - Hardware in Loop (HiL)"]
+        HW1["HW.1<br/>Req. Analysis"]
+        HW2["HW.2<br/>Archi. Design"]
+        HW3["HW.3<br/>Detailed Design"]
+        HW4["HW.4<br/>Unit Verification"]
+        HW5["HW.5<br/>Integration Test"]
+        HW6["HW.6<br/>Qualification Test"]
+        
+        HW1 --> HW2
+        HW2 --> HW3
+        HW3 --> HW4
+        HW4 --> HW5
+        HW5 --> HW6
+        HW6 -.feedback.-> HW1
+    end
+
+    subgraph CLOUD_CORE["☁️ PLM CLOUD DISTRIBUÉ (Multi-Region)"]
+        PLM_EU["PLM Europe<br/>(RGPD)"]
+        PLM_CN["PLM Chine<br/>(Souveraineté)"]
+        PLM_US["PLM USA<br/>(ITAR)"]
+        SYNC["Synchronisation<br/>Multi-Master<br/><5 sec"]
+        
+        PLM_EU <--> SYNC
+        PLM_CN <--> SYNC
+        PLM_US <--> SYNC
+    end
+
+    subgraph EDGE_LAYER["📡 EDGE COMPUTING (Traitement Local)"]
+        EDGE_EU["Edge Europe<br/>(IP sensible)"]
+        EDGE_CN["Edge Chine<br/>(IP sensible)"]
+        EDGE_US["Edge USA<br/>(IP sensible)"]
+        EDGE_PROC["Traitement Local<br/>Latence <1 sec"]
+        
+        EDGE_EU --> EDGE_PROC
+        EDGE_CN --> EDGE_PROC
+        EDGE_US --> EDGE_PROC
+    end
+
+    subgraph BLOCKCHAIN["🔗 BLOCKCHAIN PRIVÉE (Audit Trail Immuable)"]
+        BC_NODE1["Node 1<br/>(Europe)"]
+        BC_NODE2["Node 2<br/>(Chine)"]
+        BC_NODE3["Node 3<br/>(USA)"]
+        BC_CONSENSUS["Consensus<br/>Byzantine Fault<br/>Tolerant"]
+        
+        BC_NODE1 <--> BC_CONSENSUS
+        BC_NODE2 <--> BC_CONSENSUS
+        BC_NODE3 <--> BC_CONSENSUS
+    end
+
+    subgraph AI_FEDERATED["🤖 IA FÉDÉRÉE (Privacy-Preserving)"]
+        AI_EU["IA Europe<br/>(Entraînement local)"]
+        AI_CN["IA Chine<br/>(Entraînement local)"]
+        AI_US["IA USA<br/>(Entraînement local)"]
+        AI_AGG["Agrégation<br/>Modèles<br/>(Federated Learning)"]
+        
+        AI_EU --> AI_AGG
+        AI_CN --> AI_AGG
+        AI_US --> AI_AGG
+    end
+
+    subgraph DIGITAL_TWIN["🚗 DIGITAL TWIN TEMPS RÉEL"]
+        DT_SYS["Twin SYS<br/>(Requirements)"]
+        DT_SW["Twin SW<br/>(Code)"]
+        DT_HW["Twin HW<br/>(BOM)"]
+        DT_SYNC["Synchronisation<br/>Temps Réel<br/><1 sec"]
+        
+        DT_SYS <--> DT_SYNC
+        DT_SW <--> DT_SYNC
+        DT_HW <--> DT_SYNC
+    end
+
+    subgraph CONFIG_MGT["🔧 GESTION CONFIGURATION (ASPICE/ISO 26262)"]
+        SUP9["SUP.9<br/>Defect Mgt"]
+        SUP8["SUP.8<br/>Configuration Mgt"]
+        SUP10["SUP.10<br/>CR Mgt"]
+        
+        SUP9 -.trace.-> SUP8
+        SUP10 -.trace.-> SUP8
+    end
+
+    subgraph PROJECT_MGT["📊 MANAGEMENT PROJET"]
+        MAN3["MAN.3<br/>Project Management<br/>(Orchestration 18 mois)"]
+    end
+
+    %% Flux verticaux SYS → SW → HW
+    CUST --> SYS1
+    SYS3 --> SW1
+    SYS3 --> HW1
+    SW6 --> SYS4
+    HW6 --> SYS4
+
+    %% Flux vers PLM Cloud Distribué
+    SYS_LAYER --> PLM_EU
+    SW_LAYER --> PLM_CN
+    HW_LAYER --> PLM_US
+
+    %% Flux vers Edge Computing
+    PLM_EU --> EDGE_EU
+    PLM_CN --> EDGE_CN
+    PLM_US --> EDGE_US
+
+    %% Flux vers Blockchain
+    EDGE_PROC --> BC_NODE1
+    EDGE_PROC --> BC_NODE2
+    EDGE_PROC --> BC_NODE3
+
+    %% Flux vers IA Fédérée
+    EDGE_EU --> AI_EU
+    EDGE_CN --> AI_CN
+    EDGE_US --> AI_US
+
+    %% Flux vers Digital Twin
+    SYNC --> DT_SYNC
+    EDGE_PROC --> DT_SYNC
+
+    %% Flux vers Gestion Configuration
+    BC_CONSENSUS --> SUP9
+    BC_CONSENSUS --> SUP8
+    BC_CONSENSUS --> SUP10
+
+    %% Flux vers Management Projet
+    SUP8 --> MAN3
+    DT_SYNC --> MAN3
+
+    %% Feedback loops
+    MAN3 -.feedback.-> SYS_LAYER
+    MAN3 -.feedback.-> SW_LAYER
+    MAN3 -.feedback.-> HW_LAYER
+
+    %% Annotations
+    classDef sysClass fill:#e8f5e9,stroke:#4caf50,stroke-width:2px
+    classDef swClass fill:#e3f2fd,stroke:#2196f3,stroke-width:2px
+    classDef hwClass fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+    classDef cloudClass fill:#f3e5f5,stroke:#9c27b0,stroke-width:3px
+    classDef edgeClass fill:#e0f2f1,stroke:#009688,stroke-width:3px
+    classDef blockchainClass fill:#fce4ec,stroke:#e91e63,stroke-width:3px
+    classDef aiClass fill:#fff9c4,stroke:#fbc02d,stroke-width:3px
+    classDef twinClass fill:#e1f5fe,stroke:#03a9f4,stroke-width:3px
+    
+    class SYS1,SYS2,SYS3,SYS4,SYS5 sysClass
+    class SW1,SW2,SW3,SW4,SW5,SW6 swClass
+    class HW1,HW2,HW3,HW4,HW5,HW6 hwClass
+    class PLM_EU,PLM_CN,PLM_US,SYNC cloudClass
+    class EDGE_EU,EDGE_CN,EDGE_US,EDGE_PROC edgeClass
+    class BC_NODE1,BC_NODE2,BC_NODE3,BC_CONSENSUS blockchainClass
+    class AI_EU,AI_CN,AI_US,AI_AGG aiClass
+    class DT_SYS,DT_SW,DT_HW,DT_SYNC twinClass

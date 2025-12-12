@@ -1,0 +1,136 @@
+graph TB
+    %% Titre
+    Title["📐 SCÉNARIO 1 - ARCHITECTURE FONCTIONNELLE (Niveau F)<br/>PLM Centralisé Windchill + CDC Debezium/Kafka<br/>Single Source of Truth avec Boucles MiL/SiL/HiL"]
+    
+    %% Acteurs externes
+    subgraph Actors["👥 ACTEURS"]
+        direction LR
+        SYS_Eng["SYS Engineers<br/>(MiL)"]
+        SW_Eng["SW Engineers<br/>(SiL)"]
+        HW_Eng["HW Engineers<br/>(HiL)"]
+        Test_Eng["Test Engineers"]
+        PM["Project Managers"]
+    end
+    
+    %% Fonctions métier principales
+    subgraph Business_Functions["🎯 FONCTIONS MÉTIER"]
+        direction TB
+        
+        subgraph Req_Mgt["📋 Requirements Management"]
+            F1["F1: Élicitation<br/>Requirements"]
+            F2["F2: Analyse<br/>& Décomposition"]
+            F3["F3: Traçabilité<br/>Bidirectionnelle"]
+        end
+        
+        subgraph Design_Mgt["📐 Design Management"]
+            F4["F4: Architecture<br/>SYS/SW/HW"]
+            F5["F5: Detailed<br/>Design"]
+            F6["F6: BOM<br/>Management"]
+        end
+        
+        subgraph Test_Mgt["🧪 Test Management"]
+            F7["F7: Test Case<br/>Generation"]
+            F8["F8: Test<br/>Execution"]
+            F9["F9: Results<br/>Analysis"]
+        end
+        
+        subgraph Config_Mgt["⚙️ Configuration Management"]
+            F10["F10: Version<br/>Control"]
+            F11["F11: Change<br/>Requests"]
+            F12["F12: Defect<br/>Tracking"]
+        end
+        
+        subgraph Compliance["⚖️ Compliance Management"]
+            F13["F13: Normes<br/>ISO 26262"]
+            F14["F14: Normes<br/>UNECE/GB/T"]
+            F15["F15: Audit<br/>Trail"]
+        end
+    end
+    
+    %% Fonctions support IA
+    subgraph AI_Functions["🤖 FONCTIONS IA"]
+        direction LR
+        AI1["AI1: Analyse<br/>Impact Auto"]
+        AI2["AI2: Génération<br/>Tests Auto"]
+        AI3["AI3: Détection<br/>Incohérences"]
+        AI4["AI4: Surveillance<br/>Réglementaire"]
+    end
+    
+    %% Flux fonctionnels principaux
+    SYS_Eng -->|Crée| F1
+    F1 --> F2
+    F2 --> F3
+    F2 -->|Décompose| F4
+    
+    F4 -->|SYS → SW| SW_Eng
+    F4 -->|SYS → HW| HW_Eng
+    
+    SW_Eng -->|Design SW| F5
+    HW_Eng -->|Design HW| F5
+    F5 --> F6
+    
+    Test_Eng -->|Définit| F7
+    F7 --> F8
+    F8 --> F9
+    
+    %% Boucles de feedback
+    F9 -.->|Défauts| F12
+    F12 -.->|CR| F11
+    F11 -.->|Modifs| F2
+    
+    F5 -.->|Versions| F10
+    F6 -.->|Versions| F10
+    
+    %% Compliance
+    F2 -->|Vérifie| F13
+    F2 -->|Vérifie| F14
+    F13 --> F15
+    F14 --> F15
+    
+    %% IA intégrée
+    F2 -->|Déclenche| AI1
+    AI1 -->|Résultats| F3
+    
+    F7 -->|Déclenche| AI2
+    AI2 -->|Tests générés| F8
+    
+    F3 -->|Analyse| AI3
+    AI3 -.->|Alertes| F12
+    
+    F13 -->|Monitor| AI4
+    F14 -->|Monitor| AI4
+    AI4 -.->|Alertes| F11
+    
+    %% Project Management
+    PM -->|Pilote| F10
+    PM -->|Pilote| F11
+    PM -->|Pilote| F12
+    
+    %% Annotations boucles
+    MiL_Note["🔄 MiL: F1→F2→F4<br/>Validation modèle système"]
+    SiL_Note["🔄 SiL: F4→F5(SW)→F8<br/>Validation software"]
+    HiL_Note["🔄 HiL: F4→F5(HW)→F8<br/>Validation hardware"]
+    
+    %% Métriques
+    Metrics["📊 MÉTRIQUES CLÉS<br/>• Latence sync: <5 sec<br/>• Traçabilité: 100% auto<br/>• Détection défauts: 95-98%<br/>• Réduction effort: 70%"]
+    
+    %% Styles
+    classDef actorStyle fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#000
+    classDef reqStyle fill:#E8F5E9,stroke:#388E3C,stroke-width:2px,color:#000
+    classDef designStyle fill:#FFF3E0,stroke:#F57C00,stroke-width:2px,color:#000
+    classDef testStyle fill:#F3E5F5,stroke:#7B1FA2,stroke-width:2px,color:#000
+    classDef configStyle fill:#F5F5F5,stroke:#757575,stroke-width:2px,color:#000
+    classDef complianceStyle fill:#FCE4EC,stroke:#C2185B,stroke-width:2px,color:#000
+    classDef aiStyle fill:#E1F5FE,stroke:#0277BD,stroke-width:2px,color:#000
+    classDef noteStyle fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#000
+    classDef metricsStyle fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#000
+    
+    class SYS_Eng,SW_Eng,HW_Eng,Test_Eng,PM actorStyle
+    class F1,F2,F3 reqStyle
+    class F4,F5,F6 designStyle
+    class F7,F8,F9 testStyle
+    class F10,F11,F12 configStyle
+    class F13,F14,F15 complianceStyle
+    class AI1,AI2,AI3,AI4 aiStyle
+    class MiL_Note,SiL_Note,HiL_Note noteStyle
+    class Metrics metricsStyle

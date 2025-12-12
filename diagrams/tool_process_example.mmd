@@ -1,0 +1,89 @@
+graph LR
+    %% Exemple concret : Ingénieur Système modifie requirement batterie
+    
+    subgraph Acteur["👤 ACTEUR"]
+        A1["Ingénieur Système<br/>Sarah Martin"]
+    end
+    
+    subgraph Objet["📋 OBJET"]
+        O1["Requirement REQ-BAT-001<br/>Cellule Batterie Li-ion 21700<br/>Capacité: 4850 mAh → 5000 mAh"]
+    end
+    
+    subgraph Outil["🔧 OUTIL"]
+        T1["PLM Windchill<br/>Module Requirements"]
+    end
+    
+    subgraph Process["⚙️ PROCESSUS SST"]
+        P1["1. Modification<br/>Requirement"]
+        P2["2. Analyse Impact<br/>Automatique"]
+        P3["3. Synchronisation<br/>CDC Kafka"]
+        P4["4. Propagation<br/>Outils Métiers"]
+    end
+    
+    subgraph Impact["📊 ANALYSE D'IMPACT"]
+        I1["FIT: Dimensions OK<br/>Pas de changement"]
+        I2["FORM: Chimie NMC 811<br/>Densité énergétique +3%"]
+        I3["FUNCTION: Tests à refaire<br/>GB/T 31467, ISO 26262"]
+    end
+    
+    subgraph Outils["🛠️ OUTILS MÉTIERS IMPACTÉS"]
+        M1["Codebeamer<br/>Requirements SYS/SW/HW"]
+        M2["Jira<br/>User Stories"]
+        M3["GitLab<br/>Code BMS"]
+        M4["TestRail<br/>Test Cases"]
+        M5["Vector CANoe<br/>Simulations"]
+        M6["ANSYS<br/>Analyses thermiques"]
+    end
+    
+    subgraph Normes["📜 NORMES IMPACTÉES"]
+        N1["ISO 26262 ASIL-D<br/>Tests sécurité"]
+        N2["GB/T 31467<br/>Tests cyclage"]
+        N3["UNECE R100<br/>Homologation"]
+    end
+    
+    A1 -->|"Modifie via"| T1
+    T1 -->|"Déclenche"| P1
+    P1 -->|"Analyse"| O1
+    O1 -->|"Génère"| P2
+    P2 -->|"Identifie"| I1
+    P2 -->|"Identifie"| I2
+    P2 -->|"Identifie"| I3
+    P2 -->|"Déclenche"| P3
+    P3 -->|"< 5 sec"| P4
+    P4 -->|"Sync"| M1
+    P4 -->|"Sync"| M2
+    P4 -->|"Sync"| M3
+    P4 -->|"Sync"| M4
+    P4 -->|"Sync"| M5
+    P4 -->|"Sync"| M6
+    I3 -->|"Identifie"| N1
+    I3 -->|"Identifie"| N2
+    I3 -->|"Identifie"| N3
+    
+    style Acteur fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
+    style Objet fill:#fff3e0,stroke:#f57c00,stroke-width:3px
+    style Outil fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
+    style Process fill:#e8f5e9,stroke:#388e3c,stroke-width:3px
+    style Impact fill:#fff9c4,stroke:#f9a825,stroke-width:3px
+    style Outils fill:#e1f5fe,stroke:#0277bd,stroke-width:3px
+    style Normes fill:#fce4ec,stroke:#c2185b,stroke-width:3px
+    
+    style A1 fill:#bbdefb,stroke:#1976d2,stroke-width:2px
+    style O1 fill:#ffe0b2,stroke:#f57c00,stroke-width:2px
+    style T1 fill:#e1bee7,stroke:#7b1fa2,stroke-width:2px
+    style P1 fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
+    style P2 fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
+    style P3 fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
+    style P4 fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
+    style I1 fill:#fff59d,stroke:#f9a825,stroke-width:2px
+    style I2 fill:#fff59d,stroke:#f9a825,stroke-width:2px
+    style I3 fill:#fff59d,stroke:#f9a825,stroke-width:2px
+    style M1 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style M2 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style M3 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style M4 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style M5 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style M6 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style N1 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px
+    style N2 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px
+    style N3 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px

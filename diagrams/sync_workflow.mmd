@@ -1,0 +1,34 @@
+sequenceDiagram
+    participant SYS as Ingénieur SYS<br/>(CATIA Magic)
+    participant CDC as Change Data<br/>Capture
+    participant REPO as Référentiel<br/>Central
+    participant AI as IA Générative
+    participant AGENT as Orchestrateur<br/>Agentique
+    participant SW as Ingénieur SW<br/>(Codebeamer)
+    participant HW as Ingénieur HW<br/>(Altium)
+
+    Note over SYS,HW: Scénario: Création d'une exigence système
+
+    SYS->>CDC: Crée exigence SYS_REQ_123<br/>"Support recharge rapide 150kW"
+    CDC->>REPO: Événement REQ_CREATED
+    REPO->>AI: Analyser exigence
+    AI->>AI: Génération exigences dérivées<br/>(SW + HW)
+    
+    AI->>REPO: SW_REQ_456: "BMS gérer 400A"<br/>HW_REQ_789: "Connecteur CCS Combo 2"
+    REPO->>AGENT: Nouvelles exigences disponibles
+    
+    AGENT->>AGENT: Analyse dépendances<br/>et impacts
+    
+    AGENT->>SW: Notification: Nouvelle exigence SW<br/>dérivée de SYS_REQ_123
+    AGENT->>HW: Notification: Nouvelle exigence HW<br/>dérivée de SYS_REQ_123
+    
+    SW->>REPO: Révise et approuve SW_REQ_456
+    HW->>REPO: Révise et approuve HW_REQ_789
+    
+    REPO->>AGENT: Exigences approuvées
+    AGENT->>AI: Générer cas de test
+    AI->>REPO: Tests générés et liés
+    
+    REPO->>SYS: Notification: Exigences dérivées<br/>approuvées, traçabilité complète
+    
+    Note over SYS,HW: Temps total: 2h au lieu de 3 jours

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problématique Capgemini</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #05060A;
+            color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            padding-top: 60px;
+            padding-left: 80px;
+            padding-right: 80px;
+            padding-bottom: 40px;
+        }
+        .header { text-align: center; margin-bottom: 40px; }
+        .title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 40px;
+            color: #F5F7FA;
+            margin-bottom: 12px;
+        }
+        .subtitle { font-size: 18px; color: #9AA4BC; }
+        .constraints-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .constraint-card {
+            background: #0B0E14;
+            border: 2px solid #1A2233;
+            border-radius: 12px;
+            padding-top: 20px;
+            padding-left: 24px;
+            padding-right: 24px;
+            padding-bottom: 20px;
+        }
+        .constraint-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2272FF 0%, #4DA3FF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .icon-circle i {
+            font-size: 28px;
+            color: #F5F7FA;
+        }
+        .constraint-title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 600;
+            font-size: 20px;
+            color: #2272FF;
+        }
+        .constraint-value {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 36px;
+            color: #F5F7FA;
+            margin-bottom: 10px;
+        }
+        .constraint-desc {
+            font-size: 15px;
+            color: #9AA4BC;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <h1 class="title">La Problématique Capgemini</h1>
+            <p class="subtitle">Véhicules électriques connectés : un défi de taille en 18 mois</p>
+        </div>
+        
+        <div class="constraints-grid">
+            <div class="constraint-card">
+                <div class="constraint-header">
+                    <div class="icon-circle">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="constraint-title">Time-to-Market Agressif</div>
+                </div>
+                <div class="constraint-value">18 mois</div>
+                <div class="constraint-desc">
+                    Contre 36 à 48 mois traditionnellement dans l'automobile. Pression concurrentielle Tesla, startups chinoises (BYD, NIO). Nécessite réutilisation massive de composants.
+                </div>
+            </div>
+            
+            <div class="constraint-card">
+                <div class="constraint-header">
+                    <div class="icon-circle">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <div class="constraint-title">Réutilisation Composants</div>
+                </div>
+                <div class="constraint-value">30-40%</div>
+                <div class="constraint-desc">
+                    Réduction coûts développement via plateforme commune multi-véhicules. Accélération mise sur marché. Traçabilité des composants réutilisés critique.
+                </div>
+            </div>
+            
+            <div class="constraint-card">
+                <div class="constraint-header">
+                    <div class="icon-circle">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="constraint-title">Conformité ISO 26262</div>
+                </div>
+                <div class="constraint-value">ASIL-C/D</div>
+                <div class="constraint-desc">
+                    Sécurité fonctionnelle véhicules routiers. Niveaux ASIL-C et D pour fonctions critiques (freinage, direction, batterie). Traçabilité bidirectionnelle requirements ↔ tests exigée.
+                </div>
+            </div>
+            
+            <div class="constraint-card">
+                <div class="constraint-header">
+                    <div class="icon-circle">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="constraint-title">Multi-Marchés Simultanés</div>
+                </div>
+                <div class="constraint-value">4 régions</div>
+                <div class="constraint-desc">
+                    Europe (UNECE R155/R156), Chine (GB/T), USA (FMVSS), Japon (J3061). Gestion variantes réglementaires complexe. +500K-2M€ par marché additionnel.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

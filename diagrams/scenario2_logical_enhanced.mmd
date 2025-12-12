@@ -1,0 +1,149 @@
+graph TB
+    %% Titre
+    Title["🔧 SCÉNARIO 2 - ARCHITECTURE LOGIQUE (Niveau L)<br/>ALM Fédéré avec ESB MuleSoft + Denodo + MDM<br/>5 Repositories et Composants Logiques"]
+    
+    %% 5 Repositories distincts
+    subgraph Repositories["📦 5 REPOSITORIES DISTINCTS"]
+        direction TB
+        
+        Repo1["Windchill PLM<br/>SYS Requirements<br/>4 000+ req SYS"]
+        Repo2["Codebeamer ALM<br/>SYS/SW Requirements<br/>6 000+ req SW/SYS"]
+        Repo3["Teamcenter PLM<br/>SW/HW Design<br/>8 500+ parts"]
+        Repo4["Jira + GitLab<br/>SW Dev + Issues<br/>2 500+ stories"]
+        Repo5["TestRail<br/>Test Management<br/>25 000+ tests"]
+    end
+    
+    %% Couche ESB (Enterprise Service Bus)
+    subgraph ESB_Layer["🔄 ENTERPRISE SERVICE BUS (ESB)"]
+        direction TB
+        
+        subgraph MuleSoft_Components["MuleSoft ESB"]
+            direction LR
+            ESB_Router["Message Router<br/>Routing Logic<br/>60-90 sec"]
+            ESB_Transform["Data Transformer<br/>XML/JSON/CSV<br/>+10-20 sec"]
+            ESB_Orchestrator["Process Orchestrator<br/>Workflow Engine<br/>+5-10 sec"]
+        end
+        
+        subgraph Data_Layer["Data Integration"]
+            direction LR
+            Denodo["Denodo<br/>Data Virtualization<br/>Query Federation"]
+            MDM["MDM (Informatica)<br/>Master Data Mgt<br/>Golden Records"]
+        end
+    end
+    
+    %% Outils métiers (limités)
+    subgraph Tools["⚙️ OUTILS MÉTIERS (Accès via ESB)"]
+        direction TB
+        
+        subgraph SYS_Tools["🔷 SYS Tools (MiL)"]
+            Codebeamer_SYS["Codebeamer<br/>Requirements<br/>⏱️ Sync 60-90s"]
+        end
+        
+        subgraph SW_Tools["💻 SW Tools (SiL)"]
+            Jira_SW["Jira<br/>User Stories<br/>⏱️ Sync 60-90s"]
+            GitLab_SW["GitLab<br/>Code Repository<br/>⏱️ Sync 60-90s"]
+        end
+        
+        subgraph HW_Tools["⚡ HW Tools (HiL)"]
+            TestRail_HW["TestRail<br/>Test Cases<br/>⏱️ Sync 60-90s"]
+            Vector_HW["Vector CANoe<br/>Simulations<br/>⏱️ Manual sync"]
+            ANSYS_HW["ANSYS<br/>Thermal/Meca<br/>⏱️ Manual sync"]
+        end
+    end
+    
+    %% Couche IA (limitée)
+    subgraph AI_Layer["🤖 COUCHE IA (Limitée)"]
+        direction LR
+        AI_Limited["IA Semi-Auto<br/>GPT-4 API<br/>2 cas d'usage"]
+    end
+    
+    %% Couche Compliance (manuelle)
+    subgraph Compliance_Layer["⚖️ COUCHE COMPLIANCE (Manuelle)"]
+        direction LR
+        Manual_Checks["Vérifications<br/>Manuelles<br/>ISO/UNECE/GB/T"]
+    end
+    
+    %% Dashboard & Monitoring (limité)
+    subgraph Monitoring["📊 MONITORING (Limité)"]
+        direction LR
+        ESB_Monitor["ESB Monitoring<br/>MuleSoft Anypoint<br/>Metrics"]
+        Manual_Reports["Rapports<br/>Manuels<br/>Excel/PowerBI"]
+    end
+    
+    %% Flux de données principaux
+    Repo1 -->|"REST API<br/>⏱️ 60-90s"| ESB_Router
+    Repo2 -->|"REST API<br/>⏱️ 60-90s"| ESB_Router
+    Repo3 -->|"REST API<br/>⏱️ 60-90s"| ESB_Router
+    Repo4 -->|"REST API<br/>⏱️ 60-90s"| ESB_Router
+    Repo5 -->|"REST API<br/>⏱️ 60-90s"| ESB_Router
+    
+    ESB_Router --> ESB_Transform
+    ESB_Transform --> ESB_Orchestrator
+    
+    ESB_Orchestrator -->|"Sync<br/>⏱️ 60-90s"| Codebeamer_SYS
+    ESB_Orchestrator -->|"Sync<br/>⏱️ 60-90s"| Jira_SW
+    ESB_Orchestrator -->|"Sync<br/>⏱️ 60-90s"| GitLab_SW
+    ESB_Orchestrator -->|"Sync<br/>⏱️ 60-90s"| TestRail_HW
+    
+    %% Data virtualization
+    Denodo -.->|"Query"| Repo1
+    Denodo -.->|"Query"| Repo2
+    Denodo -.->|"Query"| Repo3
+    Denodo -.->|"Query"| Repo4
+    Denodo -.->|"Query"| Repo5
+    
+    %% Master Data Management
+    MDM -.->|"Golden Records"| Repo1
+    MDM -.->|"Golden Records"| Repo2
+    MDM -.->|"Golden Records"| Repo3
+    
+    %% Feedback loops (lents)
+    Codebeamer_SYS -.->|"Feedback<br/>⏱️ 60-90s"| ESB_Router
+    Jira_SW -.->|"Issues<br/>⏱️ 60-90s"| ESB_Router
+    GitLab_SW -.->|"Commits<br/>⏱️ 60-90s"| ESB_Router
+    TestRail_HW -.->|"Results<br/>⏱️ 60-90s"| ESB_Router
+    
+    %% IA Integration (limitée)
+    Repo1 -->|"Trigger<br/>⏱️ Manual"| AI_Limited
+    AI_Limited -.->|"Partial results"| Repo2
+    
+    %% Compliance Integration (manuelle)
+    Repo1 -->|"Manual export"| Manual_Checks
+    Repo2 -->|"Manual export"| Manual_Checks
+    Manual_Checks -.->|"Manual reports"| Manual_Reports
+    
+    %% Monitoring
+    ESB_Router -->|"Metrics"| ESB_Monitor
+    ESB_Monitor --> Manual_Reports
+    
+    %% Annotations
+    Latency_Note["⏱️ LATENCE<br/>Repos → Outils: 60-90 sec<br/>Feedback: 2-4 min<br/>+15-20% overhead"]
+    Trace_Note["🔗 TRAÇABILITÉ<br/>60-70% manuelle<br/>Partielle entre repos<br/>Risque incohérences"]
+    Scale_Note["📈 COMPLEXITÉ<br/>5 repos, 3 couches ESB<br/>Data virtualization<br/>MDM pour cohérence"]
+    
+    Challenges["⚠️ DÉFIS<br/>• Sync multi-repo complexe<br/>• Latence élevée<br/>• Traçabilité partielle<br/>• Maintenance ESB coûteuse"]
+    
+    %% Styles
+    classDef repoStyle fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#000
+    classDef esbStyle fill:#FFE0B2,stroke:#EF6C00,stroke-width:2px,color:#000
+    classDef dataStyle fill:#E1BEE7,stroke:#7B1FA2,stroke-width:2px,color:#000
+    classDef sysToolStyle fill:#E8F5E9,stroke:#388E3C,stroke-width:2px,color:#000
+    classDef swToolStyle fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#000
+    classDef hwToolStyle fill:#BBDEFB,stroke:#1976D2,stroke-width:2px,color:#000
+    classDef aiStyle fill:#E1F5FE,stroke:#0277BD,stroke-width:2px,color:#000
+    classDef complianceStyle fill:#FCE4EC,stroke:#C2185B,stroke-width:2px,color:#000
+    classDef monitorStyle fill:#F5F5F5,stroke:#757575,stroke-width:2px,color:#000
+    classDef noteStyle fill:#E8F5E9,stroke:#388E3C,stroke-width:2px,color:#000
+    classDef challengeStyle fill:#FFCDD2,stroke:#C62828,stroke-width:3px,color:#000
+    
+    class Repo1,Repo2,Repo3,Repo4,Repo5 repoStyle
+    class ESB_Router,ESB_Transform,ESB_Orchestrator esbStyle
+    class Denodo,MDM dataStyle
+    class Codebeamer_SYS sysToolStyle
+    class Jira_SW,GitLab_SW swToolStyle
+    class TestRail_HW,Vector_HW,ANSYS_HW hwToolStyle
+    class AI_Limited aiStyle
+    class Manual_Checks complianceStyle
+    class ESB_Monitor,Manual_Reports monitorStyle
+    class Latency_Note,Trace_Note,Scale_Note noteStyle
+    class Challenges challengeStyle

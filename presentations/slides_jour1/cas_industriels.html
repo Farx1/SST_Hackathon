@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cas Industriels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #05060A;
+            color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            padding-top: 60px;
+            padding-left: 80px;
+            padding-right: 80px;
+            padding-bottom: 40px;
+        }
+        .header { text-align: center; margin-bottom: 35px; }
+        .title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 40px;
+            color: #F5F7FA;
+            margin-bottom: 10px;
+        }
+        .subtitle { font-size: 17px; color: #9AA4BC; }
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .case-card {
+            background: #0B0E14;
+            border: 2px solid #1A2233;
+            border-radius: 10px;
+            padding-top: 20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 20px;
+        }
+        .case-card.wide {
+            grid-column: span 2;
+        }
+        .case-company {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #2272FF;
+            margin-bottom: 10px;
+        }
+        .case-solution {
+            font-size: 14px;
+            color: #9AA4BC;
+            margin-bottom: 12px;
+        }
+        .case-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .metric {
+            background: #1A2233;
+            padding-top: 10px;
+            padding-left: 12px;
+            padding-right: 12px;
+            padding-bottom: 10px;
+            border-radius: 6px;
+        }
+        .metric-value {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #4DA3FF;
+            margin-bottom: 4px;
+        }
+        .metric-label {
+            font-size: 12px;
+            color: #9AA4BC;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <h1 class="title">Cas Industriels : 5 Constructeurs Analysés</h1>
+            <p class="subtitle">Benchmarks réels avec ROI et gains mesurables</p>
+        </div>
+        
+        <div class="cases-grid">
+            <div class="case-card">
+                <div class="case-company">Tesla</div>
+                <div class="case-solution">Plateforme interne propriétaire</div>
+                <div class="case-metrics">
+                    <div class="metric">
+                        <div class="metric-value">-40%</div>
+                        <div class="metric-label">Time-to-market</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">-60%</div>
+                        <div class="metric-label">Défauts production</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <div class="case-company">Volvo</div>
+                <div class="case-solution">PTC Windchill + Codebeamer</div>
+                <div class="case-metrics">
+                    <div class="metric">
+                        <div class="metric-value">ROI 4-6x</div>
+                        <div class="metric-label">Sur 3 ans</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">18 mois</div>
+                        <div class="metric-label">Payback</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <div class="case-company">BMW</div>
+                <div class="case-solution">Dassault 3DEXPERIENCE</div>
+                <div class="case-metrics">
+                    <div class="metric">
+                        <div class="metric-value">ROI 6-8x</div>
+                        <div class="metric-label">Sur 5 ans</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">15-25M€</div>
+                        <div class="metric-label">CAPEX initial</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card wide">
+                <div class="case-company">Renault-Nissan Alliance</div>
+                <div class="case-solution">Siemens Teamcenter + Polarion</div>
+                <div class="case-metrics">
+                    <div class="metric">
+                        <div class="metric-value">-25%</div>
+                        <div class="metric-label">Coûts développement</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">+30%</div>
+                        <div class="metric-label">Réutilisation composants</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">-15%</div>
+                        <div class="metric-label">Time-to-market</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">Traçabilité ISO 26262</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <div class="case-company">Toyota</div>
+                <div class="case-solution">IBM Engineering Lifecycle Management</div>
+                <div class="case-metrics">
+                    <div class="metric">
+                        <div class="metric-value">-35%</div>
+                        <div class="metric-label">Rework</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">-20%</div>
+                        <div class="metric-label">Délais certification</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Source of Truth - Jour 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #05060A;
+            color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            min-height: 720px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-top: 80px;
+            padding-left: 80px;
+            padding-right: 80px;
+            padding-bottom: 60px;
+        }
+        
+        .main-title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 64px;
+            line-height: 1.1;
+            color: #F5F7FA;
+            max-width: 800px;
+            margin-bottom: 30px;
+        }
+        
+        .title-highlight {
+            color: #2272FF;
+        }
+        
+        .subtitle {
+            font-family: 'Geist', sans-serif;
+            font-weight: 600;
+            font-size: 32px;
+            color: #9AA4BC;
+            margin-bottom: 20px;
+        }
+        
+        .problem-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            color: #4DA3FF;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto;
+        }
+        
+        .team-info {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .team-label {
+            font-size: 16px;
+            color: #9AA4BC;
+            margin-bottom: 8px;
+        }
+        
+        .team-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: #F5F7FA;
+        }
+        
+        .date-info {
+            text-align: right;
+        }
+        
+        .date-label {
+            font-size: 16px;
+            color: #9AA4BC;
+            margin-bottom: 8px;
+        }
+        
+        .date-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #F5F7FA;
+        }
+        
+        /* Geometric decorations */
+        .geo-shape-1 {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            border: 3px solid #2272FF;
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .geo-shape-2 {
+            position: absolute;
+            top: 150px;
+            right: 100px;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #2272FF 0%, transparent 70%);
+            opacity: 0.15;
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+            z-index: 1;
+        }
+        
+        .geo-shape-3 {
+            position: absolute;
+            bottom: -50px;
+            right: 200px;
+            width: 200px;
+            height: 200px;
+            border: 2px solid #4DA3FF;
+            transform: rotate(45deg);
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .accent-line {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 4px;
+            height: 200px;
+            background: linear-gradient(180deg, #2272FF 0%, #4DA3FF 100%);
+            transform: translateY(-50%);
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="accent-line"></div>
+        <div class="geo-shape-1"></div>
+        <div class="geo-shape-2"></div>
+        <div class="geo-shape-3"></div>
+        
+        <div class="content-wrapper">
+            <div>
+                <div class="problem-label">Problématique 8 Capgemini</div>
+                <h1 class="main-title">
+                    <span class="title-highlight">Single Source of Truth</span><br>
+                    pour l'Industrie Automobile
+                </h1>
+                <div class="subtitle">Bilan Jour 1 - Recherche & Analyse</div>
+            </div>
+            
+            <div class="footer-info">
+                <div class="team-info">
+                    <div class="team-label">Équipe 82 | 8 membres (DIA, MDS, OCC, IF)</div>
+                    <div class="team-name">Chef d'équipe : Julien GILLES</div>
+                </div>
+                <div class="date-info">
+                    <div class="date-label">Présentation</div>
+                    <div class="date-value">26 Novembre 2025</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

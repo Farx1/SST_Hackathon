@@ -1,0 +1,169 @@
+graph LR
+    %% Titre
+    Title["📐 SCÉNARIO 2 - ARCHITECTURE FONCTIONNELLE HYBRIDE (Niveau F)<br/>PLM Cloud Distribué + Edge Computing + Blockchain + IA Fédérée + Digital Twin<br/>Multi-Région (EU/CN/US) avec Boucles MiL/SiL/HiL"]
+    
+    %% Acteurs par région
+    subgraph Actors["👥 ACTEURS MULTI-RÉGION"]
+        direction TB
+        EU["🇪🇺 Europe<br/>SYS/SW/HW/Test Eng"]
+        CN["🇨🇳 Chine<br/>SYS/SW/HW/Test Eng"]
+        US["🇺🇸 USA<br/>SYS/SW/HW/Test Eng"]
+    end
+    
+    %% Fonctions métier Edge
+    subgraph Edge_Functions["⚡ FONCTIONS EDGE (<1 sec)"]
+        direction TB
+        E1["E1: Validation<br/>Locale"]
+        E2["E2: Analyse F³<br/>Digital Twin"]
+        E3["E3: IA Détection<br/>95-98%"]
+        E4["E4: Génération<br/>Req SYS/SW/HW"]
+    end
+    
+    %% Blockchain
+    subgraph Blockchain["🔗 BLOCKCHAIN IMMUTABLE"]
+        direction TB
+        BC1["BC1: Hash<br/>SHA-256"]
+        BC2["BC2: Smart<br/>Contract"]
+        BC3["BC3: Multi-<br/>Signature"]
+        BC4["BC4: Consensus<br/>BFT"]
+    end
+    
+    %% Fonctions Cloud
+    subgraph Cloud_Functions["☁️ FONCTIONS CLOUD (<5 sec)"]
+        direction TB
+        
+        subgraph Req_Cloud["📋 Requirements"]
+            C1["C1: Élicitation<br/>Multi-Région"]
+            C2["C2: Décomposition<br/>IA Fédérée"]
+            C3["C3: Traçabilité<br/>Blockchain"]
+        end
+        
+        subgraph Design_Cloud["📐 Design"]
+            C4["C4: Architecture<br/>Distribuée"]
+            C5["C5: BOM<br/>Geo-Sync"]
+            C6["C6: CAO 3D<br/>Collaborative"]
+        end
+        
+        subgraph Test_Cloud["🧪 Test"]
+            C7["C7: Génération<br/>IA Fédérée"]
+            C8["C8: Exécution<br/>Edge Nodes"]
+            C9["C9: Résultats<br/>Digital Twin"]
+        end
+    end
+    
+    %% Digital Twin
+    subgraph Digital_Twin["🚗 DIGITAL TWIN TEMPS RÉEL"]
+        direction TB
+        DT1["DT1: Twin Req<br/>Sync <1s"]
+        DT2["DT2: Twin BOM<br/>Sync <1s"]
+        DT3["DT3: Twin SW<br/>Sync <1s"]
+        DT4["DT4: Simulation<br/>MiL/SiL/HiL"]
+    end
+    
+    %% IA Fédérée
+    subgraph AI_Federated["🤖 IA FÉDÉRÉE (Privacy-Preserving)"]
+        direction TB
+        AI1["AI1: Décomposition<br/>Req (-70%)"]
+        AI2["AI2: Génération<br/>Tests (-60%)"]
+        AI3["AI3: Détection<br/>Incohérences"]
+        AI4["AI4: Surveillance<br/>Réglementaire"]
+    end
+    
+    %% Compliance
+    subgraph Compliance["⚖️ COMPLIANCE MULTI-RÉGION"]
+        direction TB
+        CO1["CO1: ISO 26262<br/>ASIL-D"]
+        CO2["CO2: GB/T<br/>Chine"]
+        CO3["CO3: UNECE<br/>Europe"]
+        CO4["CO4: ITAR<br/>USA"]
+    end
+    
+    %% Flux principaux
+    Actors -->|Modifie| Edge_Functions
+    Edge_Functions -->|Enregistre| Blockchain
+    Blockchain -->|Sync| Cloud_Functions
+    Cloud_Functions -->|Update| Digital_Twin
+    Digital_Twin -.->|Feedback| Edge_Functions
+    
+    %% Flux détaillés
+    EU -->|Crée Req| E1
+    CN -->|Crée Req| E1
+    US -->|Crée Req| E1
+    
+    E1 --> E2
+    E2 --> E3
+    E3 --> E4
+    E4 --> BC1
+    
+    BC1 --> BC2
+    BC2 --> BC3
+    BC3 --> BC4
+    BC4 --> C1
+    
+    C1 --> C2
+    C2 --> C3
+    C2 -->|Décompose| C4
+    
+    C4 --> C5
+    C5 --> C6
+    
+    C2 -->|Déclenche| AI1
+    AI1 -->|Résultats| C3
+    
+    C3 -->|Tests| C7
+    C7 -->|IA| AI2
+    AI2 --> C8
+    C8 --> C9
+    
+    C9 --> DT1
+    C3 --> DT1
+    C6 --> DT2
+    C8 --> DT3
+    DT1 --> DT4
+    DT2 --> DT4
+    DT3 --> DT4
+    
+    %% Compliance
+    C2 -->|Vérifie| CO1
+    C2 -->|Vérifie| CO2
+    C2 -->|Vérifie| CO3
+    C2 -->|Vérifie| CO4
+    
+    CO1 -->|Monitor| AI4
+    CO2 -->|Monitor| AI4
+    CO3 -->|Monitor| AI4
+    CO4 -->|Monitor| AI4
+    
+    %% Annotations
+    MiL["🔄 MiL: Model-in-Loop<br/>Validation système"]
+    SiL["🔄 SiL: Software-in-Loop<br/>Validation logiciel"]
+    HiL["🔄 HiL: Hardware-in-Loop<br/>Validation matériel"]
+    
+    %% Métriques en haut à droite
+    Metrics["📊 MÉTRIQUES CLÉS<br/>• Latence Edge: <1 sec<br/>• Latence Cloud: <5 sec<br/>• Traçabilité: 100% Blockchain<br/>• IA Précision: 95-98%<br/>• Disponibilité: 99.95%<br/>• Souveraineté: 100% (RGPD/ITAR)"]
+    
+    %% Avantages en haut à droite
+    Advantages["✅ AVANTAGES HYBRIDE<br/>• Souveraineté données<br/>• Performance edge 3x<br/>• Résilience multi-région<br/>• Audit trail immutable<br/>• Privacy-preserving IA"]
+    
+    %% Styles
+    classDef actorStyle fill:#E3F2FD,stroke:#1976D2,stroke-width:2px,color:#000
+    classDef edgeStyle fill:#E0F2F1,stroke:#009688,stroke-width:3px,color:#000
+    classDef blockchainStyle fill:#FCE4EC,stroke:#E91E63,stroke-width:3px,color:#000
+    classDef cloudStyle fill:#FFF3E0,stroke:#FF9800,stroke-width:2px,color:#000
+    classDef twinStyle fill:#FFEBEE,stroke:#F44336,stroke-width:3px,color:#000
+    classDef aiStyle fill:#E1F5FE,stroke:#0277BD,stroke-width:2px,color:#000
+    classDef complianceStyle fill:#F3E5F5,stroke:#9C27B0,stroke-width:2px,color:#000
+    classDef noteStyle fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#000
+    classDef metricsStyle fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#000
+    classDef advantagesStyle fill:#B2EBF2,stroke:#00838F,stroke-width:3px,color:#000
+    
+    class EU,CN,US actorStyle
+    class E1,E2,E3,E4 edgeStyle
+    class BC1,BC2,BC3,BC4 blockchainStyle
+    class C1,C2,C3,C4,C5,C6,C7,C8,C9 cloudStyle
+    class DT1,DT2,DT3,DT4 twinStyle
+    class AI1,AI2,AI3,AI4 aiStyle
+    class CO1,CO2,CO3,CO4 complianceStyle
+    class MiL,SiL,HiL noteStyle
+    class Metrics metricsStyle
+    class Advantages advantagesStyle

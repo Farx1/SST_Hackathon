@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normes Internationales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #05060A;
+            color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            padding-top: 60px;
+            padding-left: 80px;
+            padding-right: 80px;
+            padding-bottom: 40px;
+        }
+        .header { text-align: center; margin-bottom: 35px; }
+        .title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 40px;
+            color: #F5F7FA;
+            margin-bottom: 10px;
+        }
+        .subtitle { font-size: 17px; color: #9AA4BC; }
+        .regions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        .region-box {
+            background: #0B0E14;
+            border: 2px solid #1A2233;
+            border-radius: 10px;
+            padding-top: 20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 20px;
+        }
+        .region-box.wide {
+            grid-column: span 2;
+        }
+        .region-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .region-icon {
+            width: 45px;
+            height: 45px;
+            background: #2272FF;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .region-icon i {
+            font-size: 22px;
+            color: #F5F7FA;
+        }
+        .region-name {
+            font-family: 'Geist', sans-serif;
+            font-weight: 600;
+            font-size: 20px;
+            color: #2272FF;
+        }
+        .norms-list {
+            font-size: 14px;
+            color: #9AA4BC;
+            line-height: 1.7;
+        }
+        .norms-list li {
+            margin-bottom: 5px;
+        }
+        .norm-code {
+            font-weight: 600;
+            color: #F5F7FA;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <h1 class="title">Normes Internationales : Un Labyrinthe Réglementaire</h1>
+            <p class="subtitle">15+ normes à respecter simultanément pour un véhicule multi-marchés</p>
+        </div>
+        
+        <div class="regions-grid">
+            <div class="region-box wide">
+                <div class="region-header">
+                    <div class="region-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="region-name">Normes Générales</div>
+                </div>
+                <ul class="norms-list">
+                    <li><span class="norm-code">ISO 26262</span> : Sécurité fonctionnelle véhicules routiers (ASIL-C/D)</li>
+                    <li><span class="norm-code">ASPICE</span> : Automotive SPICE, maturité processus développement</li>
+                    <li><span class="norm-code">ISO 21434</span> : Cybersécurité véhicules routiers</li>
+                </ul>
+            </div>
+            
+            <div class="region-box">
+                <div class="region-header">
+                    <div class="region-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="region-name">Europe</div>
+                </div>
+                <ul class="norms-list">
+                    <li><span class="norm-code">UNECE R155</span> : Cybersécurité</li>
+                    <li><span class="norm-code">UNECE R156</span> : Mises à jour logicielles</li>
+                    <li><span class="norm-code">GDPR</span> : Protection données</li>
+                </ul>
+            </div>
+            
+            <div class="region-box">
+                <div class="region-header">
+                    <div class="region-icon">
+                        <i class="fas fa-dragon"></i>
+                    </div>
+                    <div class="region-name">Chine</div>
+                </div>
+                <ul class="norms-list">
+                    <li><span class="norm-code">GB/T 34590</span> : Sécurité fonctionnelle</li>
+                    <li><span class="norm-code">GB/T 39266</span> : Cybersécurité</li>
+                    <li><span class="norm-code">MIIT</span> : Véhicules connectés</li>
+                </ul>
+            </div>
+            
+            <div class="region-box">
+                <div class="region-header">
+                    <div class="region-icon">
+                        <i class="fas fa-flag-usa"></i>
+                    </div>
+                    <div class="region-name">USA</div>
+                </div>
+                <ul class="norms-list">
+                    <li><span class="norm-code">FMVSS</span> : Federal Motor Vehicle Safety Standards</li>
+                    <li><span class="norm-code">NHTSA</span> : Directives véhicules autonomes</li>
+                    <li><span class="norm-code">SAE J3061</span> : Cybersécurité</li>
+                </ul>
+            </div>
+            
+            <div class="region-box">
+                <div class="region-header">
+                    <div class="region-icon">
+                        <i class="fas fa-torii-gate"></i>
+                    </div>
+                    <div class="region-name">Japon</div>
+                </div>
+                <ul class="norms-list">
+                    <li><span class="norm-code">J3061</span> : Cybersécurité véhicules</li>
+                    <li><span class="norm-code">JASO TP15002</span> : Sécurité fonctionnelle</li>
+                    <li><span class="norm-code">MLIT</span> : Réglementations transport</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

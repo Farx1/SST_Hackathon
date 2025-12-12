@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Jour 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #05060A;
+            color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            padding-top: 60px; /* Ne pas réduire: cohérence de l'entête */
+            padding-left: 80px;
+            padding-right: 80px;
+            padding-bottom: 40px;
+        }
+        .header { text-align: center; margin-bottom: 24px; }
+        .title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 40px;
+            color: #F5F7FA;
+            margin-bottom: 10px;
+        }
+        .subtitle { font-size: 17px; color: #9AA4BC; }
+
+        /* OBJECTIFS */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .objective-card {
+            background: #0B0E14;
+            border: 1px solid #1A2233;
+            border-radius: 10px;
+            padding: 12px 20px; /* réduit pour gagner en hauteur */
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        .objective-number {
+            width: 44px;
+            height: 44px;
+            background: #2272FF;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: #F5F7FA;
+        }
+        .objective-text {
+            flex: 1;
+            font-size: 16px;
+            color: #F5F7FA;
+            line-height: 1.5;
+        }
+
+        /* JALONS */
+        .milestones {
+            background: linear-gradient(135deg, #0B0E14 0%, #1A2233 100%);
+            border: 1px solid #2272FF;
+            border-radius: 12px;
+            padding: 14px 24px; /* réduit pour gagner en hauteur */
+        }
+        .milestones-title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #2272FF;
+            margin-bottom: 10px; /* réduit */
+            text-align: center;
+        }
+        .milestones-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .milestone { text-align: center; }
+        .milestone-time {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            color: #4DA3FF;
+            margin-bottom: 8px;
+        }
+        .milestone-label { font-size: 14px; color: #9AA4BC; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <h1 class="title">Plan d'Action Jour 2</h1>
+            <p class="subtitle">De l'analyse à la création des livrables finaux</p>
+        </div>
+        
+        <div class="objectives-grid">
+            <div class="objective-card">
+                <div class="objective-number">1</div>
+                <div class="objective-text">
+                    <strong>Finaliser l'analyse SWOT</strong> avec matrice de décision 8 critères pondérés et recommandation argumentée
+                </div>
+            </div>
+            
+            <div class="objective-card">
+                <div class="objective-number">2</div>
+                <div class="objective-text">
+                    <strong>Compléter le modèle ROI</strong> avec calculs détaillés CAPEX/OPEX, graphiques et validation cohérence benchmarks
+                </div>
+            </div>
+            
+            <div class="objective-card">
+                <div class="objective-number">3</div>
+                <div class="objective-text">
+                    <strong>Documenter 7 cas d'usage IA</strong> (4 génératifs + 3 agentiques) avec bénéfices quantifiés et workflows
+                </div>
+            </div>
+            
+            <div class="objective-card">
+                <div class="objective-number">4</div>
+                <div class="objective-text">
+                    <strong>Créer Business Model Canvas</strong> et pitch CxO exécutif avec KPIs de succès et stratégie go-to-market
+                </div>
+            </div>
+            
+            <div class="objective-card">
+                <div class="objective-number">5</div>
+                <div class="objective-text">
+                    <strong>Développer site web professionnel</strong> 9 pages avec navigation intuitive, design moderne et démo interactive
+                </div>
+            </div>
+        </div>
+        
+        <div class="milestones">
+            <div class="milestones-title">Jalons de Synchronisation</div>
+            <div class="milestones-grid">
+                <div class="milestone">
+                    <div class="milestone-time">10h00</div>
+                    <div class="milestone-label">Point SWOT &amp; ROI</div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-time">14h00</div>
+                    <div class="milestone-label">Point IA &amp; Business Model</div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-time">17h00</div>
+                    <div class="milestone-label">Revue finale site web</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

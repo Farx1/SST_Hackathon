@@ -1,0 +1,389 @@
+%%{init: {'theme':'dark', 'themeVariables': {'fontSize':'18px', 'fontFamily':'Arial'}}}
+%%
+graph TB
+    subgraph "NIVEAU TECHNIQUE - Scénario 2 Fédéré - Infrastructure Distribuée"
+        subgraph "INFRASTRUCTURE WINDCHILL PLM"
+            subgraph "Cluster PLM"
+                PLM_K8S[Kubernetes 1.28]
+                PLM_NODE1[Node 1: 32 vCPU, 128GB RAM]
+                PLM_NODE2[Node 2: 32 vCPU, 128GB RAM]
+            end
+            
+            PLM_APP[Windchill 12.1]
+            PLM_DB[(PostgreSQL 15 - 200 GB)]
+            PLM_STORAGE[NetApp 150 TB]
+        end
+        
+        subgraph "INFRASTRUCTURE CODEBEAMER ALM"
+            subgraph "Cluster ALM"
+                ALM_K8S[Kubernetes 1.28]
+                ALM_NODE1[Node 1: 24 vCPU, 96GB RAM]
+                ALM_NODE2[Node 2: 24 vCPU, 96GB RAM]
+            end
+            
+            ALM_APP[Codebeamer 23.x]
+            ALM_DB[(MySQL 8.0 - 150 GB)]
+            ALM_STORAGE[Local SSD 50 TB]
+        end
+        
+        subgraph "INFRASTRUCTURE TEAMCENTER PDM"
+            subgraph "Cluster PDM"
+                PDM_K8S[Kubernetes 1.28]
+                PDM_NODE1[Node 1: 32 vCPU, 128GB RAM]
+                PDM_NODE2[Node 2: 32 vCPU, 128GB RAM]
+            end
+            
+            PDM_APP[Teamcenter 14.x]
+            PDM_DB[(Oracle 19c - 250 GB)]
+            PDM_STORAGE[NetApp 200 TB]
+        end
+        
+        subgraph "INFRASTRUCTURE JIRA + GITLAB"
+            JIRA_APP[Jira Cloud]
+            JIRA_DB[(PostgreSQL Cloud - 80 GB)]
+            
+            GIT_APP[GitLab 16.x Self-Hosted]
+            GIT_DB[(PostgreSQL 14 - 100 GB)]
+            GIT_STORAGE[Ceph 100 TB]
+        end
+        
+        subgraph "INFRASTRUCTURE TESTRAIL"
+            TEST_APP[TestRail 7.x]
+            TEST_DB[(MySQL 8.0 - 60 GB)]
+            TEST_STORAGE[Local SSD 20 TB]
+        end
+        
+        subgraph "ESB - MULESOFT ANYPOINT PLATFORM"
+            subgraph "Mule Runtime Cluster"
+                MULE_K8S[Kubernetes 1.28]
+                MULE_NODE1[Node 1: 48 vCPU, 192GB RAM]
+                MULE_NODE2[Node 2: 48 vCPU, 192GB RAM]
+                MULE_NODE3[Node 3: 48 vCPU, 192GB RAM]
+            end
+            
+            subgraph "Mule Applications"
+                MULE_APP1[Connector Windchill]
+                MULE_APP2[Connector Codebeamer]
+                MULE_APP3[Connector Teamcenter]
+                MULE_APP4[Connector Jira/GitLab]
+                MULE_APP5[Connector TestRail]
+            end
+            
+            subgraph "Message Queue"
+                MULE_MQ[Anypoint MQ]
+                MULE_TOPIC1[Topic: plm.sync]
+                MULE_TOPIC2[Topic: alm.sync]
+                MULE_TOPIC3[Topic: pdm.sync]
+                MULE_TOPIC4[Topic: devops.sync]
+                MULE_TOPIC5[Topic: test.sync]
+            end
+            
+            subgraph "API Gateway"
+                MULE_API[API Gateway]
+                MULE_RATE[Rate Limiting]
+                MULE_CACHE[Response Caching]
+                MULE_TRANS[Transformation Layer]
+            end
+        end
+        
+        subgraph "DATA VIRTUALIZATION - DENODO"
+            subgraph "Denodo Cluster"
+                DEN_K8S[Kubernetes 1.28]
+                DEN_NODE1[Node 1: 32 vCPU, 128GB RAM]
+                DEN_NODE2[Node 2: 32 vCPU, 128GB RAM]
+            end
+            
+            DEN_APP[Denodo 9.0]
+            DEN_CACHE[(Redis Cache 64 GB)]
+            DEN_META[(Metadata Repository PostgreSQL)]
+        end
+        
+        subgraph "MDM - INFORMATICA"
+            subgraph "MDM Cluster"
+                MDM_K8S[Kubernetes 1.28]
+                MDM_NODE1[Node 1: 24 vCPU, 96GB RAM]
+                MDM_NODE2[Node 2: 24 vCPU, 96GB RAM]
+            end
+            
+            MDM_APP[Informatica MDM 10.5]
+            MDM_DB[(PostgreSQL 15 - 100 GB)]
+            MDM_MATCH[Matching Engine]
+        end
+        
+        subgraph "SÉCURITÉ & AUTHENTIFICATION"
+            subgraph "Identity Management"
+                IAM[Keycloak 23.x]
+                IAM_LDAP[LDAP Active Directory]
+                IAM_SSO[SSO SAML 2.0]
+            end
+            
+            subgraph "Cybersécurité"
+                FW[Firewall Palo Alto]
+                WAF[WAF Cloudflare]
+                IDS[IDS/IPS Suricata]
+            end
+            
+            subgraph "Chiffrement"
+                TLS[TLS 1.3 End-to-End]
+                VAULT[HashiCorp Vault]
+            end
+        end
+        
+        subgraph "MONITORING & OBSERVABILITÉ"
+            subgraph "Métriques"
+                PROM[Prometheus]
+                PROM_ALERT[Alertmanager]
+            end
+            
+            subgraph "Logs"
+                ELK[ELK Stack]
+                ES_LOG[(Elasticsearch 8.x - 500 GB)]
+                KIBANA[Kibana]
+            end
+            
+            subgraph "Dashboards"
+                GRAFANA[Grafana]
+                DASH_ESB[Dashboard ESB Performance]
+                DASH_SYNC[Dashboard Synchronisation]
+                DASH_ERROR[Dashboard Erreurs]
+            end
+        end
+        
+        subgraph "EXEMPLE CONCRET - Flux Technique Modification Batterie Fédéré"
+            EX1[Ingénieur modifie REQ-BAT-001 dans Windchill]
+            EX2[Windchill écrit dans PostgreSQL]
+            EX3[Mule Connector polling 30 sec détecte changement]
+            EX4[Mule publie event dans Anypoint MQ]
+            EX5[Topic plm.sync reçoit message]
+            EX6[Mule Transformation Layer traite event]
+            EX7[Routing vers Codebeamer + Teamcenter + Jira + TestRail]
+            EX8[Connector Codebeamer écrit dans MySQL - 8 sec]
+            EX9[Connector Teamcenter écrit dans Oracle - 12 sec]
+            EX10[Connector Jira appelle API Cloud - 5 sec]
+            EX11[Connector TestRail écrit dans MySQL - 10 sec]
+            EX12[Latence totale: 60-90 sec vs 3-5 sec centralisé]
+            EX13[Denodo rafraîchit cache vues virtuelles - 15 sec]
+            EX14[MDM détecte conflit potentiel - Résolution manuelle]
+            EX15[Audit trail distribué dans 5 systèmes]
+        end
+        
+        subgraph "PERFORMANCES & SLA - Dégradées vs Centralisé"
+            SLA[SLA 99,5% Uptime - vs 99,9% centralisé]
+            PERF_LAT[Latence Sync: 60-90 sec - vs 3-5 sec]
+            PERF_THRU[Throughput: 2K events/sec - vs 10K]
+            PERF_STORAGE[Stockage Total: 770 TB - vs 500 TB]
+            PERF_COST[Coût Infrastructure: +60% vs centralisé]
+            PERF_COMPLEX[Complexité Maintenance: 5 systèmes vs 1]
+        end
+        
+        subgraph "POINTS DE DÉFAILLANCE MULTIPLES"
+            FAIL1[Risque: Panne ESB → Synchronisation bloquée]
+            FAIL2[Risque: Panne Denodo → Vues indisponibles]
+            FAIL3[Risque: Panne MDM → Conflits non résolus]
+            FAIL4[Risque: Connecteur défaillant → Incohérence]
+            FAIL5[Risque: Latence réseau → Timeout]
+        end
+    end
+    
+    %% Relations Infrastructure PLM
+    PLM_K8S --> PLM_NODE1
+    PLM_K8S --> PLM_NODE2
+    PLM_NODE1 --> PLM_APP
+    PLM_APP --> PLM_DB
+    PLM_APP --> PLM_STORAGE
+    
+    %% Relations Infrastructure ALM
+    ALM_K8S --> ALM_NODE1
+    ALM_K8S --> ALM_NODE2
+    ALM_NODE1 --> ALM_APP
+    ALM_APP --> ALM_DB
+    ALM_APP --> ALM_STORAGE
+    
+    %% Relations Infrastructure PDM
+    PDM_K8S --> PDM_NODE1
+    PDM_K8S --> PDM_NODE2
+    PDM_NODE1 --> PDM_APP
+    PDM_APP --> PDM_DB
+    PDM_APP --> PDM_STORAGE
+    
+    %% Relations Infrastructure Jira/GitLab
+    JIRA_APP --> JIRA_DB
+    GIT_APP --> GIT_DB
+    GIT_APP --> GIT_STORAGE
+    
+    %% Relations Infrastructure TestRail
+    TEST_APP --> TEST_DB
+    TEST_APP --> TEST_STORAGE
+    
+    %% Relations ESB
+    MULE_K8S --> MULE_NODE1
+    MULE_K8S --> MULE_NODE2
+    MULE_K8S --> MULE_NODE3
+    
+    MULE_NODE1 --> MULE_APP1
+    MULE_NODE1 --> MULE_APP2
+    MULE_NODE2 --> MULE_APP3
+    MULE_NODE2 --> MULE_APP4
+    MULE_NODE3 --> MULE_APP5
+    
+    MULE_APP1 --> PLM_APP
+    MULE_APP2 --> ALM_APP
+    MULE_APP3 --> PDM_APP
+    MULE_APP4 --> JIRA_APP
+    MULE_APP4 --> GIT_APP
+    MULE_APP5 --> TEST_APP
+    
+    MULE_APP1 --> MULE_MQ
+    MULE_APP2 --> MULE_MQ
+    MULE_APP3 --> MULE_MQ
+    MULE_APP4 --> MULE_MQ
+    MULE_APP5 --> MULE_MQ
+    
+    MULE_MQ --> MULE_TOPIC1
+    MULE_MQ --> MULE_TOPIC2
+    MULE_MQ --> MULE_TOPIC3
+    MULE_MQ --> MULE_TOPIC4
+    MULE_MQ --> MULE_TOPIC5
+    
+    MULE_APP1 --> MULE_API
+    MULE_API --> MULE_RATE
+    MULE_API --> MULE_CACHE
+    MULE_API --> MULE_TRANS
+    
+    %% Relations Denodo
+    DEN_K8S --> DEN_NODE1
+    DEN_K8S --> DEN_NODE2
+    DEN_NODE1 --> DEN_APP
+    
+    DEN_APP --> PLM_DB
+    DEN_APP --> ALM_DB
+    DEN_APP --> PDM_DB
+    DEN_APP --> JIRA_DB
+    DEN_APP --> TEST_DB
+    
+    DEN_APP --> DEN_CACHE
+    DEN_APP --> DEN_META
+    
+    %% Relations MDM
+    MDM_K8S --> MDM_NODE1
+    MDM_K8S --> MDM_NODE2
+    MDM_NODE1 --> MDM_APP
+    MDM_APP --> MDM_DB
+    MDM_APP --> MDM_MATCH
+    
+    MDM_APP --> PLM_DB
+    MDM_APP --> ALM_DB
+    MDM_APP --> PDM_DB
+    
+    %% Relations Sécurité
+    PLM_APP --> IAM
+    ALM_APP --> IAM
+    PDM_APP --> IAM
+    JIRA_APP --> IAM
+    GIT_APP --> IAM
+    TEST_APP --> IAM
+    
+    IAM --> IAM_LDAP
+    IAM --> IAM_SSO
+    
+    MULE_API --> FW
+    FW --> WAF
+    WAF --> IDS
+    
+    PLM_APP --> TLS
+    ALM_APP --> TLS
+    PDM_APP --> TLS
+    TLS --> VAULT
+    
+    %% Relations Monitoring
+    PLM_K8S --> PROM
+    ALM_K8S --> PROM
+    PDM_K8S --> PROM
+    MULE_K8S --> PROM
+    DEN_K8S --> PROM
+    MDM_K8S --> PROM
+    
+    PROM --> PROM_ALERT
+    
+    PLM_APP --> ELK
+    ALM_APP --> ELK
+    PDM_APP --> ELK
+    MULE_APP1 --> ELK
+    DEN_APP --> ELK
+    MDM_APP --> ELK
+    
+    ELK --> ES_LOG
+    ES_LOG --> KIBANA
+    
+    PROM --> GRAFANA
+    GRAFANA --> DASH_ESB
+    GRAFANA --> DASH_SYNC
+    GRAFANA --> DASH_ERROR
+    
+    %% Relations Exemple Concret
+    EX1 --> PLM_APP
+    PLM_APP --> EX2
+    EX2 --> PLM_DB
+    PLM_DB --> EX3
+    EX3 --> MULE_APP1
+    MULE_APP1 --> EX4
+    EX4 --> MULE_MQ
+    MULE_MQ --> EX5
+    EX5 --> MULE_TRANS
+    MULE_TRANS --> EX6
+    EX6 --> EX7
+    EX7 --> MULE_APP2
+    EX7 --> MULE_APP3
+    EX7 --> MULE_APP4
+    EX7 --> MULE_APP5
+    MULE_APP2 --> EX8
+    MULE_APP3 --> EX9
+    MULE_APP4 --> EX10
+    MULE_APP5 --> EX11
+    EX8 --> EX12
+    EX9 --> EX12
+    EX10 --> EX12
+    EX11 --> EX12
+    EX12 --> EX13
+    EX13 --> DEN_APP
+    EX12 --> EX14
+    EX14 --> MDM_APP
+    EX12 --> EX15
+    EX15 --> ES_LOG
+    
+    %% Relations SLA
+    MULE_K8S --> SLA
+    EX12 --> PERF_LAT
+    MULE_MQ --> PERF_THRU
+    PLM_STORAGE --> PERF_STORAGE
+    ALM_STORAGE --> PERF_STORAGE
+    PDM_STORAGE --> PERF_STORAGE
+    MULE_K8S --> PERF_COST
+    DEN_K8S --> PERF_COST
+    MDM_K8S --> PERF_COST
+    PLM_K8S --> PERF_COMPLEX
+    ALM_K8S --> PERF_COMPLEX
+    PDM_K8S --> PERF_COMPLEX
+    MULE_K8S --> PERF_COMPLEX
+    DEN_K8S --> PERF_COMPLEX
+    MDM_K8S --> PERF_COMPLEX
+    
+    %% Relations Points de Défaillance
+    MULE_K8S --> FAIL1
+    DEN_K8S --> FAIL2
+    MDM_K8S --> FAIL3
+    MULE_APP1 --> FAIL4
+    MULE_API --> FAIL5
+    
+    style MULE_K8S fill:#FF6B35,stroke:#FF8C5A,stroke-width:4px,color:#FFF
+    style DEN_K8S fill:#9B59B6,stroke:#8E44AD,stroke-width:3px,color:#FFF
+    style MDM_K8S fill:#4DA3FF,stroke:#2272FF,stroke-width:3px,color:#FFF
+    style EX12 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style PERF_LAT fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style PERF_COST fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style PERF_COMPLEX fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style FAIL1 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style FAIL2 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style FAIL3 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style FAIL4 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style FAIL5 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF

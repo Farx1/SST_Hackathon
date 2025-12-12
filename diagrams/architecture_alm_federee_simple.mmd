@@ -1,0 +1,73 @@
+graph TB
+    %% Architecture ALM Fédérée Simplifiée
+    
+    U1["👤 Ingénieurs Système"]
+    U2["👤 Ingénieurs Software"]
+    U3["👤 Ingénieurs Hardware"]
+    U4["👤 Ingénieurs Test"]
+    
+    R1["📚 Windchill PLM<br/>Design & BOM"]
+    R2["📚 Codebeamer ALM<br/>Requirements"]
+    R3["📚 Teamcenter PLM<br/>Manufacturing"]
+    R4["📚 Jira + GitLab<br/>Dev & Code"]
+    R5["📚 TestRail<br/>Test Mgmt"]
+    
+    ESB["🔗 ESB MuleSoft<br/>Bus Intégration"]
+    DV["🔗 Denodo<br/>Data Virtualization"]
+    MDM["🔗 MDM<br/>Master Data"]
+    
+    T1["🛠️ Vector CANoe"]
+    T2["🛠️ ANSYS"]
+    
+    N1["📜 ISO 26262"]
+    N2["📜 UNECE R155/R156"]
+    N3["📜 GB/T"]
+    N4["📜 FMVSS"]
+    
+    U1 --> R1
+    U1 --> R2
+    U2 --> R2
+    U2 --> R4
+    U3 --> R1
+    U3 --> R3
+    U4 --> R5
+    
+    R1 --> ESB
+    R2 --> ESB
+    R3 --> ESB
+    R4 --> ESB
+    R5 --> ESB
+    
+    ESB --> DV
+    DV --> MDM
+    
+    MDM -->|"60-90 sec"| T1
+    MDM -->|"60-90 sec"| T2
+    
+    R1 -.-> N1
+    R2 -.-> N2
+    R3 -.-> N3
+    R4 -.-> N4
+    
+    style U1 fill:#bbdefb,stroke:#1976d2,stroke-width:2px
+    style U2 fill:#bbdefb,stroke:#1976d2,stroke-width:2px
+    style U3 fill:#bbdefb,stroke:#1976d2,stroke-width:2px
+    style U4 fill:#bbdefb,stroke:#1976d2,stroke-width:2px
+    
+    style R1 fill:#ffab91,stroke:#d84315,stroke-width:2px
+    style R2 fill:#ffab91,stroke:#d84315,stroke-width:2px
+    style R3 fill:#ffab91,stroke:#d84315,stroke-width:2px
+    style R4 fill:#ffab91,stroke:#d84315,stroke-width:2px
+    style R5 fill:#ffab91,stroke:#d84315,stroke-width:2px
+    
+    style ESB fill:#fff59d,stroke:#f9a825,stroke-width:2px
+    style DV fill:#fff59d,stroke:#f9a825,stroke-width:2px
+    style MDM fill:#fff59d,stroke:#f9a825,stroke-width:2px
+    
+    style T1 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    style T2 fill:#b3e5fc,stroke:#0277bd,stroke-width:2px
+    
+    style N1 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px
+    style N2 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px
+    style N3 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px
+    style N4 fill:#f8bbd0,stroke:#c2185b,stroke-width:2px

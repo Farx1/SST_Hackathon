@@ -1,0 +1,132 @@
+{
+  "project_info": {
+    "title": "Page de Titre",
+    "created": 1764163511.5257254,
+    "last_updated": 1764165291.896575,
+    "total_slides": 15
+  },
+  "slides": {
+    "titre": "edited",
+    "equipe": "edited",
+    "problematique": "edited",
+    "fragmentation": "edited",
+    "methodologie": "edited",
+    "normes": "edited",
+    "impact_conformite": "edited",
+    "cas_industriels": "edited",
+    "enseignements": "edited",
+    "scenario1": "edited",
+    "scenario2": "edited",
+    "comparaison": "edited",
+    "roi": "edited",
+    "plan_jour2": "edited",
+    "bilan": "edited"
+  },
+  "outline": [
+    {
+      "id": "titre",
+      "title": "Page de Titre",
+      "summary": "Titre principal 'Single Source of Truth pour l'Industrie Automobile', sous-titre 'Bilan Jour 1 - Recherche & Analyse', informations équipe 82 et date 26 novembre 2025",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "equipe",
+      "title": "Notre Équipe",
+      "summary": "Organisation en binômes spécialisés : Chef d'équipe Julien, binôme Normes (Mehdi & Léonard), binôme Cas Industriels (Jules & Virgil), binôme Architecture (Clément & Aron), Analyse ROI (Man)",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "problematique",
+      "title": "La Problématique Capgemini",
+      "summary": "Contexte véhicules électriques connectés avec contraintes : 18 mois time-to-market, réutilisation composants massive, conformité ISO 26262 ASIL-C/D, multi-marchés simultanés",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "fragmentation",
+      "title": "Le Problème - Fragmentation des Outils",
+      "summary": "Schéma montrant équipes cloisonnées (SYS/Codebeamer, SW/Jira, HW/Windchill, TEST/Jenkins) avec impact quantifié : 30-50% rework, 15-20% overhead, 2-3 semaines latence, risque non-conformité",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "methodologie",
+      "title": "Notre Méthodologie Jour 1",
+      "summary": "Timeline 9h-18h avec 3 phases : recherche documentaire intensive (sources académiques, benchmarks industriels), analyse collaborative, conception scénarios et cadrage ROI. Principe : Rigueur > Rapidité",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "normes",
+      "title": "Normes Internationales",
+      "summary": "Carte mondiale avec 5 régions documentées : Europe (ISO 26262, ASPICE, UNECE R155/R156), Chine (GB/T), USA (FMVSS), Japon (J3061), International. Complexité multi-régionale comme défi majeur",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "impact_conformite",
+      "title": "Impact Conformité Multi-Pays",
+      "summary": "3 dimensions de l'impact : coût 500K-2M€ par marché, variantes produit +15-25%, complexité gestion requirements x2-3. Justification nécessité Single Source of Truth",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "cas_industriels",
+      "title": "Cas d'Usage Industriels",
+      "summary": "5 constructeurs analysés avec résultats mesurables : Tesla (cycles 6-12 mois), Volvo (ROI 4-6x), BMW (ROI 6-8x), Renault-Nissan (ROI 3-4x fédéré), Toyota (lean SBCE)",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "enseignements",
+      "title": "Enseignements Clés",
+      "summary": "3 conclusions majeures : Architecture centralisée = ROI supérieur (4-8x vs 3-4x), Time-to-market = avantage compétitif décisif (-12-15%), Conformité ISO 26262 plus facile avec SSOT (>95% vs 85-90%)",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "scenario1",
+      "title": "Scénario 1 - Architecture Centralisée",
+      "summary": "PLM unique au cœur (3DEXPERIENCE/Codebeamer) avec synchronisation temps réel <1s vers outils métier. 5 avantages clés et 3 défis principaux. CAPEX 4-6M€",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "scenario2",
+      "title": "Scénario 2 - Architecture Fédérée",
+      "summary": "3 PLM séparés par discipline avec middleware synchronisation (ShareAspace/Kafka). Réconciliation périodique 15min-1h. Autonomie préservée mais overhead +15-20%. CAPEX 2-4M€",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "comparaison",
+      "title": "Comparaison Préliminaire",
+      "summary": "Tableau comparatif 8 critères pondérés. Scores globaux : Centralisé 4,15/5 vs Fédéré 3,35/5. Recommandation préliminaire Centralisé pour contexte Capgemini, Fédéré pour alliances multi-marques",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "roi",
+      "title": "Cadrage ROI Préliminaire",
+      "summary": "Structure modèle ROI : CAPEX 2,5-5,4M€, OPEX 0,8-1,2M€/an, Bénéfices 8-14,5M€/an. 3 scénarios (Pessimiste 2,27x, Médian 5,32x, Optimiste 12,16x) validés par benchmarks Volvo, BMW, STRATTEC",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "plan_jour2",
+      "title": "Plan de Travail Jour 2",
+      "summary": "5 objectifs prioritaires : SWOT complet, ROI 3 scénarios, 7 cas IA, Business Model Canvas, site web 6+ pages. Jalons 10h, 14h, 17h, 18h avec stratégie de réussite",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    },
+    {
+      "id": "bilan",
+      "title": "Bilan Jour 1 & Conclusion",
+      "summary": "Tableau métriques succès : 7/8 objectifs dépassés (87,5%). 5 points forts (rigueur, profondeur recherche, benchmarks réels, scénarios détaillés, équipe synchronisée). Messages clés pour Jour 2. Merci et questions",
+      "image_plan": "Use a suitable image if needed",
+      "slide_template_key": ""
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scénario 1 Centralisé</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #05060A;
+            color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            padding-top: 60px;
+            padding-left: 80px;
+            padding-right: 80px;
+            padding-bottom: 40px;
+        }
+        .header { text-align: center; margin-bottom: 30px; }
+        .title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 40px;
+            color: #F5F7FA;
+            margin-bottom: 10px;
+        }
+        .subtitle { font-size: 17px; color: #9AA4BC; }
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        .architecture-box {
+            background: #0B0E14;
+            border: 2px solid #2272FF;
+            border-radius: 12px;
+            padding-top: 24px;
+            padding-left: 24px;
+            padding-right: 24px;
+            padding-bottom: 24px;
+        }
+        .arch-title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #2272FF;
+            margin-bottom: 15px;
+        }
+        .layers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .layer {
+            background: #1A2233;
+            border-left: 4px solid #4DA3FF;
+            padding-top: 12px;
+            padding-left: 15px;
+            padding-right: 15px;
+            padding-bottom: 12px;
+            border-radius: 6px;
+        }
+        .layer-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: #F5F7FA;
+            margin-bottom: 6px;
+        }
+        .layer-desc {
+            font-size: 14px;
+            color: #9AA4BC;
+            line-height: 1.5;
+        }
+        .benefits-box {
+            background: #0B0E14;
+            border: 2px solid #1A2233;
+            border-radius: 12px;
+            padding-top: 24px;
+            padding-left: 24px;
+            padding-right: 24px;
+            padding-bottom: 24px;
+        }
+        .benefits-title {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #2272FF;
+            margin-bottom: 15px;
+        }
+        .benefit {
+            margin-bottom: 12px;
+        }
+        .benefit-value {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: #4DA3FF;
+            margin-bottom: 4px;
+        }
+        .benefit-label {
+            font-size: 14px;
+            color: #9AA4BC;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .metric-card {
+            background: linear-gradient(135deg, #0B0E14 0%, #1A2233 100%);
+            border: 2px solid #2272FF;
+            border-radius: 10px;
+            padding-top: 18px;
+            padding-left: 18px;
+            padding-right: 18px;
+            padding-bottom: 18px;
+            text-align: center;
+        }
+        .metric-value {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            color: #2272FF;
+            margin-bottom: 8px;
+        }
+        .metric-label {
+            font-size: 13px;
+            color: #9AA4BC;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <h1 class="title">Scénario 1 : Architecture Centralisée</h1>
+            <p class="subtitle">PLM unique avec synchronisation temps-réel via Change Data Capture</p>
+        </div>
+        
+        <div class="content">
+            <div class="architecture-box">
+                <div class="arch-title">Architecture F/L/T</div>
+                <div class="layers">
+                    <div class="layer">
+                        <div class="layer-name">Fonctionnel (F)</div>
+                        <div class="layer-desc">Source unique de vérité. Gestion centralisée requirements. Traçabilité end-to-end immédiate.</div>
+                    </div>
+                    <div class="layer">
+                        <div class="layer-name">Logique (L)</div>
+                        <div class="layer-desc">PLM central (Windchill, 3DEXPERIENCE, Teamcenter). CDC temps-réel vers outils métiers. APIs RESTful bidirectionnelles.</div>
+                    </div>
+                    <div class="layer">
+                        <div class="layer-name">Technique (T)</div>
+                        <div class="layer-desc">Debezium CDC, Kafka, PostgreSQL. Outils métiers (Jira, Jenkins, TestRail) en lecture seule.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="benefits-box">
+                <div class="benefits-title">Bénéfices Clés</div>
+                <div class="benefit">
+                    <div class="benefit-value">ROI 4-8x</div>
+                    <div class="benefit-label">Sur 3-5 ans (benchmarks Volvo, BMW)</div>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-value">100% Traçabilité</div>
+                    <div class="benefit-label">ISO 26262 ASIL-C/D automatique</div>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-value">-25-35% Rework</div>
+                    <div class="benefit-label">Détection incohérences temps-réel</div>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-value">-15-20% Time-to-Market</div>
+                    <div class="benefit-label">Synchronisation automatique</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">15-25M€</div>
+                <div class="metric-label">CAPEX initial</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">12-18 mois</div>
+                <div class="metric-label">Déploiement</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">18 mois</div>
+                <div class="metric-label">Payback moyen</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">Élevé</div>
+                <div class="metric-label">Niveau de risque</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

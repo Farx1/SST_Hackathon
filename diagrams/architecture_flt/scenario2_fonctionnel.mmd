@@ -1,0 +1,233 @@
+%%{init: {'theme':'dark', 'themeVariables': {'fontSize':'18px', 'fontFamily':'Arial'}}}
+%%
+graph TB
+    subgraph "NIVEAU FONCTIONNEL - Scénario 2 Fédéré"
+        subgraph "VÉHICULE COMPLET - Même Couverture"
+            V[Véhicule Électrique Autonome]
+            
+            subgraph "SYSTÈMES PRINCIPAUX"
+                S1[Système Propulsion]
+                S2[Système ADAS/Autonomie]
+                S3[Système Châssis & Sécurité]
+                S4[Système Carrosserie & Confort]
+                S5[Système Infotainment & Connectivité]
+            end
+            
+            subgraph "SOUS-SYSTÈMES CRITIQUES"
+                subgraph "Propulsion - ISO 26262 ASIL-D"
+                    SS1[Batterie HV 800V]
+                    SS2[Moteur Électrique 350kW]
+                    SS3[Onduleur & Convertisseur]
+                    SS4[BMS - Battery Management]
+                    SS5[Système Refroidissement]
+                end
+                
+                subgraph "ADAS - ISO 26262 ASIL-C/D"
+                    SS6[Caméras Multi-vues 360°]
+                    SS7[LiDAR Solid-State]
+                    SS8[Radar 77GHz]
+                    SS9[ECU Fusion Capteurs]
+                    SS10[Planification Trajectoire]
+                end
+                
+                subgraph "Châssis - ASIL-C"
+                    SS11[Freinage Régénératif]
+                    SS12[Direction Électrique]
+                    SS13[Suspension Adaptative]
+                    SS14[Contrôle Stabilité ESP]
+                end
+                
+                subgraph "Carrosserie - ASIL-B"
+                    SS15[Éclairage LED Adaptatif]
+                    SS16[Airbags & Prétensionneurs]
+                    SS17[Capteurs Stationnement]
+                end
+                
+                subgraph "Connectivité - UNECE R155"
+                    SS18[Modem 5G V2X]
+                    SS19[Gateway Cybersécurité]
+                    SS20[OTA Update Manager]
+                end
+            end
+            
+            subgraph "PIÈCES CRITIQUES - Exemples SST Distribué"
+                subgraph "Exemple 1: Cellule Batterie - Référentiel Windchill"
+                    P1[Cellule Li-ion 21700]
+                    P1_REQ[REQ-BAT-001: Capacité 4800mAh]
+                    P1_NORM[ISO 26262 ASIL-D + GB/T 31467]
+                    P1_TEST[TEST-BAT-001: Cycle thermique]
+                    P1_IMPACT[Impact: Chimie → Sécurité → Certification]
+                    P1_SOURCE[Source: Windchill PLM]
+                end
+                
+                subgraph "Exemple 2: ECU Fusion - Référentiel Codebeamer"
+                    P2[SoC NVIDIA Orin 254 TOPS]
+                    P2_REQ[REQ-ADAS-015: Latence <50ms]
+                    P2_NORM[ISO 26262 ASIL-D + UNECE R155]
+                    P2_TEST[TEST-ADAS-015: Scénarios edge cases]
+                    P2_IMPACT[Impact: Perf → Algo → Homologation]
+                    P2_SOURCE[Source: Codebeamer ALM]
+                end
+                
+                subgraph "Exemple 3: Étrier Frein - Référentiel Teamcenter"
+                    P3[Étrier Aluminium Forgé]
+                    P3_REQ[REQ-BRAKE-003: Force 12kN]
+                    P3_NORM[ISO 26262 ASIL-C + FMVSS 135]
+                    P3_TEST[TEST-BRAKE-003: Endurance 1M cycles]
+                    P3_IMPACT[Impact: Matériau → Usinage → Validation]
+                    P3_SOURCE[Source: Siemens Teamcenter]
+                end
+            end
+        end
+        
+        subgraph "ANALYSE D'IMPACT - Fédérée via ESB"
+            AI[Moteur Analyse d'Impact Distribué]
+            AI_AGGR[Agrégation Multi-Sources]
+            AI_NORM[Vérification Normes Applicables]
+            AI_REG[Conformité Réglementaire]
+            AI_TECH[Faisabilité Technique]
+            AI_COST[Impact Coût & Délai]
+            AI_SUPPLY[Chaîne Approvisionnement]
+            
+            AI_RESULT[Rapport Impact Consolidé]
+            AI_LATENCY[Latence: 15-30 sec vs 3-5 sec centralisé]
+        end
+        
+        subgraph "TRAÇABILITÉ BIDIRECTIONNELLE - Via Couche Intégration"
+            TRACE[Matrice Traçabilité Virtuelle]
+            TRACE_REQ[Requirements ↔ Design - Avec Latence]
+            TRACE_TEST[Requirements ↔ Tests - Synchronisation Différée]
+            TRACE_NORM[Requirements ↔ Normes - Vérification Manuelle]
+            TRACE_PART[Requirements ↔ Pièces - Cohérence Partielle]
+            TRACE_CONFLICT[Risque Conflits de Synchronisation]
+        end
+        
+        subgraph "DIFFÉRENCES vs CENTRALISÉ"
+            DIFF1[✓ Même Couverture Fonctionnelle]
+            DIFF2[✗ Traçabilité Partielle - Dépend Connecteurs]
+            DIFF3[✗ Latence Analyse Impact x5-10]
+            DIFF4[✗ Risque Incohérences Multi-Sources]
+            DIFF5[✓ Équipes Conservent Outils Familiers]
+            DIFF6[✗ Complexité Maintenance Connecteurs]
+        end
+    end
+    
+    %% Relations Véhicule → Systèmes (identiques)
+    V --> S1
+    V --> S2
+    V --> S3
+    V --> S4
+    V --> S5
+    
+    %% Relations Systèmes → Sous-systèmes (identiques)
+    S1 --> SS1
+    S1 --> SS2
+    S1 --> SS3
+    S1 --> SS4
+    S1 --> SS5
+    
+    S2 --> SS6
+    S2 --> SS7
+    S2 --> SS8
+    S2 --> SS9
+    S2 --> SS10
+    
+    S3 --> SS11
+    S3 --> SS12
+    S3 --> SS13
+    S3 --> SS14
+    
+    S4 --> SS15
+    S4 --> SS16
+    S4 --> SS17
+    
+    S5 --> SS18
+    S5 --> SS19
+    S5 --> SS20
+    
+    %% Relations Sous-systèmes → Pièces (Exemples avec sources différentes)
+    SS1 --> P1
+    P1 --> P1_REQ
+    P1_REQ --> P1_NORM
+    P1_NORM --> P1_TEST
+    P1_TEST --> P1_IMPACT
+    P1_IMPACT --> P1_SOURCE
+    
+    SS9 --> P2
+    P2 --> P2_REQ
+    P2_REQ --> P2_NORM
+    P2_NORM --> P2_TEST
+    P2_TEST --> P2_IMPACT
+    P2_IMPACT --> P2_SOURCE
+    
+    SS11 --> P3
+    P3 --> P3_REQ
+    P3_REQ --> P3_NORM
+    P3_NORM --> P3_TEST
+    P3_TEST --> P3_IMPACT
+    P3_IMPACT --> P3_SOURCE
+    
+    %% Relations Analyse d'Impact (avec agrégation)
+    P1_REQ --> AI_AGGR
+    P2_REQ --> AI_AGGR
+    P3_REQ --> AI_AGGR
+    
+    AI_AGGR --> AI
+    AI --> AI_NORM
+    AI --> AI_REG
+    AI --> AI_TECH
+    AI --> AI_COST
+    AI --> AI_SUPPLY
+    
+    AI_NORM --> AI_RESULT
+    AI_REG --> AI_RESULT
+    AI_TECH --> AI_RESULT
+    AI_COST --> AI_RESULT
+    AI_SUPPLY --> AI_RESULT
+    AI_RESULT --> AI_LATENCY
+    
+    %% Relations Traçabilité (avec limitations)
+    P1_REQ --> TRACE
+    P2_REQ --> TRACE
+    P3_REQ --> TRACE
+    
+    TRACE --> TRACE_REQ
+    TRACE --> TRACE_TEST
+    TRACE --> TRACE_NORM
+    TRACE --> TRACE_PART
+    TRACE --> TRACE_CONFLICT
+    
+    %% Relations Différences
+    V --> DIFF1
+    TRACE --> DIFF2
+    AI_LATENCY --> DIFF3
+    TRACE_CONFLICT --> DIFF4
+    P1_SOURCE --> DIFF5
+    P2_SOURCE --> DIFF5
+    P3_SOURCE --> DIFF5
+    AI_AGGR --> DIFF6
+    
+    style V fill:#FF6B35,stroke:#FF8C5A,stroke-width:4px,color:#FFF
+    style S1 fill:#1A2233,stroke:#FF6B35,stroke-width:2px,color:#FFF
+    style S2 fill:#1A2233,stroke:#FF6B35,stroke-width:2px,color:#FFF
+    style S3 fill:#1A2233,stroke:#FF6B35,stroke-width:2px,color:#FFF
+    style S4 fill:#1A2233,stroke:#FF6B35,stroke-width:2px,color:#FFF
+    style S5 fill:#1A2233,stroke:#FF6B35,stroke-width:2px,color:#FFF
+    
+    style P1 fill:#2272FF,stroke:#4DA3FF,stroke-width:2px,color:#FFF
+    style P2 fill:#2272FF,stroke:#4DA3FF,stroke-width:2px,color:#FFF
+    style P3 fill:#2272FF,stroke:#4DA3FF,stroke-width:2px,color:#FFF
+    
+    style AI fill:#FF8C5A,stroke:#FF6B35,stroke-width:3px,color:#FFF
+    style AI_RESULT fill:#9B59B6,stroke:#8E44AD,stroke-width:2px,color:#FFF
+    style AI_LATENCY fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    
+    style TRACE fill:#9B59B6,stroke:#8E44AD,stroke-width:3px,color:#FFF
+    style TRACE_CONFLICT fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    
+    style DIFF1 fill:#00D084,stroke:#00A86B,stroke-width:2px,color:#FFF
+    style DIFF2 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style DIFF3 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style DIFF4 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF
+    style DIFF5 fill:#00D084,stroke:#00A86B,stroke-width:2px,color:#FFF
+    style DIFF6 fill:#FF4444,stroke:#CC0000,stroke-width:2px,color:#FFF

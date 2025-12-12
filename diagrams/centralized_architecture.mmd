@@ -1,0 +1,77 @@
+graph TB
+    subgraph "Outils d'Authoring"
+        CATIA["CATIA Magic<br/>(SYS Requirements)"]
+        SW_TOOLS["Codebeamer / Jira<br/>(SW Requirements)"]
+        HW_TOOLS["Altium / OrCAD<br/>(HW Requirements)"]
+    end
+
+    subgraph "Couche d'Intégration"
+        ADAPTER_SYS["Adaptateur<br/>CATIA Magic"]
+        ADAPTER_SW["Adaptateur<br/>SW Tools"]
+        ADAPTER_HW["Adaptateur<br/>HW Tools"]
+        CDC["Change Data Capture<br/>(Debezium / Kafka)"]
+    end
+
+    subgraph "Référentiel Central PLM"
+        REQ_REPO[("Requirements<br/>Repository<br/>(PostgreSQL)")]
+        SYNC_ENGINE["Moteur de<br/>Synchronisation"]
+        TRACE_GEN["Générateur<br/>Traçabilité"]
+        IMPACT_ANALYSIS["Analyse<br/>d'Impact"]
+        WORKFLOW["Orchestrateur<br/>Workflow"]
+    end
+
+    subgraph "Services IA"
+        AI_GEN["IA Générative<br/>(GPT-4 / Claude)"]
+        AI_AGENT_SYS["Agent IA<br/>SYS"]
+        AI_AGENT_SW["Agent IA<br/>SW"]
+        AI_AGENT_HW["Agent IA<br/>HW"]
+        AI_ORCHESTRATOR["Orchestrateur<br/>Agentique"]
+    end
+
+    subgraph "Interfaces Utilisateurs"
+        WEB_PORTAL["Portail Web<br/>Unifié"]
+        DASHBOARD["Dashboards<br/>Analytics"]
+        REPORTS["Rapports<br/>Conformité"]
+    end
+
+    CATIA -->|Modifications| ADAPTER_SYS
+    SW_TOOLS -->|Modifications| ADAPTER_SW
+    HW_TOOLS -->|Modifications| ADAPTER_HW
+
+    ADAPTER_SYS --> CDC
+    ADAPTER_SW --> CDC
+    ADAPTER_HW --> CDC
+
+    CDC -->|Événements| SYNC_ENGINE
+    SYNC_ENGINE --> REQ_REPO
+    REQ_REPO --> TRACE_GEN
+    REQ_REPO --> IMPACT_ANALYSIS
+    REQ_REPO --> WORKFLOW
+
+    SYNC_ENGINE -.->|Notifications| CATIA
+    SYNC_ENGINE -.->|Notifications| SW_TOOLS
+    SYNC_ENGINE -.->|Notifications| HW_TOOLS
+
+    REQ_REPO <-->|Requêtes| AI_GEN
+    AI_GEN -->|Exigences<br/>générées| REQ_REPO
+
+    REQ_REPO <--> AI_AGENT_SYS
+    REQ_REPO <--> AI_AGENT_SW
+    REQ_REPO <--> AI_AGENT_HW
+
+    AI_AGENT_SYS --> AI_ORCHESTRATOR
+    AI_AGENT_SW --> AI_ORCHESTRATOR
+    AI_AGENT_HW --> AI_ORCHESTRATOR
+    AI_ORCHESTRATOR -->|Décisions| WORKFLOW
+
+    REQ_REPO --> WEB_PORTAL
+    TRACE_GEN --> WEB_PORTAL
+    IMPACT_ANALYSIS --> DASHBOARD
+    WORKFLOW --> DASHBOARD
+    TRACE_GEN --> REPORTS
+
+    style REQ_REPO fill:#4CAF50,stroke:#2E7D32,stroke-width:3px,color:#fff
+    style AI_GEN fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    style AI_ORCHESTRATOR fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    style WEB_PORTAL fill:#FF9800,stroke:#E65100,stroke-width:2px,color:#fff
+    style CDC fill:#9C27B0,stroke:#6A1B9A,stroke-width:2px,color:#fff

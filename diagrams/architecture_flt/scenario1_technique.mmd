@@ -1,0 +1,309 @@
+%%{init: {'theme':'dark', 'themeVariables': {'fontSize':'18px', 'fontFamily':'Arial'}}}
+%%
+graph TB
+    subgraph "NIVEAU TECHNIQUE - Scénario 1 Centralisé - Infrastructure"
+        subgraph "INFRASTRUCTURE PLM CENTRAL"
+            subgraph "Cluster Kubernetes Production"
+                K8S[Kubernetes 1.28]
+                K8S_NODE1[Node 1: 64 vCPU, 256GB RAM]
+                K8S_NODE2[Node 2: 64 vCPU, 256GB RAM]
+                K8S_NODE3[Node 3: 64 vCPU, 256GB RAM]
+                K8S_LB[Load Balancer HAProxy]
+            end
+            
+            subgraph "PLM Application Stack"
+                PLM_APP[Windchill 12.1]
+                PLM_WEB[Apache Tomcat 9.0]
+                PLM_CACHE[Redis Cluster 7.0]
+                PLM_SEARCH[Elasticsearch 8.x]
+            end
+            
+            subgraph "Base de Données PLM"
+                DB_PLM[(PostgreSQL 15 Primary)]
+                DB_PLM_R1[(PostgreSQL Replica 1)]
+                DB_PLM_R2[(PostgreSQL Replica 2)]
+                DB_BACKUP[Backup Veeam Quotidien]
+            end
+            
+            subgraph "Stockage Fichiers"
+                STORAGE[NetApp FAS9000]
+                STORAGE_CAP[Capacité: 500 TB]
+                STORAGE_PERF[IOPS: 250K]
+                STORAGE_SNAP[Snapshots Horaires]
+            end
+        end
+        
+        subgraph "CDC - CHANGE DATA CAPTURE"
+            subgraph "Debezium Stack"
+                DEB[Debezium 2.4]
+                DEB_CONN[PostgreSQL Connector]
+                DEB_WAL[WAL Logical Replication]
+                DEB_FILTER[Event Filtering]
+            end
+            
+            subgraph "Kafka Streaming Platform"
+                KAFKA[Apache Kafka 3.6]
+                KAFKA_BROKER1[Broker 1: 32 vCPU, 128GB]
+                KAFKA_BROKER2[Broker 2: 32 vCPU, 128GB]
+                KAFKA_BROKER3[Broker 3: 32 vCPU, 128GB]
+                KAFKA_ZK[ZooKeeper Ensemble]
+            end
+            
+            subgraph "Topics Kafka"
+                TOPIC_REQ[Topic: plm.requirements]
+                TOPIC_BOM[Topic: plm.bom]
+                TOPIC_CHANGE[Topic: plm.changes]
+                TOPIC_TEST[Topic: plm.tests]
+                TOPIC_DOC[Topic: plm.documents]
+            end
+            
+            subgraph "Stream Processing"
+                KSTREAM[Kafka Streams]
+                KSTREAM_TRANS[Transformation Rules]
+                KSTREAM_ENRICH[Enrichment Logic]
+                KSTREAM_ROUTE[Routing Logic]
+            end
+        end
+        
+        subgraph "CONNECTEURS OUTILS MÉTIERS"
+            subgraph "Codebeamer ALM"
+                CONN_ALM[Connector REST API]
+                ALM_DB[(MySQL 8.0)]
+                ALM_APP[Codebeamer 23.x]
+                ALM_SYNC[Sync Engine 2-way]
+            end
+            
+            subgraph "Jira Software"
+                CONN_JIRA[Connector Jira Cloud API]
+                JIRA_DB[(PostgreSQL Cloud)]
+                JIRA_APP[Jira Cloud]
+                JIRA_WEBHOOK[Webhook Listener]
+            end
+            
+            subgraph "TestRail"
+                CONN_TEST[Connector TestRail API v2]
+                TEST_DB[(MySQL 8.0)]
+                TEST_APP[TestRail 7.x]
+                TEST_IMPORT[Test Import Service]
+            end
+            
+            subgraph "GitLab"
+                CONN_GIT[Connector GitLab API v4]
+                GIT_DB[(PostgreSQL 14)]
+                GIT_APP[GitLab 16.x]
+                GIT_RUNNER[GitLab Runner]
+            end
+        end
+        
+        subgraph "SÉCURITÉ & AUTHENTIFICATION"
+            subgraph "Identity & Access Management"
+                IAM[Keycloak 23.x]
+                IAM_LDAP[LDAP Active Directory]
+                IAM_SSO[SSO SAML 2.0]
+                IAM_MFA[MFA Duo Security]
+            end
+            
+            subgraph "Cybersécurité"
+                FW[Firewall Palo Alto]
+                WAF[WAF Cloudflare]
+                IDS[IDS/IPS Suricata]
+                SIEM[SIEM Splunk]
+            end
+            
+            subgraph "Chiffrement"
+                TLS[TLS 1.3 End-to-End]
+                VAULT[HashiCorp Vault]
+                VAULT_KEYS[Secrets Management]
+                VAULT_PKI[PKI Certificate Authority]
+            end
+        end
+        
+        subgraph "MONITORING & OBSERVABILITÉ"
+            subgraph "Métriques"
+                PROM[Prometheus]
+                PROM_NODE[Node Exporter]
+                PROM_APP[Application Metrics]
+                PROM_ALERT[Alertmanager]
+            end
+            
+            subgraph "Logs"
+                ELK[ELK Stack]
+                LOGSTASH[Logstash]
+                ES_LOG[(Elasticsearch Logs)]
+                KIBANA[Kibana Dashboards]
+            end
+            
+            subgraph "Tracing"
+                JAEGER[Jaeger Distributed Tracing]
+                JAEGER_AGENT[Jaeger Agent]
+                JAEGER_COLL[Jaeger Collector]
+                JAEGER_UI[Jaeger UI]
+            end
+            
+            subgraph "Dashboards"
+                GRAFANA[Grafana]
+                DASH_PERF[Dashboard Performance]
+                DASH_BIZ[Dashboard Business KPIs]
+                DASH_SEC[Dashboard Security]
+            end
+        end
+        
+        subgraph "EXEMPLE CONCRET - Flux Technique Modification Batterie"
+            EX1[Ingénieur modifie REQ-BAT-001 dans PLM]
+            EX2[PostgreSQL WAL capture INSERT]
+            EX3[Debezium publie event Kafka]
+            EX4[Topic plm.requirements reçoit message]
+            EX5[Kafka Streams transforme event]
+            EX6[Routing vers Codebeamer + Jira + TestRail]
+            EX7[Connecteur ALM écrit dans MySQL]
+            EX8[Connecteur Jira crée ticket]
+            EX9[Connecteur TestRail génère test cases]
+            EX10[Latence totale: 3,2 secondes]
+            EX11[Audit trail complet dans Elasticsearch]
+        end
+        
+        subgraph "PERFORMANCES & SLA"
+            SLA[SLA 99,9% Uptime]
+            PERF_LAT[Latence CDC: <5 sec]
+            PERF_THRU[Throughput: 10K events/sec]
+            PERF_STORAGE[Croissance: 2 TB/mois]
+            PERF_USER[Utilisateurs concurrents: 500]
+        end
+    end
+    
+    %% Relations Infrastructure
+    K8S --> K8S_NODE1
+    K8S --> K8S_NODE2
+    K8S --> K8S_NODE3
+    K8S_LB --> K8S
+    
+    K8S_NODE1 --> PLM_APP
+    PLM_APP --> PLM_WEB
+    PLM_APP --> PLM_CACHE
+    PLM_APP --> PLM_SEARCH
+    
+    PLM_APP --> DB_PLM
+    DB_PLM --> DB_PLM_R1
+    DB_PLM --> DB_PLM_R2
+    DB_PLM --> DB_BACKUP
+    
+    PLM_APP --> STORAGE
+    STORAGE --> STORAGE_CAP
+    STORAGE --> STORAGE_PERF
+    STORAGE --> STORAGE_SNAP
+    
+    %% Relations CDC
+    DB_PLM --> DEB
+    DEB --> DEB_CONN
+    DEB_CONN --> DEB_WAL
+    DEB_WAL --> DEB_FILTER
+    
+    DEB_FILTER --> KAFKA
+    KAFKA --> KAFKA_BROKER1
+    KAFKA --> KAFKA_BROKER2
+    KAFKA --> KAFKA_BROKER3
+    KAFKA --> KAFKA_ZK
+    
+    KAFKA --> TOPIC_REQ
+    KAFKA --> TOPIC_BOM
+    KAFKA --> TOPIC_CHANGE
+    KAFKA --> TOPIC_TEST
+    KAFKA --> TOPIC_DOC
+    
+    TOPIC_REQ --> KSTREAM
+    KSTREAM --> KSTREAM_TRANS
+    KSTREAM_TRANS --> KSTREAM_ENRICH
+    KSTREAM_ENRICH --> KSTREAM_ROUTE
+    
+    %% Relations Connecteurs
+    KSTREAM_ROUTE --> CONN_ALM
+    CONN_ALM --> ALM_APP
+    ALM_APP --> ALM_DB
+    CONN_ALM --> ALM_SYNC
+    
+    KSTREAM_ROUTE --> CONN_JIRA
+    CONN_JIRA --> JIRA_APP
+    JIRA_APP --> JIRA_DB
+    CONN_JIRA --> JIRA_WEBHOOK
+    
+    KSTREAM_ROUTE --> CONN_TEST
+    CONN_TEST --> TEST_APP
+    TEST_APP --> TEST_DB
+    CONN_TEST --> TEST_IMPORT
+    
+    KSTREAM_ROUTE --> CONN_GIT
+    CONN_GIT --> GIT_APP
+    GIT_APP --> GIT_DB
+    GIT_APP --> GIT_RUNNER
+    
+    %% Relations Sécurité
+    PLM_APP --> IAM
+    IAM --> IAM_LDAP
+    IAM --> IAM_SSO
+    IAM --> IAM_MFA
+    
+    K8S_LB --> FW
+    FW --> WAF
+    WAF --> IDS
+    IDS --> SIEM
+    
+    PLM_APP --> TLS
+    TLS --> VAULT
+    VAULT --> VAULT_KEYS
+    VAULT --> VAULT_PKI
+    
+    %% Relations Monitoring
+    K8S --> PROM
+    PROM --> PROM_NODE
+    PROM --> PROM_APP
+    PROM --> PROM_ALERT
+    
+    PLM_APP --> LOGSTASH
+    KAFKA --> LOGSTASH
+    LOGSTASH --> ES_LOG
+    ES_LOG --> KIBANA
+    
+    PLM_APP --> JAEGER_AGENT
+    JAEGER_AGENT --> JAEGER_COLL
+    JAEGER_COLL --> JAEGER_UI
+    
+    PROM --> GRAFANA
+    GRAFANA --> DASH_PERF
+    GRAFANA --> DASH_BIZ
+    GRAFANA --> DASH_SEC
+    
+    %% Relations Exemple Concret
+    EX1 --> DB_PLM
+    DB_PLM --> EX2
+    EX2 --> DEB
+    DEB --> EX3
+    EX3 --> EX4
+    EX4 --> KSTREAM
+    KSTREAM --> EX5
+    EX5 --> EX6
+    EX6 --> CONN_ALM
+    EX6 --> CONN_JIRA
+    EX6 --> CONN_TEST
+    CONN_ALM --> EX7
+    CONN_JIRA --> EX8
+    CONN_TEST --> EX9
+    EX7 --> EX10
+    EX8 --> EX10
+    EX9 --> EX10
+    EX10 --> EX11
+    EX11 --> ES_LOG
+    
+    %% Relations SLA
+    K8S --> SLA
+    CDC --> PERF_LAT
+    KAFKA --> PERF_THRU
+    STORAGE --> PERF_STORAGE
+    PLM_APP --> PERF_USER
+    
+    style DB_PLM fill:#2272FF,stroke:#4DA3FF,stroke-width:4px,color:#FFF
+    style KAFKA fill:#00D084,stroke:#00A86B,stroke-width:3px,color:#FFF
+    style DEB fill:#FF6B35,stroke:#FF8C5A,stroke-width:3px,color:#FFF
+    style EX10 fill:#00D084,stroke:#00A86B,stroke-width:2px,color:#FFF
+    style SLA fill:#9B59B6,stroke:#8E44AD,stroke-width:2px,color:#FFF
+    style IAM fill:#4DA3FF,stroke:#2272FF,stroke-width:2px,color:#FFF
+    style GRAFANA fill:#FF6B35,stroke:#FF8C5A,stroke-width:2px,color:#FFF

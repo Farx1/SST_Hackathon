@@ -1,0 +1,59 @@
+graph TB
+    USER["👤 Sarah Martin<br/>Ingénieur Système Europe"]
+    
+    MOD["📝 MODIFICATION<br/>REQ-BAT-001<br/>4850→5000 mAh<br/>2025-11-27 09:15:23"]
+    
+    EDGE["📡 EDGE PROCESSING<br/>Latence <1 sec<br/>• Validation locale<br/>• Analyse F³ Digital Twin<br/>• IA Détection 95-98%<br/>• Génération Req SYS/SW/HW"]
+    
+    BC["🔗 BLOCKCHAIN<br/>Latence <2 sec<br/>• Hash SHA-256<br/>• Smart Contract<br/>• Multi-Signature<br/>• Consensus BFT 3 Nodes<br/>• Audit Trail Immutable"]
+    
+    F3["🔍 ANALYSE IMPACT F³<br/>FIT: Dimensions OK<br/>FORM: NMC 811, +3% densité, +15g<br/>FUNCTION: Tests GB/T, ISO 26262, UNECE"]
+    
+    NORMS["📋 NORMES<br/>• ISO 26262 ASIL-D<br/>• GB/T 31467-2015<br/>• UNECE R100"]
+    
+    SYNC["☁️ SYNC CLOUD<br/>Latence <5 sec<br/>• Galera Multi-Master<br/>• Kafka Multi-DC<br/>• CockroachDB Geo"]
+    
+    TOOLS["🔄 OUTILS MÉTIERS<br/>• Codebeamer (3 Req, Chine)<br/>• Jira (5 Stories, Europe)<br/>• GitLab (2 Issues, USA)<br/>• TestRail (15 Tests, Europe)<br/>• CANoe (3 Sim, Chine)<br/>• ANSYS (2 FEA, USA)"]
+    
+    DT["🚗 DIGITAL TWIN<br/>Sync <1 sec<br/>• Twin Requirements<br/>• Twin Design/BOM<br/>• Twin Code SW<br/>• Twin Tests<br/>• Simulation MiL/SiL/HiL"]
+    
+    FB["🔁 FEEDBACK<br/>• Tests → IA Fédérée<br/>• Défauts → Blockchain<br/>• Métriques → Twin"]
+    
+    METRICS["📊 MÉTRIQUES<br/>Latence: Edge <1s, Cloud <5s<br/>Traçabilité: 100% Immutable<br/>Détection: 95-98%<br/>Disponibilité: 99.95%<br/>Conformité: ISO 26262"]
+    
+    USER --> MOD
+    MOD --> EDGE
+    EDGE --> BC
+    EDGE --> F3
+    F3 --> NORMS
+    BC --> SYNC
+    SYNC --> TOOLS
+    TOOLS --> DT
+    DT --> FB
+    FB --> EDGE
+    FB --> BC
+    DT --> METRICS
+    
+    classDef userClass fill:#e8f5e9,stroke:#4caf50,stroke-width:3px
+    classDef modClass fill:#e3f2fd,stroke:#2196f3,stroke-width:2px
+    classDef edgeClass fill:#e0f2f1,stroke:#009688,stroke-width:3px
+    classDef bcClass fill:#fce4ec,stroke:#e91e63,stroke-width:3px
+    classDef f3Class fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+    classDef normClass fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
+    classDef syncClass fill:#fff9c4,stroke:#fbc02d,stroke-width:3px
+    classDef toolsClass fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px
+    classDef dtClass fill:#ffebee,stroke:#f44336,stroke-width:3px
+    classDef fbClass fill:#f1f8e9,stroke:#8bc34a,stroke-width:2px
+    classDef metClass fill:#fce4ec,stroke:#e91e63,stroke-width:2px
+    
+    class USER userClass
+    class MOD modClass
+    class EDGE edgeClass
+    class BC bcClass
+    class F3 f3Class
+    class NORMS normClass
+    class SYNC syncClass
+    class TOOLS toolsClass
+    class DT dtClass
+    class FB fbClass
+    class METRICS metClass

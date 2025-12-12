@@ -1,0 +1,119 @@
+graph TB
+    %% Titre
+    Title["⚙️ SCÉNARIO 1 - ARCHITECTURE TECHNIQUE (Niveau T)<br/>Infrastructure PLM Centralisé avec CDC Kafka<br/>Déploiement, Technologies et Configurations"]
+    
+    %% Infrastructure Cloud
+    subgraph Cloud["☁️ INFRASTRUCTURE CLOUD (AWS/Azure)"]
+        direction TB
+        
+        subgraph PLM_Infra["🏛️ PLM Windchill Infrastructure"]
+            direction LR
+            PLM_App["Windchill 12.1<br/>Application Server<br/>4 vCPU, 16 GB RAM"]
+            PLM_DB["Oracle 19c<br/>Database<br/>8 vCPU, 32 GB RAM<br/>500 GB SSD"]
+            PLM_Storage["S3/Blob Storage<br/>Documents<br/>2 TB"]
+        end
+        
+        subgraph CDC_Infra["📡 CDC Infrastructure"]
+            direction LR
+            Debezium_Cluster["Debezium 2.5<br/>Kafka Connect<br/>3 workers<br/>2 vCPU, 8 GB each"]
+            Kafka_Cluster["Kafka 3.6<br/>3 brokers<br/>4 vCPU, 16 GB each<br/>Replication: 3"]
+            Zookeeper["ZooKeeper 3.8<br/>3 nodes<br/>2 vCPU, 4 GB each"]
+            Schema_Reg["Schema Registry<br/>Confluent 7.5<br/>2 vCPU, 4 GB"]
+        end
+        
+        subgraph Tools_Infra["⚙️ Tools Infrastructure"]
+            direction TB
+            
+            Codebeamer_VM["Codebeamer 23.04<br/>VM: 4 vCPU, 16 GB<br/>PostgreSQL 15"]
+            Jira_Cloud["Jira Cloud<br/>Atlassian SaaS<br/>API v3"]
+            GitLab_VM["GitLab 16.8<br/>VM: 8 vCPU, 32 GB<br/>Redis + PostgreSQL"]
+            TestRail_Cloud["TestRail Cloud<br/>Gurock SaaS<br/>API v2"]
+            Vector_OnPrem["Vector CANoe 18<br/>On-Premise<br/>Windows Server 2022"]
+            ANSYS_HPC["ANSYS 2024 R1<br/>HPC Cluster<br/>64 cores, 256 GB"]
+        end
+        
+        subgraph AI_Infra["🤖 AI Infrastructure"]
+            direction LR
+            OpenAI_API["OpenAI API<br/>GPT-4 Turbo<br/>Rate: 10K TPM"]
+            Claude_API["Anthropic API<br/>Claude 3 Opus<br/>Rate: 5K TPM"]
+            LangChain["LangChain 0.1<br/>Python 3.11<br/>Agent Framework"]
+        end
+        
+        subgraph Monitor_Infra["📊 Monitoring Infrastructure"]
+            direction LR
+            Prometheus_VM["Prometheus 2.48<br/>VM: 4 vCPU, 16 GB<br/>Retention: 30d"]
+            Grafana_VM["Grafana 10.2<br/>VM: 2 vCPU, 8 GB<br/>Dashboards: 15"]
+            ELK_Stack["ELK Stack 8.11<br/>Elasticsearch<br/>Logstash, Kibana"]
+        end
+    end
+    
+    %% Réseau et Sécurité
+    subgraph Network["🔒 RÉSEAU & SÉCURITÉ"]
+        direction LR
+        VPN["VPN Gateway<br/>IPSec/SSL<br/>256-bit AES"]
+        Firewall["Firewall<br/>WAF + DDoS<br/>Protection"]
+        LoadBalancer["Load Balancer<br/>NGINX/HAProxy<br/>SSL Termination"]
+        API_Gateway["API Gateway<br/>Kong/Apigee<br/>Rate Limiting"]
+    end
+    
+    %% Flux techniques
+    PLM_App --> PLM_DB
+    PLM_App --> PLM_Storage
+    
+    PLM_DB -->|"Oracle LogMiner<br/>CDC Stream"| Debezium_Cluster
+    Debezium_Cluster -->|"Kafka Protocol<br/>Port 9092"| Kafka_Cluster
+    Kafka_Cluster --> Zookeeper
+    Kafka_Cluster --> Schema_Reg
+    
+    Schema_Reg -->|"REST API<br/>HTTPS:443"| Codebeamer_VM
+    Schema_Reg -->|"REST API<br/>HTTPS:443"| Jira_Cloud
+    Schema_Reg -->|"REST API<br/>HTTPS:443"| GitLab_VM
+    Schema_Reg -->|"REST API<br/>HTTPS:443"| TestRail_Cloud
+    Schema_Reg -->|"TCP/IP<br/>Custom Protocol"| Vector_OnPrem
+    Schema_Reg -->|"REST API<br/>HTTPS:443"| ANSYS_HPC
+    
+    %% IA Integration
+    PLM_App -->|"HTTPS API"| OpenAI_API
+    PLM_App -->|"HTTPS API"| Claude_API
+    LangChain -->|"Orchestration"| OpenAI_API
+    LangChain -->|"Orchestration"| Claude_API
+    
+    %% Monitoring
+    PLM_App -->|"Metrics<br/>Port 9090"| Prometheus_VM
+    Kafka_Cluster -->|"JMX Metrics<br/>Port 9999"| Prometheus_VM
+    Debezium_Cluster -->|"JMX Metrics"| Prometheus_VM
+    Prometheus_VM --> Grafana_VM
+    
+    PLM_App -->|"Logs<br/>Syslog"| ELK_Stack
+    Kafka_Cluster -->|"Logs"| ELK_Stack
+    
+    %% Sécurité
+    VPN --> Firewall
+    Firewall --> LoadBalancer
+    LoadBalancer --> API_Gateway
+    API_Gateway --> PLM_App
+    API_Gateway --> Kafka_Cluster
+    
+    %% Annotations techniques
+    Tech_Specs["📋 SPÉCIFICATIONS TECHNIQUES<br/>• Latence CDC: 0.5-2 sec<br/>• Throughput Kafka: 10K msg/sec<br/>• Disponibilité: 99.9% SLA<br/>• Backup: Daily incremental<br/>• DR: RTO 4h, RPO 1h<br/>• Encryption: TLS 1.3 + AES-256"]
+    
+    Deployment["🚀 DÉPLOIEMENT<br/>• Terraform IaC<br/>• Kubernetes (K8s) 1.28<br/>• Docker containers<br/>• CI/CD: GitLab CI<br/>• Blue-Green deployment"]
+    
+    Costs["💰 COÛTS INFRASTRUCTURE<br/>• Cloud: 15K€/mois<br/>• Licenses: 50K€/an<br/>• Support: 20K€/an<br/>• Total: 230K€/an"]
+    
+    %% Styles
+    classDef plmStyle fill:#E1BEE7,stroke:#7B1FA2,stroke-width:2px,color:#000
+    classDef cdcStyle fill:#FFECB3,stroke:#FF6F00,stroke-width:2px,color:#000
+    classDef toolStyle fill:#BBDEFB,stroke:#1976D2,stroke-width:2px,color:#000
+    classDef aiStyle fill:#E1F5FE,stroke:#0277BD,stroke-width:2px,color:#000
+    classDef monitorStyle fill:#F5F5F5,stroke:#757575,stroke-width:2px,color:#000
+    classDef securityStyle fill:#FFCDD2,stroke:#C62828,stroke-width:2px,color:#000
+    classDef noteStyle fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#000
+    
+    class PLM_App,PLM_DB,PLM_Storage plmStyle
+    class Debezium_Cluster,Kafka_Cluster,Zookeeper,Schema_Reg cdcStyle
+    class Codebeamer_VM,Jira_Cloud,GitLab_VM,TestRail_Cloud,Vector_OnPrem,ANSYS_HPC toolStyle
+    class OpenAI_API,Claude_API,LangChain aiStyle
+    class Prometheus_VM,Grafana_VM,ELK_Stack monitorStyle
+    class VPN,Firewall,LoadBalancer,API_Gateway securityStyle
+    class Tech_Specs,Deployment,Costs noteStyle
