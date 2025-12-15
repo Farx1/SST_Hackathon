@@ -10,7 +10,7 @@ Ce projet présente une solution d'orchestration des requirements pour le dével
 
 > **Comment orchestrer avec une Single Source of Truth la synchronisation (verticale et horizontale) et la décentralisation entre requirements fonctionnels et physiques pour SW, HW et SYS engineering en parallèle ?**
 
-Le projet propose deux scénarios d'architecture (centralisée et fédérée) avec une analyse complète incluant :
+Le projet propose deux scénarios d'architecture (centralisée et hybride Cloud-Edge-Blockchain) avec une analyse complète incluant :
 - Architecture fonctionnelle, logique et technique (F/L/T)
 - Analyse SWOT comparative
 - Modèle d'affaires et calcul de ROI
@@ -129,7 +129,7 @@ pnpm preview
 L'application contient plusieurs pages accessibles via le routing :
 
 - **/** - Page d'accueil avec présentation du projet
-- **/scenarios** - Comparaison des deux scénarios d'architecture
+- **/scenarios** - Comparaison des architectures centralisée et hybride
 - **/swot** - Analyse SWOT détaillée
 - **/ai-use-cases** - Cas d'usage de l'IA
 - **/business-model** - Modèle d'affaires et ROI
@@ -141,14 +141,27 @@ L'application contient plusieurs pages accessibles via le routing :
 ## 🎯 Fonctionnalités Principales
 
 1. **Présentation Interactive** : Site web moderne avec animations et compteurs
-2. **Comparaison de Scénarios** : Visualisation détaillée des architectures centralisée et fédérée
+2. **Comparaison de Scénarios** : Visualisation détaillée des architectures centralisée et hybride Cloud-Edge-Blockchain
 3. **Analyse SWOT** : Matrice comparative avec critères pondérés
 4. **Calcul ROI** : Graphiques interactifs montrant le retour sur investissement
 5. **Documentation Complète** : Accès à tous les rapports et diagrammes
 
+## 🏗️ Scénarios d'Architecture
+
+### Scénario 1 : Architecture Centralisée
+Architecture avec référentiel PLM unique (3DExperience ou Codebeamer) servant de Single Source of Truth. Synchronisation temps-réel via Change Data Capture (CDC) avec Debezium et Apache Kafka.
+
+### Scénario 2 : Architecture Hybride Cloud-Edge-Blockchain
+Architecture innovante combinant :
+- **PLM Cloud Distribué Multi-Région** : Déploiement dans 3 régions (Europe, Chine, USA) avec souveraineté des données
+- **Edge Computing** : Traitement local ultra-rapide (<1 sec) pour analyse d'impact F³
+- **Blockchain** : Traçabilité immutable avec Hyperledger Fabric pour audits ISO 26262
+- **IA Fédérée** : Privacy-preserving avec TensorFlow Federated
+- **Digital Twin** : Synchronisation temps réel avec Azure Digital Twins
+
 ## 📊 Résultats Clés
 
-- **Scénario Recommandé** : Architecture centralisée avec référentiel PLM unique
+- **Scénario Recommandé** : Architecture centralisée avec référentiel PLM unique (ou hybride pour OEM multi-nationaux)
 - **Investissement Initial** : 1.2M€
 - **Bénéfices Annuels** : 8.2M€ (pour 2 projets/an)
 - **Break-even** : 12-15 mois
@@ -170,6 +183,8 @@ L'application contient plusieurs pages accessibles via le routing :
 - **Rapport Complet** : `rapport_complet.md`
 - **Guide Architecture** : `documentation/Guide_Architecture_ALM_PLM_Complete.md`
 - **Scénarios FLT** : `documentation/Guide_Explicatif_Scenarios_FLT.md`
+- **Architecture Hybride** : `documentation/Explication_Scenario2_Hybride_Presentation.md`
+- **Guide Hybride Cloud-Edge-Blockchain** : `documentation/Guide_Scenario2_Hybride_Cloud_Edge_Blockchain.md`
 - **Rapports par Jour** : `rapports/`
 
 ## 🐛 Problèmes Connus
